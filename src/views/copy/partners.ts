@@ -3,7 +3,6 @@ import type { FaqItem } from "@/lib/types";
 export const PARTNER_NIGHT_FORM_URL =
   "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tGoxC5TIu0qHSju9xicnP-YH6sqoFalFry_jngs4Pe1UMzQzQk1YRkczUFZDRUtZSTA3NkowVzdLSC4u";
 
-/** TODO: paste Microsoft Bookings link for the 30-minute partner call */
 export const PARTNER_MEETING_URL =
   "https://bookings.cloud.microsoft/book/WonkaAIPartnerProgram@meetwonka.com/s/24N-TUHNxEeerq1aehvMkg2?ismsaljsauthenabled";
 
