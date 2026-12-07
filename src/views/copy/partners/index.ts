@@ -11,8 +11,26 @@ const BY_LOCALE: Record<Locale, PartnersCopy> = {
   nl: PARTNERS_COPY_NL,
 };
 
+/** Pre-rename keys still on `main` / stale dev bundles (partnerNight* → partnerEvent*). */
+type PartnersCopySource = PartnersCopy & {
+  partnerNight?: PartnersCopy["partnerEvent"];
+  partnerNightModal?: PartnersCopy["partnerEventModal"];
+};
+
+function withPartnerEventFields(raw: PartnersCopySource): PartnersCopy {
+  const fallback = PARTNERS_COPY_EN as PartnersCopySource;
+  return {
+    ...raw,
+    partnerEvent: raw.partnerEvent ?? raw.partnerNight ?? fallback.partnerEvent,
+    partnerEventModal:
+      raw.partnerEventModal ??
+      raw.partnerNightModal ??
+      fallback.partnerEventModal,
+  };
+}
+
 export function getPartnersCopy(locale: Locale): PartnersCopy {
-  return BY_LOCALE[locale];
+  return withPartnerEventFields(BY_LOCALE[locale] as PartnersCopySource);
 }
 
 export const PARTNER_EVENT_FORM_URL =
