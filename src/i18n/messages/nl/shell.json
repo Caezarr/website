@@ -107,6 +107,10 @@
         "comparisons": {
           "label": "Vergelijkingen",
           "description": "Wonka AI naast andere tools"
+        },
+        "partner-program": {
+          "label": "Partnerprogramma",
+          "description": "Word solutions partner en breng AI naar uw klanten"
         }
       }
     },
