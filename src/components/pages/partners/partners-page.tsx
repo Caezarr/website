@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { PartnerNightModal } from "@/components/pages/partners/partner-night-modal";
+import { PartnerEventModal } from "@/components/pages/partners/partner-event-modal";
 import {
   PartnerIconListing,
   PartnerIconPortal,
@@ -31,7 +31,7 @@ import { headingClass, radius } from "@/lib/design-tokens";
 import { meetingTrackProps } from "@/lib/meeting-track";
 import { cn } from "@/lib/utils";
 import { HOME_V2_WORKSPACE_TOUR } from "@/views/copy/home-v2";
-import type { PartnerNightRegisterPlacement } from "@/lib/analytics";
+import type { PartnerEventRegisterPlacement } from "@/lib/analytics";
 import type { PartnersCopy } from "@/views/copy/partners";
 import { PARTNER_MEETING_URL, getPartnersCopy } from "@/views/copy/partners";
 
@@ -42,11 +42,15 @@ const partnerMeetingLinkProps = {
   ...meetingTrackProps("partner-program"),
 };
 
-const PARTNER_NIGHT_HASH = "#partner-night";
-const PARTNER_NIGHT_AUTO_DELAY_MS = 5000;
+const PARTNER_EVENT_OPEN_HASHES = new Set(["#partner-event", "#partner-night"]);
+const PARTNER_EVENT_AUTO_DELAY_MS = 5000;
+
+function isPartnerEventOpenHash(hash: string): boolean {
+  return PARTNER_EVENT_OPEN_HASHES.has(hash);
+}
 
 const PartnerNightContext = createContext<{
-  openPartnerNight: (placement: PartnerNightRegisterPlacement) => void;
+  openPartnerNight: (placement: PartnerEventRegisterPlacement) => void;
 } | null>(null);
 
 const SECTION_PAD = "py-16 md:py-20";
@@ -314,9 +318,9 @@ function PartnersPageContent({
               <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-14 lg:gap-20">
                 <div className="flex max-w-3xl flex-col gap-4">
                   <h2 className={cn(headingClass.subsection, "text-white")}>
-                    {copy.partnerNight.title}
+                    {copy.partnerEvent.title}
                   </h2>
-                  <p className="type-body text-white/92">{copy.partnerNight.text}</p>
+                  <p className="type-body text-white/92">{copy.partnerEvent.text}</p>
                 </div>
                 <Button
                   type="button"
@@ -324,7 +328,7 @@ function PartnersPageContent({
                   className="w-fit shrink-0 self-start md:self-center"
                   onClick={() => openPartnerNight("banner")}
                 >
-                  {copy.partnerNight.button}
+                  {copy.partnerEvent.button}
                 </Button>
               </div>
             </NaturePanel>
@@ -449,10 +453,10 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   const copy = getPartnersCopy(locale);
   const [partnerNightOpen, setPartnerNightOpen] = useState(false);
   const [partnerNightPlacement, setPartnerNightPlacement] =
-    useState<PartnerNightRegisterPlacement>("hero");
+    useState<PartnerEventRegisterPlacement>("hero");
   const suppressTimedPartnerNightRef = useRef(false);
 
-  const openPartnerNight = useCallback((placement: PartnerNightRegisterPlacement) => {
+  const openPartnerNight = useCallback((placement: PartnerEventRegisterPlacement) => {
     if (placement !== "timed") {
       suppressTimedPartnerNightRef.current = true;
     }
@@ -461,7 +465,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   }, []);
 
   const syncPartnerNightFromHash = useCallback(() => {
-    const open = window.location.hash === PARTNER_NIGHT_HASH;
+    const open = isPartnerEventOpenHash(window.location.hash);
     setPartnerNightOpen(open);
     if (open) {
       suppressTimedPartnerNightRef.current = true;
@@ -471,7 +475,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
 
   const closePartnerNight = useCallback(() => {
     suppressTimedPartnerNightRef.current = true;
-    if (window.location.hash === PARTNER_NIGHT_HASH) {
+    if (isPartnerEventOpenHash(window.location.hash)) {
       const path = window.location.pathname + window.location.search;
       window.history.replaceState(null, "", path);
     }
@@ -485,13 +489,13 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   }, [syncPartnerNightFromHash]);
 
   useEffect(() => {
-    if (window.location.hash === PARTNER_NIGHT_HASH) return;
+    if (isPartnerEventOpenHash(window.location.hash)) return;
 
     const timeoutId = window.setTimeout(() => {
-      if (window.location.hash === PARTNER_NIGHT_HASH) return;
+      if (isPartnerEventOpenHash(window.location.hash)) return;
       if (suppressTimedPartnerNightRef.current) return;
       openPartnerNight("timed");
-    }, PARTNER_NIGHT_AUTO_DELAY_MS);
+    }, PARTNER_EVENT_AUTO_DELAY_MS);
 
     return () => window.clearTimeout(timeoutId);
   }, [openPartnerNight]);
@@ -501,11 +505,11 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   return (
     <PartnerNightContext.Provider value={value}>
       <PartnersPageContent copy={copy} locale={locale} />
-      <PartnerNightModal
+      <PartnerEventModal
         open={partnerNightOpen}
         onClose={closePartnerNight}
         placement={partnerNightPlacement}
-        modalCopy={copy.partnerNightModal}
+        modalCopy={copy.partnerEventModal}
       />
     </PartnerNightContext.Provider>
   );
