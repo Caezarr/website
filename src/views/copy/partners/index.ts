@@ -11,29 +11,8 @@ const BY_LOCALE: Record<Locale, PartnersCopy> = {
   nl: PARTNERS_COPY_NL,
 };
 
-type LegacyPartnersFields = {
-  partnerNight?: PartnersCopy["partnerEvent"];
-  partnerNightModal?: PartnersCopy["partnerEventModal"];
-};
-
-/** Always expose `partnerEvent*` (legacy `partnerNight*` + EN fallback). */
-function normalizePartnersCopy(
-  raw: PartnersCopy & LegacyPartnersFields,
-): PartnersCopy {
-  const fallback = PARTNERS_COPY_EN;
-  return {
-    ...raw,
-    partnerEvent:
-      raw.partnerEvent ?? raw.partnerNight ?? fallback.partnerEvent,
-    partnerEventModal:
-      raw.partnerEventModal ??
-      raw.partnerNightModal ??
-      fallback.partnerEventModal,
-  };
-}
-
 export function getPartnersCopy(locale: Locale): PartnersCopy {
-  return normalizePartnersCopy(BY_LOCALE[locale]);
+  return BY_LOCALE[locale];
 }
 
 export const PARTNER_EVENT_FORM_URL =

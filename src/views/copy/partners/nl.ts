@@ -54,6 +54,7 @@ export const PARTNERS_COPY_NL = {
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=(re)space+Airport,+De+Kleetlaan+2,+1831+Diegem",
     registerButton: "Plaats aanvragen",
+    seeDetailsLabel: "Bekijk details",
     deadlineNote:
       "Schrijf u in vóór maandag 14 december. We ontvangen een beperkte groep op ons kantoor en bevestigen elke inschrijving persoonlijk.",
     closeAriaLabel: "Sluiten",

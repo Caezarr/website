@@ -492,13 +492,12 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   }, []);
 
   const syncPartnerNightFromHash = useCallback(() => {
-    const open = isPartnerEventOpenHash(window.location.hash);
-    setPartnerNightOpen(open);
-    if (open) {
-      suppressTimedPartnerNightRef.current = true;
-      suppressPartnerEventTimedForSession();
-      setPartnerNightPlacement("hero");
-    }
+    if (!isPartnerEventOpenHash(window.location.hash)) return;
+
+    suppressTimedPartnerNightRef.current = true;
+    suppressPartnerEventTimedForSession();
+    setPartnerNightPlacement("hero");
+    setPartnerNightOpen(true);
   }, []);
 
   const closePartnerNight = useCallback(() => {

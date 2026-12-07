@@ -107,25 +107,28 @@ export function PartnerEventModal({
     setMounted(true);
   }, []);
 
-  if (!mounted || !open) return null;
+  if (!mounted) return null;
 
-  if (placement === "timed") {
-    return (
-      <PartnerEventTimedCard
-        bannerCopy={bannerCopy}
-        modalCopy={modalCopy}
-        onClose={onClose}
-        onOpenFullModal={onOpenFullModal}
-      />
-    );
-  }
-
-  return (
-    <PartnerEventFullModal
-      placement={placement}
-      modalCopy={modalCopy}
-      onClose={onClose}
-    />
+  return createPortal(
+    <AnimatePresence>
+      {open && placement === "timed" ? (
+        <PartnerEventTimedCard
+          key="partner-event-timed"
+          bannerCopy={bannerCopy}
+          modalCopy={modalCopy}
+          onClose={onClose}
+          onOpenFullModal={onOpenFullModal}
+        />
+      ) : open && placement !== "timed" ? (
+        <PartnerEventFullModal
+          key="partner-event-full"
+          placement={placement}
+          modalCopy={modalCopy}
+          onClose={onClose}
+        />
+      ) : null}
+    </AnimatePresence>,
+    document.body,
   );
 }
 
@@ -164,7 +167,7 @@ function PartnerEventTimedCard({
   }, [onClose]);
 
   const handleRegister = () => {
-    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_EVENT_REGISTER_CLICK, {
+    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_NIGHT_REGISTER_CLICK, {
       placement: "timed",
     });
     if (PARTNER_EVENT_FORM_URL) {
@@ -172,14 +175,13 @@ function PartnerEventTimedCard({
     }
   };
 
-  return createPortal(
-    <AnimatePresence>
-      <motion.aside
-        aria-labelledby={titleId}
-        className="pointer-events-none fixed inset-x-4 bottom-4 z-[88] mx-auto max-w-lg md:inset-x-auto md:right-6 md:bottom-6 md:max-w-sm"
-        {...panelMotion}
-        transition={{ duration: 0.35, ease: MODAL_EASE }}
-      >
+  return (
+    <motion.aside
+      aria-labelledby={titleId}
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-[88] mx-auto max-w-lg md:inset-x-auto md:right-6 md:bottom-6 md:max-w-sm"
+      {...panelMotion}
+      transition={{ duration: 0.35, ease: MODAL_EASE }}
+    >
         <Surface
           variant="card"
           className="border-border pointer-events-auto border p-5 shadow-[0_4px_24px_rgba(0,0,0,0.12),_0_1px_1px_rgba(0,0,0,0.06)]"
@@ -222,13 +224,11 @@ function PartnerEventTimedCard({
               className="w-fit"
               onClick={onOpenFullModal}
             >
-              {modalCopy.title}
+              {modalCopy.seeDetailsLabel}
             </Button>
           </div>
         </Surface>
-      </motion.aside>
-    </AnimatePresence>,
-    document.body,
+    </motion.aside>
   );
 }
 
@@ -267,7 +267,7 @@ function PartnerEventFullModal({
   }, [handleClose]);
 
   const handleRegister = () => {
-    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_EVENT_REGISTER_CLICK, {
+    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_NIGHT_REGISTER_CLICK, {
       placement,
     });
     if (PARTNER_EVENT_FORM_URL) {
@@ -287,16 +287,15 @@ function PartnerEventFullModal({
         exit: { opacity: 0, y: 20, transition: { duration: 0.25 } },
       };
 
-  return createPortal(
-    <AnimatePresence>
-      <motion.div
-        className="fixed inset-0 z-[200] flex items-end justify-center md:items-center md:px-4 md:py-10"
-        role="presentation"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.35, ease: MODAL_EASE }}
-      >
+  return (
+    <motion.div
+      className="fixed inset-0 z-[200] flex items-end justify-center md:items-center md:px-4 md:py-10"
+      role="presentation"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35, ease: MODAL_EASE }}
+    >
         <motion.button
           type="button"
           aria-label={copy.closeAriaLabel}
@@ -404,9 +403,7 @@ function PartnerEventFullModal({
             </div>
           </div>
         </motion.div>
-      </motion.div>
-    </AnimatePresence>,
-    document.body,
+    </motion.div>
   );
 }
 
