@@ -8,6 +8,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { PartnerNightModal } from "@/components/pages/partners/partner-night-modal";
@@ -42,6 +43,7 @@ const partnerMeetingLinkProps = {
 };
 
 const PARTNER_NIGHT_HASH = "#partner-night";
+const PARTNER_NIGHT_AUTO_DELAY_MS = 5000;
 
 const PartnerNightContext = createContext<{
   openPartnerNight: (placement: PartnerNightRegisterPlacement) => void;
@@ -448,6 +450,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   const [partnerNightOpen, setPartnerNightOpen] = useState(false);
   const [partnerNightPlacement, setPartnerNightPlacement] =
     useState<PartnerNightRegisterPlacement>("hero");
+  const suppressTimedPartnerNightRef = useRef(false);
 
   const openPartnerNight = useCallback((placement: PartnerNightRegisterPlacement) => {
     setPartnerNightPlacement(placement);
@@ -463,6 +466,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   }, []);
 
   const closePartnerNight = useCallback(() => {
+    suppressTimedPartnerNightRef.current = true;
     if (window.location.hash === PARTNER_NIGHT_HASH) {
       const path = window.location.pathname + window.location.search;
       window.history.replaceState(null, "", path);
@@ -475,6 +479,18 @@ export function PartnersPage({ locale }: { locale: Locale }) {
     window.addEventListener("hashchange", syncPartnerNightFromHash);
     return () => window.removeEventListener("hashchange", syncPartnerNightFromHash);
   }, [syncPartnerNightFromHash]);
+
+  useEffect(() => {
+    if (window.location.hash === PARTNER_NIGHT_HASH) return;
+
+    const timeoutId = window.setTimeout(() => {
+      if (window.location.hash === PARTNER_NIGHT_HASH) return;
+      if (suppressTimedPartnerNightRef.current) return;
+      openPartnerNight("timed");
+    }, PARTNER_NIGHT_AUTO_DELAY_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [openPartnerNight]);
 
   const value = useMemo(() => ({ openPartnerNight }), [openPartnerNight]);
 

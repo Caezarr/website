@@ -20,7 +20,7 @@ export const WEBSITE_EVENTS = {
   PARTNER_NIGHT_REGISTER_CLICK: "partner_night_register_click",
 } as const;
 
-export type PartnerNightRegisterPlacement = "hero" | "banner";
+export type PartnerNightRegisterPlacement = "hero" | "banner" | "timed";
 
 export type WebsiteEvent = (typeof WEBSITE_EVENTS)[keyof typeof WEBSITE_EVENTS];
 

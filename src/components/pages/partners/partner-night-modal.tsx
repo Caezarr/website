@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -38,6 +39,7 @@ const DETAIL_ICONS: Record<
 };
 
 const NATURE_HEADER_IMAGE = "/images/hero-bg.avif";
+const MODAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 function useFocusTrap(
   containerRef: React.RefObject<HTMLElement | null>,
@@ -96,6 +98,7 @@ export function PartnerNightModal({
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     setMounted(true);
@@ -133,30 +136,54 @@ export function PartnerNightModal({
     }
   };
 
-  if (!open || !mounted) return null;
+  if (!mounted) return null;
+
+  const panelMotion = reduceMotion
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0, transition: { duration: 0.2 } },
+      }
+    : {
+        initial: { opacity: 0, y: 28 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: 20, transition: { duration: 0.25 } },
+      };
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[200] flex items-end justify-center md:items-center md:px-4 md:py-10"
-      role="presentation"
-    >
-      <button
-        type="button"
-        aria-label={copy.closeAriaLabel}
-        className="absolute inset-0 bg-black/60"
-        onClick={handleClose}
-      />
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className={cn(
-          radius.sm,
-          "relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden bg-background shadow-[0_4px_24px_rgba(0,0,0,0.12),_0_1px_1px_rgba(0,0,0,0.06)]",
-          "rounded-t-sm md:max-h-[min(90vh,calc(100%-5rem))] md:max-w-[40rem] md:rounded-sm",
-        )}
-      >
+    <AnimatePresence>
+      {open ? (
+        <motion.div
+          className="fixed inset-0 z-[200] flex items-end justify-center md:items-center md:px-4 md:py-10"
+          role="presentation"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: MODAL_EASE }}
+        >
+          <motion.button
+            type="button"
+            aria-label={copy.closeAriaLabel}
+            className="absolute inset-0 bg-black/60"
+            onClick={handleClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: MODAL_EASE }}
+          />
+          <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            className={cn(
+              radius.sm,
+              "relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden bg-background shadow-[0_4px_24px_rgba(0,0,0,0.12),_0_1px_1px_rgba(0,0,0,0.06)]",
+              "rounded-t-sm md:max-h-[min(90vh,calc(100%-5rem))] md:max-w-[40rem] md:rounded-sm",
+            )}
+            {...panelMotion}
+            transition={{ duration: 0.45, ease: MODAL_EASE }}
+          >
         <div className="relative isolate shrink-0 overflow-hidden px-6 py-8 pr-14 md:px-8 md:py-9">
           <Image
             src={NATURE_HEADER_IMAGE}
@@ -239,8 +266,10 @@ export function PartnerNightModal({
             </div>
           </div>
         </div>
-      </div>
-    </div>,
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>,
     document.body,
   );
 }
