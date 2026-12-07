@@ -475,6 +475,13 @@ export function PartnersPage({ locale }: { locale: Locale }) {
     useState<PartnerEventRegisterPlacement>("hero");
   const suppressTimedPartnerNightRef = useRef(false);
 
+  const openPartnerEventFullModal = useCallback(() => {
+    suppressTimedPartnerNightRef.current = true;
+    suppressPartnerEventTimedForSession();
+    setPartnerNightPlacement("banner");
+    setPartnerNightOpen(true);
+  }, []);
+
   const openPartnerNight = useCallback((placement: PartnerEventRegisterPlacement) => {
     if (placement !== "timed") {
       suppressTimedPartnerNightRef.current = true;
@@ -535,7 +542,9 @@ export function PartnersPage({ locale }: { locale: Locale }) {
         open={partnerNightOpen}
         onClose={closePartnerNight}
         placement={partnerNightPlacement}
+        bannerCopy={copy.partnerEvent}
         modalCopy={copy.partnerEventModal}
+        onOpenFullModal={openPartnerEventFullModal}
       />
     </PartnerNightContext.Provider>
   );

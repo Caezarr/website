@@ -16,26 +16,20 @@ type LegacyPartnersFields = {
   partnerNightModal?: PartnersCopy["partnerEventModal"];
 };
 
-/** Supports legacy `partnerNight*` keys during Partner Event rename rollout. */
+/** Always expose `partnerEvent*` (legacy `partnerNight*` + EN fallback). */
 function normalizePartnersCopy(
   raw: PartnersCopy & LegacyPartnersFields,
 ): PartnersCopy {
   const fallback = PARTNERS_COPY_EN;
-  const partnerEvent =
-    raw.partnerEvent ?? raw.partnerNight ?? fallback.partnerEvent;
-  const partnerEventModal =
-    raw.partnerEventModal ??
-    raw.partnerNightModal ??
-    fallback.partnerEventModal;
-
-  if (
-    raw.partnerEvent === partnerEvent &&
-    raw.partnerEventModal === partnerEventModal
-  ) {
-    return raw;
-  }
-
-  return { ...raw, partnerEvent, partnerEventModal };
+  return {
+    ...raw,
+    partnerEvent:
+      raw.partnerEvent ?? raw.partnerNight ?? fallback.partnerEvent,
+    partnerEventModal:
+      raw.partnerEventModal ??
+      raw.partnerNightModal ??
+      fallback.partnerEventModal,
+  };
 }
 
 export function getPartnersCopy(locale: Locale): PartnersCopy {
