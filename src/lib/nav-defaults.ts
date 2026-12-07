@@ -99,6 +99,12 @@ export const DEFAULT_NAVIGATION: NavItem[] = [
         href: "/vs",
         description: "Wonka AI compared with other tools",
       },
+      {
+        _key: "partner-program",
+        label: "Partner program",
+        href: "/partners",
+        description: "Become a solutions partner and bring AI to your clients",
+      },
     ],
   },
   {

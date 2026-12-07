@@ -9,8 +9,12 @@ import { Header, type HeaderVariant } from "./header";
 import { Footer } from "./footer";
 
 async function getSiteSettings() {
-  const { data } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
-  return data as SiteSettings | null;
+  try {
+    const { data } = await sanityFetch({ query: SITE_SETTINGS_QUERY });
+    return data as SiteSettings | null;
+  } catch {
+    return null;
+  }
 }
 
 interface PageLayoutProps {

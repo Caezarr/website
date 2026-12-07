@@ -34,6 +34,13 @@ export const siteLead = defineType({
       hidden: ({ document }) => !document?.company,
     }),
     defineField({
+      name: "lastName",
+      title: "Last name",
+      type: "string",
+      readOnly: true,
+      hidden: ({ document }) => !document?.lastName,
+    }),
+    defineField({
       name: "submittedAt",
       title: "Submitted at",
       type: "datetime",
@@ -86,6 +93,24 @@ export const siteLead = defineType({
         readOnly: true,
       })),
       hidden: ({ document }) => !document?.diagnosticAnswers,
+    }),
+    defineField({
+      name: "partnerApplication",
+      title: "Partner application",
+      type: "object",
+      fields: [
+        { name: "phone", title: "Phone", type: "string", readOnly: true },
+        { name: "companyWebsite", title: "Company website", type: "string", readOnly: true },
+        { name: "teamSize", title: "Team size", type: "string", readOnly: true },
+        {
+          name: "implementForClients",
+          title: "What they implement",
+          type: "array",
+          of: [{ type: "string" }],
+          readOnly: true,
+        },
+      ],
+      hidden: ({ document }) => !document?.partnerApplication,
     }),
     defineField({
       name: "attribution",

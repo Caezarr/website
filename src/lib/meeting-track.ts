@@ -5,7 +5,8 @@ export type MeetingTrackType =
   | "start-ai"
   | "wonka-build"
   | "wonka-chat"
-  | "france";
+  | "france"
+  | "partner-program";
 
 export function meetingContextToTrackType(
   context: MeetingContext,

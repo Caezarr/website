@@ -107,6 +107,10 @@
         "comparisons": {
           "label": "Comparisons",
           "description": "Wonka AI compared with other tools"
+        },
+        "partner-program": {
+          "label": "Partner program",
+          "description": "Become a solutions partner and bring AI to your clients"
         }
       }
     },

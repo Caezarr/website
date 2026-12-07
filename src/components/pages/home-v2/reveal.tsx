@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -17,12 +18,32 @@ export function HomeV2Reveal({
   y?: number;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [inViewportOnMount, setInViewportOnMount] = useState(false);
+  const inView = useInView(ref, {
+    once: true,
+    margin: "-80px 0px 0px 0px",
+    amount: 0.01,
+  });
+
+  useLayoutEffect(() => {
+    if (reduce) return;
+    const el = ref.current;
+    if (!el) return;
+    const { top, bottom } = el.getBoundingClientRect();
+    if (top < window.innerHeight && bottom > 0) {
+      setInViewportOnMount(true);
+    }
+  }, [reduce]);
+
+  const visible = reduce || inView || inViewportOnMount;
+
   return (
     <motion.div
+      ref={ref}
       className={cn(className)}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      initial={reduce || visible ? false : { opacity: 0, y }}
+      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y }}
       transition={{ duration: 0.8, delay, ease: EASE }}
     >
       {children}

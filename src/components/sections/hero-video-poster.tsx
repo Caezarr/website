@@ -170,3 +170,94 @@ export function HeroVideoPoster({
     </>
   );
 }
+
+interface TourVideoPlayButtonProps {
+  youtubeId: string;
+  label: string;
+  playLabel: string;
+  closeLabel: string;
+  tone?: "default" | "dark";
+}
+
+/** Text button with play icon; reuses the same YouTube modal as HeroVideoPoster. */
+export function TourVideoPlayButton({
+  youtubeId,
+  label,
+  playLabel,
+  closeLabel,
+  tone = "default",
+}: TourVideoPlayButtonProps) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={cn(
+          tone === "dark"
+            ? cn(
+                radius.sm,
+                "inline-flex h-[2.6875rem] items-center gap-2 bg-black px-[1.125rem] type-paragraph-m-bold text-white transition-opacity hover:opacity-85",
+              )
+            : cn(
+                buttonVariants({ variant: "secondary" }),
+                "group/btn inline-flex h-[2.6875rem] items-center gap-2 px-[1.125rem] type-paragraph-m-bold",
+              ),
+        )}
+      >
+        <PlayIcon className="size-4" />
+        {label}
+      </button>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={playLabel}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+          >
+            <div
+              className="relative w-full max-w-5xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="type-paragraph-s absolute -top-10 right-0 text-white/80 underline-offset-4 hover:underline"
+              >
+                {closeLabel} ✕
+              </button>
+              <div className={cn(radius.sm, "aspect-video overflow-hidden bg-black")}>
+                <iframe
+                  className="size-full"
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                  title={playLabel}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
+  );
+}
