@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { PartnerEventModal } from "@/components/pages/partners/partner-event-modal";
+import { PartnerNightModal } from "@/components/pages/partners/partner-night-modal";
 import {
   PartnerIconListing,
   PartnerIconPortal,
@@ -31,7 +31,7 @@ import { headingClass, radius } from "@/lib/design-tokens";
 import { meetingTrackProps } from "@/lib/meeting-track";
 import { cn } from "@/lib/utils";
 import { HOME_V2_WORKSPACE_TOUR } from "@/views/copy/home-v2";
-import type { PartnerEventRegisterPlacement } from "@/lib/analytics";
+import type { PartnerNightRegisterPlacement } from "@/lib/analytics";
 import type { PartnersCopy } from "@/views/copy/partners";
 import { PARTNER_MEETING_URL, getPartnersCopy } from "@/views/copy/partners";
 
@@ -42,16 +42,11 @@ const partnerMeetingLinkProps = {
   ...meetingTrackProps("partner-program"),
 };
 
-const PARTNER_EVENT_HASH = "#partner-event";
-const LEGACY_PARTNER_NIGHT_HASH = "#partner-night";
-const PARTNER_EVENT_AUTO_DELAY_MS = 5000;
+const PARTNER_NIGHT_HASH = "#partner-night";
+const PARTNER_NIGHT_AUTO_DELAY_MS = 5000;
 
-function isPartnerEventHash(hash: string) {
-  return hash === PARTNER_EVENT_HASH || hash === LEGACY_PARTNER_NIGHT_HASH;
-}
-
-const PartnerEventContext = createContext<{
-  openPartnerEvent: (placement: PartnerEventRegisterPlacement) => void;
+const PartnerNightContext = createContext<{
+  openPartnerNight: (placement: PartnerNightRegisterPlacement) => void;
 } | null>(null);
 
 const SECTION_PAD = "py-16 md:py-20";
@@ -60,9 +55,9 @@ const CARD_BODY = "type-paragraph-m text-text/62";
 const MUTED_LINK =
   "type-paragraph-m mt-6 inline-flex items-center gap-1 text-text/80 underline underline-offset-4 transition-colors hover:text-text";
 
-function usePartnerEventContext() {
-  const ctx = useContext(PartnerEventContext);
-  if (!ctx) throw new Error("PartnerEventContext missing");
+function usePartnerNightContext() {
+  const ctx = useContext(PartnerNightContext);
+  if (!ctx) throw new Error("PartnerNightContext missing");
   return ctx;
 }
 
@@ -149,7 +144,7 @@ function PartnersPageContent({
   locale: Locale;
 }) {
   const t = useT();
-  const { openPartnerEvent } = usePartnerEventContext();
+  const { openPartnerNight } = usePartnerNightContext();
 
   const faqData = useMemo(
     () => ({
@@ -175,7 +170,7 @@ function PartnersPageContent({
               type="button"
               variant="secondary"
               className="h-[2.6875rem] px-[1.125rem] type-paragraph-m-bold text-text/80"
-              onClick={() => openPartnerEvent("hero")}
+              onClick={() => openPartnerNight("hero")}
             >
               {copy.hero.secondaryCta}
             </Button>
@@ -310,7 +305,7 @@ function PartnersPageContent({
 
       <Section className={cn(SECTION_PAD, "pt-10 md:pt-12")}>
         <ScrollReveal>
-          <div id="partner-event">
+          <div id="partner-night">
             <NaturePanel
               imageSrc="/images/how-to-start/how-to-start-bg.avif"
               overlay="gradient"
@@ -319,17 +314,17 @@ function PartnersPageContent({
               <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-14 lg:gap-20">
                 <div className="flex max-w-3xl flex-col gap-4">
                   <h2 className={cn(headingClass.subsection, "text-white")}>
-                    {copy.partnerEvent.title}
+                    {copy.partnerNight.title}
                   </h2>
-                  <p className="type-body text-white/92">{copy.partnerEvent.text}</p>
+                  <p className="type-body text-white/92">{copy.partnerNight.text}</p>
                 </div>
                 <Button
                   type="button"
                   variant="primary"
                   className="w-fit shrink-0 self-start md:self-center"
-                  onClick={() => openPartnerEvent("banner")}
+                  onClick={() => openPartnerNight("banner")}
                 >
-                  {copy.partnerEvent.button}
+                  {copy.partnerNight.button}
                 </Button>
               </div>
             </NaturePanel>
@@ -452,62 +447,66 @@ function PartnersPageContent({
 
 export function PartnersPage({ locale }: { locale: Locale }) {
   const copy = getPartnersCopy(locale);
-  const [partnerEventOpen, setPartnerEventOpen] = useState(false);
-  const [partnerEventPlacement, setPartnerEventPlacement] =
-    useState<PartnerEventRegisterPlacement>("hero");
-  const suppressTimedPartnerEventRef = useRef(false);
+  const [partnerNightOpen, setPartnerNightOpen] = useState(false);
+  const [partnerNightPlacement, setPartnerNightPlacement] =
+    useState<PartnerNightRegisterPlacement>("hero");
+  const suppressTimedPartnerNightRef = useRef(false);
 
-  const openPartnerEvent = useCallback((placement: PartnerEventRegisterPlacement) => {
-    setPartnerEventPlacement(placement);
-    setPartnerEventOpen(true);
+  const openPartnerNight = useCallback((placement: PartnerNightRegisterPlacement) => {
+    if (placement !== "timed") {
+      suppressTimedPartnerNightRef.current = true;
+    }
+    setPartnerNightPlacement(placement);
+    setPartnerNightOpen(true);
   }, []);
 
-  const syncPartnerEventFromHash = useCallback(() => {
-    const open = isPartnerEventHash(window.location.hash);
-    setPartnerEventOpen(open);
+  const syncPartnerNightFromHash = useCallback(() => {
+    const open = window.location.hash === PARTNER_NIGHT_HASH;
+    setPartnerNightOpen(open);
     if (open) {
-      setPartnerEventPlacement("hero");
+      suppressTimedPartnerNightRef.current = true;
+      setPartnerNightPlacement("hero");
     }
   }, []);
 
-  const closePartnerEvent = useCallback(() => {
-    suppressTimedPartnerEventRef.current = true;
-    if (isPartnerEventHash(window.location.hash)) {
+  const closePartnerNight = useCallback(() => {
+    suppressTimedPartnerNightRef.current = true;
+    if (window.location.hash === PARTNER_NIGHT_HASH) {
       const path = window.location.pathname + window.location.search;
       window.history.replaceState(null, "", path);
     }
-    setPartnerEventOpen(false);
+    setPartnerNightOpen(false);
   }, []);
 
   useEffect(() => {
-    syncPartnerEventFromHash();
-    window.addEventListener("hashchange", syncPartnerEventFromHash);
-    return () => window.removeEventListener("hashchange", syncPartnerEventFromHash);
-  }, [syncPartnerEventFromHash]);
+    syncPartnerNightFromHash();
+    window.addEventListener("hashchange", syncPartnerNightFromHash);
+    return () => window.removeEventListener("hashchange", syncPartnerNightFromHash);
+  }, [syncPartnerNightFromHash]);
 
   useEffect(() => {
-    if (isPartnerEventHash(window.location.hash)) return;
+    if (window.location.hash === PARTNER_NIGHT_HASH) return;
 
     const timeoutId = window.setTimeout(() => {
-      if (isPartnerEventHash(window.location.hash)) return;
-      if (suppressTimedPartnerEventRef.current) return;
-      openPartnerEvent("timed");
-    }, PARTNER_EVENT_AUTO_DELAY_MS);
+      if (window.location.hash === PARTNER_NIGHT_HASH) return;
+      if (suppressTimedPartnerNightRef.current) return;
+      openPartnerNight("timed");
+    }, PARTNER_NIGHT_AUTO_DELAY_MS);
 
     return () => window.clearTimeout(timeoutId);
-  }, [openPartnerEvent]);
+  }, [openPartnerNight]);
 
-  const value = useMemo(() => ({ openPartnerEvent }), [openPartnerEvent]);
+  const value = useMemo(() => ({ openPartnerNight }), [openPartnerNight]);
 
   return (
-    <PartnerEventContext.Provider value={value}>
+    <PartnerNightContext.Provider value={value}>
       <PartnersPageContent copy={copy} locale={locale} />
-      <PartnerEventModal
-        open={partnerEventOpen}
-        onClose={closePartnerEvent}
-        placement={partnerEventPlacement}
-        modalCopy={copy.partnerEventModal}
+      <PartnerNightModal
+        open={partnerNightOpen}
+        onClose={closePartnerNight}
+        placement={partnerNightPlacement}
+        modalCopy={copy.partnerNightModal}
       />
-    </PartnerEventContext.Provider>
+    </PartnerNightContext.Provider>
   );
 }
