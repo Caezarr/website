@@ -99,6 +99,7 @@ export function PartnerEventModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const reduceMotion = useReducedMotion();
+  const userInitiated = placement !== "timed";
 
   useEffect(() => {
     setMounted(true);
@@ -108,7 +109,7 @@ export function PartnerEventModal({
     onClose();
   }, [onClose]);
 
-  useFocusTrap(dialogRef, open);
+  useFocusTrap(dialogRef, open && userInitiated);
 
   useEffect(() => {
     if (!open) return;
@@ -119,13 +120,15 @@ export function PartnerEventModal({
 
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (userInitiated) {
+      document.body.style.overflow = "hidden";
+    }
 
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [open, handleClose]);
+  }, [open, handleClose, userInitiated]);
 
   const handleRegister = () => {
     trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_EVENT_REGISTER_CLICK, {
@@ -174,7 +177,7 @@ export function PartnerEventModal({
           <motion.div
             ref={dialogRef}
             role="dialog"
-            aria-modal="true"
+            aria-modal={userInitiated}
             aria-labelledby={titleId}
             className={cn(
               radius.sm,

@@ -45,9 +45,26 @@ const partnerMeetingLinkProps = {
 
 const PARTNER_EVENT_OPEN_HASHES = new Set(["#partner-event", "#partner-night"]);
 const PARTNER_EVENT_AUTO_DELAY_MS = 5000;
+const PARTNER_EVENT_TIMED_SESSION_KEY = "wonka:partner-event-timed-dismissed";
 
 function isPartnerEventOpenHash(hash: string): boolean {
   return PARTNER_EVENT_OPEN_HASHES.has(hash);
+}
+
+function isPartnerEventTimedSuppressedInSession(): boolean {
+  try {
+    return sessionStorage.getItem(PARTNER_EVENT_TIMED_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function suppressPartnerEventTimedForSession(): void {
+  try {
+    sessionStorage.setItem(PARTNER_EVENT_TIMED_SESSION_KEY, "1");
+  } catch {
+    // sessionStorage unavailable
+  }
 }
 
 const PartnerNightContext = createContext<{
@@ -461,6 +478,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   const openPartnerNight = useCallback((placement: PartnerEventRegisterPlacement) => {
     if (placement !== "timed") {
       suppressTimedPartnerNightRef.current = true;
+      suppressPartnerEventTimedForSession();
     }
     setPartnerNightPlacement(placement);
     setPartnerNightOpen(true);
@@ -471,12 +489,14 @@ export function PartnersPage({ locale }: { locale: Locale }) {
     setPartnerNightOpen(open);
     if (open) {
       suppressTimedPartnerNightRef.current = true;
+      suppressPartnerEventTimedForSession();
       setPartnerNightPlacement("hero");
     }
   }, []);
 
   const closePartnerNight = useCallback(() => {
     suppressTimedPartnerNightRef.current = true;
+    suppressPartnerEventTimedForSession();
     if (isPartnerEventOpenHash(window.location.hash)) {
       const path = window.location.pathname + window.location.search;
       window.history.replaceState(null, "", path);
@@ -492,10 +512,12 @@ export function PartnersPage({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (isCookieOverlayOpen) return;
+    if (isPartnerEventTimedSuppressedInSession()) return;
     if (isPartnerEventOpenHash(window.location.hash)) return;
 
     const timeoutId = window.setTimeout(() => {
       if (isCookieOverlayOpen) return;
+      if (isPartnerEventTimedSuppressedInSession()) return;
       if (isPartnerEventOpenHash(window.location.hash)) return;
       if (suppressTimedPartnerNightRef.current) return;
       openPartnerNight("timed");
