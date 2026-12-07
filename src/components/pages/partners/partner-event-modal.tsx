@@ -18,13 +18,13 @@ import { headingClass, radius } from "@/lib/design-tokens";
 import {
   trackWebsiteEvent,
   WEBSITE_EVENTS,
-  type PartnerNightRegisterPlacement,
+  type PartnerEventRegisterPlacement,
 } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { PartnersCopy } from "@/views/copy/partners";
-import { PARTNER_NIGHT_FORM_URL } from "@/views/copy/partners";
+import { PARTNER_EVENT_FORM_URL } from "@/views/copy/partners";
 
-type ModalCopy = PartnersCopy["partnerNightModal"];
+type ModalCopy = PartnersCopy["partnerEventModal"];
 
 const DETAIL_ICONS: Record<
   ModalCopy["details"][number]["id"],
@@ -82,19 +82,19 @@ function useFocusTrap(
   }, [active, containerRef]);
 }
 
-interface PartnerNightModalProps {
+interface PartnerEventModalProps {
   open: boolean;
   onClose: () => void;
-  placement: PartnerNightRegisterPlacement;
+  placement: PartnerEventRegisterPlacement;
   modalCopy: ModalCopy;
 }
 
-export function PartnerNightModal({
+export function PartnerEventModal({
   open,
   onClose,
   placement,
   modalCopy: copy,
-}: PartnerNightModalProps) {
+}: PartnerEventModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -128,11 +128,11 @@ export function PartnerNightModal({
   }, [open, handleClose]);
 
   const handleRegister = () => {
-    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_NIGHT_REGISTER_CLICK, {
+    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_EVENT_REGISTER_CLICK, {
       placement,
     });
-    if (PARTNER_NIGHT_FORM_URL) {
-      window.open(PARTNER_NIGHT_FORM_URL, "_blank", "noopener,noreferrer");
+    if (PARTNER_EVENT_FORM_URL) {
+      window.open(PARTNER_EVENT_FORM_URL, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -209,7 +209,7 @@ export function PartnerNightModal({
               ×
             </span>
           </button>
-          <PartnerNightModalHeader titleId={titleId} copy={copy} />
+          <PartnerEventModalHeader titleId={titleId} copy={copy} />
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col">
@@ -274,7 +274,7 @@ export function PartnerNightModal({
   );
 }
 
-function PartnerNightModalHeader({
+function PartnerEventModalHeader({
   titleId,
   copy,
 }: {

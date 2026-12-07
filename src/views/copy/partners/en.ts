@@ -11,7 +11,7 @@ export const PARTNERS_COPY_EN = {
     subtitle:
       "Become a Wonka AI solutions partner and bring a controlled AI workspace to your clients.",
     primaryCta: "Become a partner",
-    secondaryCta: "Partner Night at our office · 17 December",
+    secondaryCta: "Partner Event at our office · 17 December",
   },
   whyPartner: {
     heading: "Why partner with Wonka AI?",
@@ -39,13 +39,13 @@ export const PARTNERS_COPY_EN = {
       },
     ],
   },
-  partnerNight: {
-    title: "Partner Night",
+  partnerEvent: {
+    title: "Partner Event",
     text: "Thursday 17 December at our Diegem office: a focused afternoon with fellow integrators, a short master class, a live demo of AI agents on Odoo and drinks with the Wonka AI team.",
     button: "Request your seat",
   },
-  partnerNightModal: {
-    title: "Partner Night",
+  partnerEventModal: {
+    title: "Partner Event",
     dateLine: "Thursday 17 December 2026 · our office in Diegem",
     description:
       "A focused afternoon at our office for integrators who want to see AI agents on Odoo in practice: a short master class, a live demo and the Wonka AI Partner Program, then drinks with the team. We keep the group small so there is time to talk and ask questions.",

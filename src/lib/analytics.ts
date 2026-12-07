@@ -17,10 +17,10 @@ export const WEBSITE_EVENTS = {
   FRANCE_DIAGNOSTIC_COMPLETE: "france_diagnostic_complete",
   FRANCE_BOOKING_CLICK: "france_booking_click",
   OFFICE_OPENING_REGISTER_CLICK: "office_opening_register_click",
-  PARTNER_NIGHT_REGISTER_CLICK: "partner_night_register_click",
+  PARTNER_EVENT_REGISTER_CLICK: "partner_event_register_click",
 } as const;
 
-export type PartnerNightRegisterPlacement = "hero" | "banner" | "timed";
+export type PartnerEventRegisterPlacement = "hero" | "banner" | "timed";
 
 export type WebsiteEvent = (typeof WEBSITE_EVENTS)[keyof typeof WEBSITE_EVENTS];
 

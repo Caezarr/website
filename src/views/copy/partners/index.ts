@@ -15,7 +15,7 @@ export function getPartnersCopy(locale: Locale): PartnersCopy {
   return BY_LOCALE[locale];
 }
 
-export const PARTNER_NIGHT_FORM_URL =
+export const PARTNER_EVENT_FORM_URL =
   "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tGoxC5TIu0qHSju9xicnP-YH6sqoFalFry_jngs4Pe1UMzQzQk1YRkczUFZDRUtZSTA3NkowVzdLSC4u";
 
 export const PARTNER_MEETING_URL =
