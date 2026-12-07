@@ -4,9 +4,9 @@ import { PartnersView, partnersMetadata } from "@/views/partners";
 export const dynamic = "force-static";
 
 export function generateMetadata(): Metadata {
-  return partnersMetadata();
+  return partnersMetadata("en");
 }
 
 export default function PartnersPageRoute() {
-  return <PartnersView />;
+  return <PartnersView locale="en" />;
 }

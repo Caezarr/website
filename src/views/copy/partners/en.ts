@@ -1,12 +1,6 @@
 import type { FaqItem } from "@/lib/types";
 
-export const PARTNER_NIGHT_FORM_URL =
-  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tGoxC5TIu0qHSju9xicnP-YH6sqoFalFry_jngs4Pe1UMzQzQk1YRkczUFZDRUtZSTA3NkowVzdLSC4u";
-
-export const PARTNER_MEETING_URL =
-  "https://bookings.cloud.microsoft/book/WonkaAIPartnerProgram@meetwonka.com/s/24N-TUHNxEeerq1aehvMkg2?ismsaljsauthenabled";
-
-export const PARTNERS_COPY = {
+export const PARTNERS_COPY_EN = {
   seo: {
     title: "Wonka AI Partner Program · Offer sovereign AI to your clients | Wonka AI",
     description:
@@ -103,14 +97,32 @@ export const PARTNERS_COPY = {
     odoo: {
       title: "Odoo integrators",
       body: "Wonka Workspace works on a client's Odoo through our own Odoo connector, so your consultants can build agents for quotes, purchase follow-up or weekly sales reports from the first project, right next to your Odoo implementations.",
-      linkLabel: "See Wonka Workspace for Odoo",
-      href: "/wonka-chat/odoo",
     },
     it: {
       title: "IT and ERP partners",
       body: "Not working with Odoo? You are just as welcome, because Wonka Workspace has 120+ connectors, from SharePoint, Teams and Outlook to Salesforce and other ERPs, so you can offer the same AI to clients on any stack.",
       linkLabel: "Browse all connectors",
       href: "/connectors",
+      moreLabel: "and more",
+    },
+    currentPartners: {
+      heading: "Our current partners",
+      logos: [
+        {
+          name: "Accomodata",
+          src: "/images/partners/accomodata.png",
+          width: 200,
+          height: 40,
+          href: "https://www.accomodata.be/",
+        },
+        {
+          name: "Odovia",
+          src: "/images/partners/odovia.png",
+          width: 220,
+          height: 48,
+          href: "https://www.odovia.com/en",
+        },
+      ],
     },
   },
   whatYouGet: {
@@ -130,6 +142,7 @@ export const PARTNERS_COPY = {
       },
       {
         id: "commission",
+        stat: "15 to 25%",
         title: "Commission on every client",
         body: "Earn 15 to 25% commission on the licences of every client you bring, depending on the plan they choose.",
         variant: "large-stat" as const,
@@ -139,6 +152,14 @@ export const PARTNERS_COPY = {
         title: "A place on our partner page",
         body: "Certified partners are listed on wonka-ai.com, where companies looking for an implementation partner can find you.",
         variant: "small" as const,
+      },
+      {
+        id: "services",
+        stat: "100%",
+        title: "Of the services you sell, you keep",
+        body: "Implementation, configuration and support on Wonka Workspace stay entirely yours. Wonka AI earns on product licences only; you price and invoice the work you deliver to your clients based on your rate.",
+        variant: "large-stat" as const,
+        wide: true,
       },
     ],
   },
@@ -192,6 +213,10 @@ export const PARTNERS_COPY = {
           "You earn 15 to 25% commission on the licences of every client you bring, depending on the plan they choose. The full terms are in the partner agreement we go through together.",
       },
       {
+        question: "Do you take commission on the services we offer?",
+        answer: "No.",
+      },
+      {
         question: "How does my team get certified?",
         answer:
           "One consultant completes the online training and then shows us a working agent in a 30-minute demo call, within 30 days of signing.",
@@ -223,4 +248,4 @@ export const PARTNERS_COPY = {
       },
     ] satisfies FaqItem[],
   },
-} as const;
+};
