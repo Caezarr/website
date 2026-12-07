@@ -23,13 +23,16 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Surface } from "@/components/ui/surface";
+import type { Locale } from "@/i18n/config";
+import { localizeHref } from "@/i18n/routes";
 import { useT } from "@/i18n/use-t";
 import { headingClass, radius } from "@/lib/design-tokens";
 import { meetingTrackProps } from "@/lib/meeting-track";
 import { cn } from "@/lib/utils";
 import { HOME_V2_WORKSPACE_TOUR } from "@/views/copy/home-v2";
 import type { PartnerNightRegisterPlacement } from "@/lib/analytics";
-import { PARTNER_MEETING_URL, PARTNERS_COPY } from "@/views/copy/partners";
+import type { PartnersCopy } from "@/views/copy/partners";
+import { PARTNER_MEETING_URL, getPartnersCopy } from "@/views/copy/partners";
 
 const partnerMeetingLinkProps = {
   href: PARTNER_MEETING_URL,
@@ -131,8 +134,13 @@ function BentoCard({
   );
 }
 
-function PartnersPageContent() {
-  const copy = PARTNERS_COPY;
+function PartnersPageContent({
+  copy,
+  locale,
+}: {
+  copy: PartnersCopy;
+  locale: Locale;
+}) {
   const t = useT();
   const { openPartnerNight } = usePartnerNightContext();
 
@@ -218,9 +226,6 @@ function PartnersPageContent() {
                 />
                 <h3 className={cn(headingClass.card, "mt-8")}>{copy.whoCan.odoo.title}</h3>
                 <p className="type-paragraph-m mt-4 text-text/62">{copy.whoCan.odoo.body}</p>
-                <Link href={copy.whoCan.odoo.href} className={MUTED_LINK}>
-                  {copy.whoCan.odoo.linkLabel} →
-                </Link>
               </Surface>
 
               <Surface variant="card" className="bg-background p-8 md:p-10">
@@ -240,15 +245,58 @@ function PartnersPageContent() {
                       className="size-[1.625rem] object-contain opacity-80"
                     />
                   ))}
-                  <span className="type-paragraph-s text-text/55">and more</span>
+                  <span className="type-paragraph-s text-text/55">
+                    {copy.whoCan.it.moreLabel}
+                  </span>
                 </div>
                 <h3 className={cn(headingClass.card, "mt-8")}>{copy.whoCan.it.title}</h3>
                 <p className="type-paragraph-m mt-4 text-text/62">{copy.whoCan.it.body}</p>
-                <Link href={copy.whoCan.it.href} className={MUTED_LINK}>
+                <Link
+                  href={localizeHref(copy.whoCan.it.href, locale)}
+                  className={MUTED_LINK}
+                >
                   {copy.whoCan.it.linkLabel} →
                 </Link>
               </Surface>
             </div>
+
+            <Surface
+              variant="card"
+              className="mt-5 bg-background p-8 md:mt-6 md:p-10"
+            >
+              <h3 className={cn(headingClass.card, "text-center")}>
+                {copy.whoCan.currentPartners.heading}
+              </h3>
+              <ul className="mt-8 flex flex-wrap items-center justify-center gap-10 md:gap-16">
+                {copy.whoCan.currentPartners.logos.map((logo) => {
+                  const image = (
+                    <Image
+                      src={logo.src}
+                      alt={logo.name}
+                      width={logo.width}
+                      height={logo.height}
+                      className="h-10 w-auto max-w-[11rem] object-contain object-center md:h-12 md:max-w-[13rem]"
+                    />
+                  );
+                  return (
+                    <li key={logo.name}>
+                      {"href" in logo && logo.href ? (
+                        <a
+                          href={logo.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block rounded-xs transition-opacity hover:opacity-80"
+                        >
+                          {image}
+                        </a>
+                      ) : (
+                        image
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </Surface>
           </ScrollReveal>
         </Section>
       </PartnerBand>
@@ -285,7 +333,7 @@ function PartnersPageContent() {
       <Section className={cn(SECTION_PAD, "pt-12 md:pt-14")}>
         <ScrollReveal>
           <SectionHeader align="center" heading={copy.whatYouGet.heading} />
-          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:grid-rows-2 md:items-stretch">
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-stretch">
             {copy.whatYouGet.cards.map((card) => {
               if (card.variant === "large-visual") {
                 return (
@@ -303,10 +351,13 @@ function PartnersPageContent() {
                 return (
                   <BentoCard
                     key={card.id}
-                    className="flex h-full min-h-0 flex-col justify-between gap-6"
+                    className={cn(
+                      "flex h-full min-h-0 flex-col justify-between gap-6",
+                      "wide" in card && card.wide && "md:col-span-2",
+                    )}
                   >
                     <p className={cn(headingClass.section, "text-text text-balance")}>
-                      15 to 25%
+                      {card.stat}
                     </p>
                     <div>
                       <h3 className={headingClass.card}>{card.title}</h3>
@@ -392,7 +443,8 @@ function PartnersPageContent() {
   );
 }
 
-export function PartnersPage() {
+export function PartnersPage({ locale }: { locale: Locale }) {
+  const copy = getPartnersCopy(locale);
   const [partnerNightOpen, setPartnerNightOpen] = useState(false);
   const [partnerNightPlacement, setPartnerNightPlacement] =
     useState<PartnerNightRegisterPlacement>("hero");
@@ -428,11 +480,12 @@ export function PartnersPage() {
 
   return (
     <PartnerNightContext.Provider value={value}>
-      <PartnersPageContent />
+      <PartnersPageContent copy={copy} locale={locale} />
       <PartnerNightModal
         open={partnerNightOpen}
         onClose={closePartnerNight}
         placement={partnerNightPlacement}
+        modalCopy={copy.partnerNightModal}
       />
     </PartnerNightContext.Provider>
   );

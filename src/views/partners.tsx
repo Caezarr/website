@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { PartnersPage } from "@/components/pages/partners/partners-page";
-import { buildMetadata } from "@/lib/seo";
-import { PARTNERS_COPY } from "@/views/copy/partners";
+import type { Locale } from "@/i18n/config";
+import { getPartnersCopy } from "@/views/copy/partners";
+import { buildCommercialMetadata } from "@/lib/seo";
 
-export function partnersMetadata(): Metadata {
-  const { seo } = PARTNERS_COPY;
-  return buildMetadata(
+export function partnersMetadata(locale: Locale): Metadata {
+  const { seo } = getPartnersCopy(locale);
+  return buildCommercialMetadata(
     { metaTitle: seo.title, metaDescription: seo.description, ogImage: null },
-    { path: "/partners" },
+    "partners",
+    locale,
+    seo.title,
   );
 }
 
-export function PartnersView() {
-  return <PartnersPage />;
+export function PartnersView({ locale }: { locale: Locale }) {
+  return <PartnersPage locale={locale} />;
 }

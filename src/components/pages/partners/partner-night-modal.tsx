@@ -20,9 +20,10 @@ import {
   type PartnerNightRegisterPlacement,
 } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { PARTNER_NIGHT_FORM_URL, PARTNERS_COPY } from "@/views/copy/partners";
+import type { PartnersCopy } from "@/views/copy/partners";
+import { PARTNER_NIGHT_FORM_URL } from "@/views/copy/partners";
 
-type ModalCopy = typeof PARTNERS_COPY.partnerNightModal;
+type ModalCopy = PartnersCopy["partnerNightModal"];
 
 const DETAIL_ICONS: Record<
   ModalCopy["details"][number]["id"],
@@ -83,17 +84,18 @@ interface PartnerNightModalProps {
   open: boolean;
   onClose: () => void;
   placement: PartnerNightRegisterPlacement;
+  modalCopy: ModalCopy;
 }
 
 export function PartnerNightModal({
   open,
   onClose,
   placement,
+  modalCopy: copy,
 }: PartnerNightModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
-  const copy = PARTNERS_COPY.partnerNightModal;
 
   useEffect(() => {
     setMounted(true);

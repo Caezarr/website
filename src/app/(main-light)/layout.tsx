@@ -5,5 +5,9 @@ export default function MainLightLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <PageLayout headerVariant="inline-light">{children}</PageLayout>;
+  return (
+    <PageLayout headerVariant="inline-light" locale="en">
+      {children}
+    </PageLayout>
+  );
 }
