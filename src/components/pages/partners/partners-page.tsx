@@ -474,10 +474,14 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   const [partnerNightPlacement, setPartnerNightPlacement] =
     useState<PartnerEventRegisterPlacement>("hero");
   const suppressTimedPartnerNightRef = useRef(false);
+  // True only while the modal is open because the URL hash asked for it,
+  // so navigating away from that hash (Back, hash links) closes it again.
+  const openedFromHashRef = useRef(false);
 
   const openPartnerEventFullModal = useCallback(() => {
     suppressTimedPartnerNightRef.current = true;
     suppressPartnerEventTimedForSession();
+    openedFromHashRef.current = false;
     setPartnerNightPlacement("banner");
     setPartnerNightOpen(true);
   }, []);
@@ -487,13 +491,21 @@ export function PartnersPage({ locale }: { locale: Locale }) {
       suppressTimedPartnerNightRef.current = true;
       suppressPartnerEventTimedForSession();
     }
+    openedFromHashRef.current = false;
     setPartnerNightPlacement(placement);
     setPartnerNightOpen(true);
   }, []);
 
   const syncPartnerNightFromHash = useCallback(() => {
-    if (!isPartnerEventOpenHash(window.location.hash)) return;
+    if (!isPartnerEventOpenHash(window.location.hash)) {
+      if (openedFromHashRef.current) {
+        openedFromHashRef.current = false;
+        setPartnerNightOpen(false);
+      }
+      return;
+    }
 
+    openedFromHashRef.current = true;
     suppressTimedPartnerNightRef.current = true;
     suppressPartnerEventTimedForSession();
     setPartnerNightPlacement("hero");
@@ -501,6 +513,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   }, []);
 
   const closePartnerNight = useCallback(() => {
+    openedFromHashRef.current = false;
     suppressTimedPartnerNightRef.current = true;
     suppressPartnerEventTimedForSession();
     if (isPartnerEventOpenHash(window.location.hash)) {
