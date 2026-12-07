@@ -18,6 +18,7 @@ import {
   PartnerIconTraining,
 } from "@/components/pages/partners/partner-line-icons";
 import { FaqSection } from "@/components/sections/faq-section";
+import { useCookieConsent } from "@/components/cookie-consent/cookie-consent-provider";
 import { TourVideoPlayButton } from "@/components/sections/hero-video-poster";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -451,6 +452,7 @@ function PartnersPageContent({
 
 export function PartnersPage({ locale }: { locale: Locale }) {
   const copy = getPartnersCopy(locale);
+  const { isCookieOverlayOpen } = useCookieConsent();
   const [partnerNightOpen, setPartnerNightOpen] = useState(false);
   const [partnerNightPlacement, setPartnerNightPlacement] =
     useState<PartnerEventRegisterPlacement>("hero");
@@ -489,16 +491,18 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   }, [syncPartnerNightFromHash]);
 
   useEffect(() => {
+    if (isCookieOverlayOpen) return;
     if (isPartnerEventOpenHash(window.location.hash)) return;
 
     const timeoutId = window.setTimeout(() => {
+      if (isCookieOverlayOpen) return;
       if (isPartnerEventOpenHash(window.location.hash)) return;
       if (suppressTimedPartnerNightRef.current) return;
       openPartnerNight("timed");
     }, PARTNER_EVENT_AUTO_DELAY_MS);
 
     return () => window.clearTimeout(timeoutId);
-  }, [openPartnerNight]);
+  }, [isCookieOverlayOpen, openPartnerNight]);
 
   const value = useMemo(() => ({ openPartnerNight }), [openPartnerNight]);
 

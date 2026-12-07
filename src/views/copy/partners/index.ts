@@ -11,8 +11,35 @@ const BY_LOCALE: Record<Locale, PartnersCopy> = {
   nl: PARTNERS_COPY_NL,
 };
 
+type LegacyPartnersFields = {
+  partnerNight?: PartnersCopy["partnerEvent"];
+  partnerNightModal?: PartnersCopy["partnerEventModal"];
+};
+
+/** Supports legacy `partnerNight*` keys during Partner Event rename rollout. */
+function normalizePartnersCopy(
+  raw: PartnersCopy & LegacyPartnersFields,
+): PartnersCopy {
+  const fallback = PARTNERS_COPY_EN;
+  const partnerEvent =
+    raw.partnerEvent ?? raw.partnerNight ?? fallback.partnerEvent;
+  const partnerEventModal =
+    raw.partnerEventModal ??
+    raw.partnerNightModal ??
+    fallback.partnerEventModal;
+
+  if (
+    raw.partnerEvent === partnerEvent &&
+    raw.partnerEventModal === partnerEventModal
+  ) {
+    return raw;
+  }
+
+  return { ...raw, partnerEvent, partnerEventModal };
+}
+
 export function getPartnersCopy(locale: Locale): PartnersCopy {
-  return BY_LOCALE[locale];
+  return normalizePartnersCopy(BY_LOCALE[locale]);
 }
 
 export const PARTNER_EVENT_FORM_URL =
