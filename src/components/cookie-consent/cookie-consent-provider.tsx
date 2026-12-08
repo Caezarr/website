@@ -37,6 +37,8 @@ type CookieConsentContextValue = {
   openPreferences: () => void;
   closePreferences: () => void;
   isPreferencesOpen: boolean;
+  /** Banner or preferences modal is open — block other fullscreen overlays. */
+  isCookieOverlayOpen: boolean;
 };
 
 const CookieConsentContext = createContext<CookieConsentContextValue>({
@@ -48,6 +50,7 @@ const CookieConsentContext = createContext<CookieConsentContextValue>({
   openPreferences: () => {},
   closePreferences: () => {},
   isPreferencesOpen: false,
+  isCookieOverlayOpen: false,
 });
 
 export function useCookieConsent() {
@@ -177,6 +180,8 @@ export function CookieConsentProvider({
   const openPreferences = useCallback(() => setIsPreferencesOpen(true), []);
   const closePreferences = useCallback(() => setIsPreferencesOpen(false), []);
 
+  const isCookieOverlayOpen = bannerVisible || isPreferencesOpen;
+
   return (
     <CookieConsentContext.Provider
       value={{
@@ -188,6 +193,7 @@ export function CookieConsentProvider({
         openPreferences,
         closePreferences,
         isPreferencesOpen,
+        isCookieOverlayOpen,
       }}
     >
       {children}

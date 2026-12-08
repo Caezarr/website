@@ -12,7 +12,7 @@ export const PARTNERS_COPY_NL = {
     subtitle:
       "Sluit u aan bij het Wonka AI-partnerprogramma en breng een gecontroleerde AI-workspace naar uw klanten met Wonka Workspace.",
     primaryCta: "Partner worden",
-    secondaryCta: "Partner Night op ons kantoor · 17 december",
+    secondaryCta: "Partner Event op ons kantoor · 17 december",
   },
   whyPartner: {
     heading: "Waarom partner worden van Wonka AI?",
@@ -40,13 +40,13 @@ export const PARTNERS_COPY_NL = {
       },
     ],
   },
-  partnerNight: {
-    title: "Partner Night",
+  partnerEvent: {
+    title: "Partner Event",
     text: "Donderdag 17 december op ons kantoor in Diegem: een gerichte namiddag met mede-integrators, een korte masterclass, een live demo van AI-agents op Odoo en een drankje met het Wonka AI-team.",
     button: "Plaats aanvragen",
   },
-  partnerNightModal: {
-    title: "Partner Night",
+  partnerEventModal: {
+    title: "Partner Event",
     dateLine: "Donderdag 17 december 2026 · ons kantoor in Diegem",
     description:
       "Een gerichte namiddag op ons kantoor voor integrators die AI-agents op Odoo in de praktijk willen zien: korte masterclass, live demo en het Wonka AI-partnerprogramma, daarna een drankje met het team. We houden de groep beperkt zodat er tijd is om te praten en vragen te stellen.",
@@ -54,6 +54,7 @@ export const PARTNERS_COPY_NL = {
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=(re)space+Airport,+De+Kleetlaan+2,+1831+Diegem",
     registerButton: "Plaats aanvragen",
+    seeDetailsLabel: "Bekijk details",
     deadlineNote:
       "Schrijf u in vóór maandag 14 december. We ontvangen een beperkte groep op ons kantoor en bevestigen elke inschrijving persoonlijk.",
     closeAriaLabel: "Sluiten",
