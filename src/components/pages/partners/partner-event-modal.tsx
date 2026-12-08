@@ -184,7 +184,7 @@ function PartnerEventTimedCard({
     >
         <Surface
           variant="card"
-          className="border-border pointer-events-auto border p-5 shadow-[0_4px_24px_rgba(0,0,0,0.12),_0_1px_1px_rgba(0,0,0,0.06)]"
+          className="bg-background border-border pointer-events-auto border p-5 shadow-[0_4px_24px_rgba(0,0,0,0.12),_0_1px_1px_rgba(0,0,0,0.06)]"
         >
           <div className="flex gap-3">
             <div className="min-w-0 flex-1">
