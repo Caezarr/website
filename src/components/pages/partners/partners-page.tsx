@@ -43,7 +43,14 @@ const partnerMeetingLinkProps = {
   ...meetingTrackProps("partner-program"),
 };
 
-const PARTNER_EVENT_OPEN_HASHES = new Set(["#partner-event", "#partner-night"]);
+const PARTNER_EVENT_HASH = "#partner-event";
+/** @deprecated Old deeplinks; treated like #partner-event */
+const PARTNER_EVENT_LEGACY_HASH = "#partner-night";
+
+const PARTNER_EVENT_OPEN_HASHES = new Set([
+  PARTNER_EVENT_HASH,
+  PARTNER_EVENT_LEGACY_HASH,
+]);
 const PARTNER_EVENT_AUTO_DELAY_MS = 5000;
 const PARTNER_EVENT_TIMED_SESSION_KEY = "wonka:partner-event-timed-dismissed";
 
@@ -67,8 +74,8 @@ function suppressPartnerEventTimedForSession(): void {
   }
 }
 
-const PartnerNightContext = createContext<{
-  openPartnerNight: (placement: PartnerEventRegisterPlacement) => void;
+const PartnerEventContext = createContext<{
+  openPartnerEvent: (placement: PartnerEventRegisterPlacement) => void;
 } | null>(null);
 
 const SECTION_PAD = "py-16 md:py-20";
@@ -77,9 +84,9 @@ const CARD_BODY = "type-paragraph-m text-text/62";
 const MUTED_LINK =
   "type-paragraph-m mt-6 inline-flex items-center gap-1 text-text/80 underline underline-offset-4 transition-colors hover:text-text";
 
-function usePartnerNightContext() {
-  const ctx = useContext(PartnerNightContext);
-  if (!ctx) throw new Error("PartnerNightContext missing");
+function usePartnerEventContext() {
+  const ctx = useContext(PartnerEventContext);
+  if (!ctx) throw new Error("PartnerEventContext missing");
   return ctx;
 }
 
@@ -166,7 +173,7 @@ function PartnersPageContent({
   locale: Locale;
 }) {
   const t = useT();
-  const { openPartnerNight } = usePartnerNightContext();
+  const { openPartnerEvent } = usePartnerEventContext();
 
   const faqData = useMemo(
     () => ({
@@ -192,7 +199,7 @@ function PartnersPageContent({
               type="button"
               variant="secondary"
               className="h-[2.6875rem] px-[1.125rem] type-paragraph-m-bold text-text/80"
-              onClick={() => openPartnerNight("hero")}
+              onClick={() => openPartnerEvent("hero")}
             >
               {copy.hero.secondaryCta}
             </Button>
@@ -327,7 +334,7 @@ function PartnersPageContent({
 
       <Section className={cn(SECTION_PAD, "pt-10 md:pt-12")}>
         <ScrollReveal>
-          <div id="partner-night">
+          <div id="partner-event">
             <NaturePanel
               imageSrc="/images/how-to-start/how-to-start-bg.avif"
               overlay="gradient"
@@ -344,7 +351,7 @@ function PartnersPageContent({
                   type="button"
                   variant="primary"
                   className="w-fit shrink-0 self-start md:self-center"
-                  onClick={() => openPartnerNight("banner")}
+                  onClick={() => openPartnerEvent("banner")}
                 >
                   {copy.partnerEvent.button}
                 </Button>
@@ -470,64 +477,70 @@ function PartnersPageContent({
 export function PartnersPage({ locale }: { locale: Locale }) {
   const copy = getPartnersCopy(locale);
   const { isCookieOverlayOpen } = useCookieConsent();
-  const [partnerNightOpen, setPartnerNightOpen] = useState(false);
-  const [partnerNightPlacement, setPartnerNightPlacement] =
+  const [partnerEventOpen, setPartnerEventOpen] = useState(false);
+  const [partnerEventPlacement, setPartnerEventPlacement] =
     useState<PartnerEventRegisterPlacement>("hero");
-  const suppressTimedPartnerNightRef = useRef(false);
-  // True only while the modal is open because the URL hash asked for it,
-  // so navigating away from that hash (Back, hash links) closes it again.
+  const suppressTimedPartnerEventRef = useRef(false);
   const openedFromHashRef = useRef(false);
 
   const openPartnerEventFullModal = useCallback(() => {
-    suppressTimedPartnerNightRef.current = true;
+    suppressTimedPartnerEventRef.current = true;
     suppressPartnerEventTimedForSession();
     openedFromHashRef.current = false;
-    setPartnerNightPlacement("banner");
-    setPartnerNightOpen(true);
+    setPartnerEventPlacement("banner");
+    setPartnerEventOpen(true);
   }, []);
 
-  const openPartnerNight = useCallback((placement: PartnerEventRegisterPlacement) => {
+  const openPartnerEvent = useCallback((placement: PartnerEventRegisterPlacement) => {
     if (placement !== "timed") {
-      suppressTimedPartnerNightRef.current = true;
+      suppressTimedPartnerEventRef.current = true;
       suppressPartnerEventTimedForSession();
     }
     openedFromHashRef.current = false;
-    setPartnerNightPlacement(placement);
-    setPartnerNightOpen(true);
+    setPartnerEventPlacement(placement);
+    setPartnerEventOpen(true);
   }, []);
 
-  const syncPartnerNightFromHash = useCallback(() => {
+  const syncPartnerEventFromHash = useCallback(() => {
     if (!isPartnerEventOpenHash(window.location.hash)) {
       if (openedFromHashRef.current) {
         openedFromHashRef.current = false;
-        setPartnerNightOpen(false);
+        setPartnerEventOpen(false);
       }
       return;
     }
 
+    if (window.location.hash === PARTNER_EVENT_LEGACY_HASH) {
+      const path =
+        window.location.pathname +
+        window.location.search +
+        PARTNER_EVENT_HASH;
+      window.history.replaceState(null, "", path);
+    }
+
     openedFromHashRef.current = true;
-    suppressTimedPartnerNightRef.current = true;
+    suppressTimedPartnerEventRef.current = true;
     suppressPartnerEventTimedForSession();
-    setPartnerNightPlacement("hero");
-    setPartnerNightOpen(true);
+    setPartnerEventPlacement("hero");
+    setPartnerEventOpen(true);
   }, []);
 
-  const closePartnerNight = useCallback(() => {
+  const closePartnerEvent = useCallback(() => {
     openedFromHashRef.current = false;
-    suppressTimedPartnerNightRef.current = true;
+    suppressTimedPartnerEventRef.current = true;
     suppressPartnerEventTimedForSession();
     if (isPartnerEventOpenHash(window.location.hash)) {
       const path = window.location.pathname + window.location.search;
       window.history.replaceState(null, "", path);
     }
-    setPartnerNightOpen(false);
+    setPartnerEventOpen(false);
   }, []);
 
   useEffect(() => {
-    syncPartnerNightFromHash();
-    window.addEventListener("hashchange", syncPartnerNightFromHash);
-    return () => window.removeEventListener("hashchange", syncPartnerNightFromHash);
-  }, [syncPartnerNightFromHash]);
+    syncPartnerEventFromHash();
+    window.addEventListener("hashchange", syncPartnerEventFromHash);
+    return () => window.removeEventListener("hashchange", syncPartnerEventFromHash);
+  }, [syncPartnerEventFromHash]);
 
   useEffect(() => {
     if (isCookieOverlayOpen) return;
@@ -538,26 +551,26 @@ export function PartnersPage({ locale }: { locale: Locale }) {
       if (isCookieOverlayOpen) return;
       if (isPartnerEventTimedSuppressedInSession()) return;
       if (isPartnerEventOpenHash(window.location.hash)) return;
-      if (suppressTimedPartnerNightRef.current) return;
-      openPartnerNight("timed");
+      if (suppressTimedPartnerEventRef.current) return;
+      openPartnerEvent("timed");
     }, PARTNER_EVENT_AUTO_DELAY_MS);
 
     return () => window.clearTimeout(timeoutId);
-  }, [isCookieOverlayOpen, openPartnerNight]);
+  }, [isCookieOverlayOpen, openPartnerEvent]);
 
-  const value = useMemo(() => ({ openPartnerNight }), [openPartnerNight]);
+  const value = useMemo(() => ({ openPartnerEvent }), [openPartnerEvent]);
 
   return (
-    <PartnerNightContext.Provider value={value}>
+    <PartnerEventContext.Provider value={value}>
       <PartnersPageContent copy={copy} locale={locale} />
       <PartnerEventModal
-        open={partnerNightOpen}
-        onClose={closePartnerNight}
-        placement={partnerNightPlacement}
+        open={partnerEventOpen}
+        onClose={closePartnerEvent}
+        placement={partnerEventPlacement}
         bannerCopy={copy.partnerEvent}
         modalCopy={copy.partnerEventModal}
         onOpenFullModal={openPartnerEventFullModal}
       />
-    </PartnerNightContext.Provider>
+    </PartnerEventContext.Provider>
   );
 }

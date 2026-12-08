@@ -11,7 +11,7 @@ const BY_LOCALE: Record<Locale, PartnersCopy> = {
   nl: PARTNERS_COPY_NL,
 };
 
-/** Pre-rename keys still on `main` / stale dev bundles (partnerNight* → partnerEvent*). */
+/** Legacy copy field names before Partner Event rename (runtime guard only). */
 type PartnersCopySource = PartnersCopy & {
   partnerNight?: PartnersCopy["partnerEvent"];
   partnerNightModal?: PartnersCopy["partnerEventModal"];

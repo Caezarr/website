@@ -167,7 +167,7 @@ function PartnerEventTimedCard({
   }, [onClose]);
 
   const handleRegister = () => {
-    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_NIGHT_REGISTER_CLICK, {
+    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_EVENT_REGISTER_CLICK, {
       placement: "timed",
     });
     if (PARTNER_EVENT_FORM_URL) {
@@ -267,7 +267,7 @@ function PartnerEventFullModal({
   }, [handleClose]);
 
   const handleRegister = () => {
-    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_NIGHT_REGISTER_CLICK, {
+    trackWebsiteEvent(WEBSITE_EVENTS.PARTNER_EVENT_REGISTER_CLICK, {
       placement,
     });
     if (PARTNER_EVENT_FORM_URL) {
