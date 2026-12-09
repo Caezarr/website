@@ -41,12 +41,26 @@ function MemberCard({
   member,
   index,
   linkedinLabel,
+  placeholderCard,
 }: {
   member: TeamMember;
   index: number;
   linkedinLabel: (name: string) => string;
+  placeholderCard: { title: string; body: string };
 }) {
   const scene = AVATAR_SCENES[index % AVATAR_SCENES.length];
+
+  if (member.isPlaceholder) {
+    return (
+      <li>
+        <div className="border-border bg-mid-gray relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-sm border border-dashed p-6 text-center">
+          <p className="font-serif text-xl text-black">{placeholderCard.title}</p>
+          <p className="type-paragraph-m mt-3 text-black/55">{placeholderCard.body}</p>
+        </div>
+      </li>
+    );
+  }
+
   return (
     <li className="group">
       <div className="bg-light-gray relative aspect-[4/5] overflow-hidden rounded-sm">
@@ -130,10 +144,11 @@ export async function TeamPage({ locale = "en" }: { locale?: Locale }) {
         <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
           {TEAM.map((member, i) => (
             <MemberCard
-              key={member.name}
+              key={member.isPlaceholder ? "placeholder" : member.name}
               member={member}
               index={i}
               linkedinLabel={copy.linkedinLabel}
+              placeholderCard={copy.placeholderCard}
             />
           ))}
         </ul>
