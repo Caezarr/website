@@ -155,7 +155,6 @@ export function Menu({
     "aria-controls"?: string;
     onClick: () => void;
     onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
-    ref: (node: HTMLButtonElement | null) => void;
   }) => ReactNode;
   entries: MenuEntry[];
   onSelect: (id: string) => void;
@@ -165,12 +164,11 @@ export function Menu({
   selection?: "none" | "single";
 }) {
   const [open, setOpen] = useState(defaultOpen);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const anchorRef = useRef<HTMLSpanElement>(null);
   const menuId = useId();
   const close = () => {
     setOpen(false);
-    triggerRef.current?.focus();
+    anchorRef.current?.querySelector<HTMLElement>('[aria-haspopup="menu"]')?.focus();
   };
   useEffect(() => {
     if (!open) return;
@@ -192,9 +190,6 @@ export function Menu({
             event.preventDefault();
             setOpen(true);
           }
-        },
-        ref: (node) => {
-          triggerRef.current = node;
         },
       })}
       {open ? (
@@ -422,9 +417,12 @@ export function FormDialog({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const formId = useId();
-  useEffect(() => {
+  // Clear a stale error each time the dialog opens (state adjusted during render, no effect).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) setError(undefined);
-  }, [open]);
+  }
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (submitDisabled || busy) return;
