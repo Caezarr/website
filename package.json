@@ -14,7 +14,7 @@
     "predev": "bun run ds:build && bun run chat:preview:build",
     "dev": "next dev --turbopack",
     "prebuild": "bun run ds:build && bun run chat:preview:build",
-    "build": "next build && node scripts/externalize-next-flight.mjs",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
