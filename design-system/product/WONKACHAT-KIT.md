@@ -61,18 +61,18 @@ The rules below are the short version. Each one is in the rule catalog with a ch
 
 ## Follow-ups for WonkaChat production
 
-The audit found these production issues. Each one is a candidate ticket in the WonkaChat repo.
+The audit found these production issues. Items 1 to 7 and the stale `DESIGN.md` are filed in Azure DevOps with a fix PR to `dev` (AB numbers below). Items 8 to 10 are still open.
 
-1. Change `--text-secondary` / `--text-tertiary` (`#76766b`) to an AA-safe value such as `#6a6a60`, which affects the whole sidebar. Give tertiary its own value or remove it.
-2. Fix the primary button radius: `.wonka-signal-button` is 4px while every sibling is 8px. Remove `.wonka-primary-button` as a second primary.
-3. Move Radix `DropdownMenu` onto tokens (it uses hard-coded `bg-white`, `gray-100` and `text-gray-700`) and align all menus on one surface and item height.
-4. Fix the toast close and secondary action, which use white-on-colour classes on a white card.
-5. Give the `Select` trigger a focus style (it has `focus:outline-none` and nothing replaces it). `Textarea` uses `:focus` instead of `:focus-visible`.
-6. Stop the Agents card from nesting buttons: it is `role=button` with the pin and ⋯ buttons inside it (axe `nested-interactive`). Use a stretched title button instead.
-7. Replace `OGDialogTemplate`'s dark `selection` button and `AlertDialogAction`'s `bg-gray-900` with `Button variant="submit|destructive"`.
+1. Change `--text-secondary` / `--text-tertiary` (`#76766b`) to an AA-safe value such as `#6a6a60`, which affects the whole sidebar. Give tertiary its own value or remove it. (AB#7495)
+2. Fix the primary button radius: `.wonka-signal-button` is 4px while every sibling is 8px. Remove `.wonka-primary-button` as a second primary. (AB#7498)
+3. Move Radix `DropdownMenu` onto tokens (it uses hard-coded `bg-white`, `gray-100` and `text-gray-700`) and align all menus on one surface and item height. (AB#7497)
+4. Fix the toast close and secondary action, which use white-on-colour classes on a white card. (AB#7496)
+5. Give the `Select` trigger a focus style (it has `focus:outline-none` and nothing replaces it). `Textarea` uses `:focus` instead of `:focus-visible`. (AB#7499)
+6. Stop the Agents card from nesting buttons: it is `role=button` with the pin and ⋯ buttons inside it (axe `nested-interactive`). Use a stretched title button instead. (AB#7500)
+7. Replace `OGDialogTemplate`'s dark `selection` button and `AlertDialogAction`'s `bg-gray-900` with `Button variant="submit|destructive"`. (AB#7501)
 8. Bring the Projects and Templates cards, skeletons and section labels to the Agents look.
 9. Remove the duplicate `.tooltip` rule (12px vs 16px).
-10. Delete the unused `ToolsDropdown.tsx` / `MCPSubMenu.tsx` and the stale root `DESIGN.md`, which still describes the purple brand.
+10. Delete the unused `ToolsDropdown.tsx` / `MCPSubMenu.tsx`. (The stale root `DESIGN.md` is refreshed in AB#7494.)
 
 ## What the kit does not do
 
