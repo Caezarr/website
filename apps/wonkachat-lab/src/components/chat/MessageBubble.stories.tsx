@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import MessageBubble, { TypingIndicator } from './MessageBubble';
 
 const meta: Meta<typeof MessageBubble> = {
-  title: 'Chat/MessageBubble',
+  title: 'Legacy/Chat/MessageBubble',
   component: MessageBubble,
 };
 export default meta;

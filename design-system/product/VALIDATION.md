@@ -19,3 +19,5 @@ Correction de classement : les huit familles Product sont désormais détenues p
 Ces résultats valident les présentations et interactions locales. Ils ne constituent pas un test des API WonkaChat, OAuth, invitations, facturation ou opérations d’outils en production. Les contrôles du backend ne sont pas branchés dans ce lab.
 
 Avertissements non bloquants des outils existants : taille de certains chunks Storybook, classes de durée Tailwind 3 ambiguës et migration future du chargement de configuration Vite. Aucun n’empêche les builds.
+
+Mise à jour (15 décembre 2026) : la composition **WonkaChat Product** est remplacée. Le Storybook central inclut directement `apps/wonkachat-lab/src/product/stories` sous **WonkaChat/Kit** et **WonkaChat/Product**, et les `storyId` du catalogue n’ont plus le préfixe `wonkachat-product_`.

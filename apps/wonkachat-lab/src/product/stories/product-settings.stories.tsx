@@ -5,7 +5,7 @@ import * as F from "../fixtures";
 import { productDecorator } from "./product-story-layout";
 import { SettingsDemo } from "../SettingsDemo";
 const meta = {
-  title: "Product/Settings",
+  title: "WonkaChat/Product/Settings",
   decorators: [productDecorator],
   component: SettingsDemo,
   args: { initialTab: "general", onNavigate: () => {}, onNotice: () => {} },

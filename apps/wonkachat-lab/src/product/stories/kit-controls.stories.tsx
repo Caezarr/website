@@ -21,7 +21,7 @@ import {
 import { kitDecorator, Sheet, Specimen } from "./kit-story-layout";
 
 const meta = {
-  title: "Kit/Controls",
+  title: "WonkaChat/Kit/Controls",
   decorators: [kitDecorator],
 } satisfies Meta;
 export default meta;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import EmptyStateLanding from './EmptyStateLanding';
 
 const meta: Meta<typeof EmptyStateLanding> = {
-  title: 'Chat/EmptyStateLanding',
+  title: 'Legacy/Chat/EmptyStateLanding',
   component: EmptyStateLanding,
   parameters: { layout: 'padded' },
 };

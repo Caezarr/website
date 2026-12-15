@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar, AvatarImage, AvatarFallback } from './Avatar';
 
 const meta: Meta<typeof Avatar> = {
-  title: 'Primitives/Avatar',
+  title: 'Legacy/Primitives/Avatar',
   component: Avatar,
 };
 export default meta;

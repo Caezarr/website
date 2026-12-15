@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { productDecorator } from "./product-story-layout";
 import { CaptureExperience } from "../CaptureExperience";
 const meta = {
-  title: "Product/Motion",
+  title: "WonkaChat/Product/Motion",
   component: CaptureExperience,
   args: { scenario: "creation", frame: 0 },
   argTypes: {

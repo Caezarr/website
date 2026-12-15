@@ -33,7 +33,7 @@ import type { MenuEntry } from "../../../../../packages/product-ui/src/kit";
 import { kitDecorator } from "./kit-story-layout";
 
 const meta = {
-  title: "Kit/Patterns",
+  title: "WonkaChat/Kit/Patterns",
   decorators: [kitDecorator],
   parameters: { layout: "fullscreen" },
 } satisfies Meta;

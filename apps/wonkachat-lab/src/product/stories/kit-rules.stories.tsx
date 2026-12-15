@@ -9,7 +9,7 @@ type Rule = (typeof catalog.rules)[number] & { validator: { checklist?: string[]
 const productRules = (catalog.rules as Rule[]).filter((rule) => rule.id.startsWith("rule.product-"));
 
 const meta = {
-  title: "Kit/Rules",
+  title: "WonkaChat/Kit/Rules",
   decorators: [kitDecorator],
   parameters: {
     docs: {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import ModelSelectorPill from './ModelSelectorPill';
 
 const meta: Meta<typeof ModelSelectorPill> = {
-  title: 'Chat/ModelSelectorPill',
+  title: 'Legacy/Chat/ModelSelectorPill',
   component: ModelSelectorPill,
   parameters: { layout: 'padded' },
 };

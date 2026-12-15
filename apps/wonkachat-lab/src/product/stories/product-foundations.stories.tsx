@@ -4,7 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import * as UI from "../../../../../packages/product-ui/src";
 import { productDecorator } from "./product-story-layout";
 const meta = {
-  title: "Product/Foundations",
+  title: "WonkaChat/Product/Foundations",
   decorators: [productDecorator],
 } satisfies Meta;
 export default meta;

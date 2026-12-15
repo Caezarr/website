@@ -22,7 +22,7 @@ import type { ToastTone } from "../../../../../packages/product-ui/src/kit";
 import { kitDecorator, Sheet, Specimen } from "./kit-story-layout";
 
 const meta = {
-  title: "Kit/Feedback",
+  title: "WonkaChat/Kit/Feedback",
   decorators: [kitDecorator],
 } satisfies Meta;
 export default meta;

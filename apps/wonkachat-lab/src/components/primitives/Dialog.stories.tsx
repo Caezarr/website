@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Button } from './Button';
 
 const meta: Meta<typeof Dialog> = {
-  title: 'Primitives/Dialog',
+  title: 'Legacy/Primitives/Dialog',
   component: Dialog,
 };
 export default meta;

@@ -47,6 +47,12 @@ const preview: Preview = {
       storySort: {
         order: [
           "Getting Started",
+          "WonkaChat",
+          [
+            "Kit",
+            ["Foundations", "Controls", "Feedback", "Patterns", "Rules"],
+            "Product",
+          ],
           "Foundations",
           "Governance",
           "Compositions",

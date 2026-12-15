@@ -9,7 +9,7 @@ import { Button } from './Button';
  * is self-contained, matching the real WonkaChat usage.
  */
 const meta: Meta<typeof TooltipAnchor> = {
-  title: 'Primitives/Tooltip',
+  title: 'Legacy/Primitives/Tooltip',
   component: TooltipAnchor,
   decorators: [
     (Story) => (

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import Composer from './Composer';
 
 const meta: Meta<typeof Composer> = {
-  title: 'Chat/Composer',
+  title: 'Legacy/Chat/Composer',
   component: Composer,
   parameters: { layout: 'padded' },
 };

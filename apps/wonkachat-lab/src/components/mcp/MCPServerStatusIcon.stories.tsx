@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import MCPServerStatusIcon, { type MCPConnectionState } from './MCPServerStatusIcon';
 
 const meta: Meta<typeof MCPServerStatusIcon> = {
-  title: 'MCP/MCPServerStatusIcon',
+  title: 'Legacy/MCP/MCPServerStatusIcon',
   component: MCPServerStatusIcon,
   args: { serverName: 'linear' },
 };

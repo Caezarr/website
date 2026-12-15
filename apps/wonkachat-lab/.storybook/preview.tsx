@@ -31,6 +31,16 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    options: {
+      storySort: {
+        // The kit is canonical. Legacy holds the pre-kit replicas, kept for reference only.
+        order: [
+          'WonkaChat',
+          ['Kit', ['Foundations', 'Controls', 'Feedback', 'Patterns', 'Rules'], 'Product'],
+          'Legacy',
+        ],
+      },
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,

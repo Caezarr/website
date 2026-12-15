@@ -3,7 +3,7 @@ import { KitIcon, kitIconNames } from "../../../../../packages/product-ui/src/ki
 import { kitDecorator, Sheet, Specimen } from "./kit-story-layout";
 
 const meta = {
-  title: "Kit/Foundations",
+  title: "WonkaChat/Kit/Foundations",
   decorators: [kitDecorator],
   parameters: {
     docs: {
