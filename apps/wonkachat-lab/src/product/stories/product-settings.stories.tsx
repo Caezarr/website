@@ -6,6 +6,7 @@ import { productDecorator } from "./product-story-layout";
 import { SettingsDemo } from "../SettingsDemo";
 const meta = {
   title: "WonkaChat/Product/Settings",
+  parameters: { layout: "fullscreen" },
   decorators: [productDecorator],
   component: SettingsDemo,
   args: { initialTab: "general", onNavigate: () => {}, onNotice: () => {} },

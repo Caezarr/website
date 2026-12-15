@@ -22,6 +22,7 @@ import { kitDecorator, Sheet, Specimen } from "./kit-story-layout";
 
 const meta = {
   title: "WonkaChat/Kit/Controls",
+  parameters: { layout: "fullscreen" },
   decorators: [kitDecorator],
 } satisfies Meta;
 export default meta;

@@ -6,6 +6,7 @@ const meta = {
   title: "WonkaChat/Kit/Foundations",
   decorators: [kitDecorator],
   parameters: {
+    layout: "fullscreen",
     docs: {
       description: {
         component:

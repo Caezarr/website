@@ -6,6 +6,7 @@ import * as F from "../fixtures";
 import { productDecorator } from "./product-story-layout";
 const meta = {
   title: "WonkaChat/Product/Resources",
+  parameters: { layout: "fullscreen" },
   decorators: [productDecorator],
 } satisfies Meta;
 export default meta;

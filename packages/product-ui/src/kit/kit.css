@@ -101,18 +101,20 @@
 .wk *::after {
   box-sizing: border-box;
 }
-.wk :is(h1, h2, h3, h4, p, ul, ol, figure) {
+/* Element resets use :where() so they stay at class-level specificity: any
+   component class (kit or product) declared later can restyle the element. */
+.wk :where(h1, h2, h3, h4, p, ul, ol, figure) {
   margin: 0;
 }
-.wk :is(ul, ol) {
+.wk :where(ul, ol) {
   padding: 0;
   list-style: none;
 }
-.wk :is(button, input, select, textarea) {
+.wk :where(button, input, select, textarea) {
   font: inherit;
   color: inherit;
 }
-.wk button {
+.wk :where(button) {
   cursor: pointer;
   background: none;
   border: 0;
@@ -743,6 +745,10 @@
 }
 .wk .wk-tab .wk-count {
   color: var(--wk-text-secondary);
+}
+/* Secondary text drops under 4.5:1 on ink-active: the selected tab's count uses the text colour. */
+.wk .wk-tab[aria-selected="true"] .wk-count {
+  color: var(--wk-text);
 }
 
 /* Underline tabs: switching between views of the same object (stages). */

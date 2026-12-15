@@ -59,6 +59,10 @@ The rules below are the short version. Each one is in the rule catalog with a ch
 13. **Settings rows** (`rule.product-settings-rows`): toggles and selects apply immediately, typed values open a form dialog, and destructive rows use `danger-outline`.
 14. **Tokens stay in sync** (`rule.product-token-sync`).
 
+## Product patterns run on the kit
+
+`packages/product-ui` (the **WonkaChat/Product** stories: builder, connectors, settings, templates, workspace) renders inside the kit root (`.wk.wp`). Its styles read the kit roles (`--wk-*`), so colours, borders, radius, shadows and focus are the production values. Its actions render the kit `Button`. It no longer loads the website brand tokens.
+
 ## Follow-ups for WonkaChat production
 
 The audit found these production issues. Items 1 to 7 and the stale `DESIGN.md` are filed in Azure DevOps with a fix PR to `dev` (AB numbers below). Items 8 to 10 are still open.

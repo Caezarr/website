@@ -4,7 +4,7 @@ import "../../../../../packages/product-ui/src/styles.css";
 import "../lab.css";
 export const productDecorator: Decorator = (Story, context) => (
   <ProductTheme theme={context.globals.theme === "dark" ? "dark" : "light"}>
-    <div style={{ padding: 28 }}>
+    <div style={{ padding: 28, minHeight: "100vh" }}>
       <Story />
     </div>
   </ProductTheme>

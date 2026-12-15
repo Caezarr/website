@@ -21,6 +21,8 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
+      // WonkaChat kit and product stories draw their own production surface (light only).
+      if (context.title.startsWith('WonkaChat/')) return <Story />;
       const theme = context.globals.theme ?? 'light';
       document.documentElement.classList.toggle('dark', theme === 'dark');
       return (

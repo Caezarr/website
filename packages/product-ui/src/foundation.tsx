@@ -14,7 +14,7 @@ import type {
   ReactElement,
   ReactNode,
 } from "react";
-import { Button } from "../../react/src/button";
+import { Button as KitButton } from "./kit/primitives";
 import type { ViewState } from "./types";
 
 const ProductThemeContext = createContext<"light" | "dark">("light");
@@ -24,14 +24,15 @@ export function ProductTheme({
   capture = false,
 }: {
   children: ReactNode;
+  /** WonkaChat is light-only in production; "dark" is kept for API compatibility. */
   theme?: "light" | "dark";
   capture?: boolean;
 }) {
   return (
     <ProductThemeContext.Provider value={theme}>
       <div
-        className="wp"
-        data-theme={theme}
+        className="wk wp"
+        data-theme="light"
         data-capture={capture || undefined}
       >
         {children}
@@ -39,32 +40,35 @@ export function ProductTheme({
     </ProductThemeContext.Provider>
   );
 }
+const toneToVariant = {
+  primary: "primary",
+  default: "secondary",
+  quiet: "ghost",
+  danger: "danger",
+} as const;
+/** Product action: the kit Button (production look), with the product tone names. */
 export function ActionButton({
   children,
   tone = "default",
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- dropped so it never reaches the DOM
+  showArrow,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: "default" | "primary" | "danger" | "quiet";
+  /** Ignored: WonkaChat buttons have no arrow. Kept for API compatibility. */
   showArrow?: boolean;
 }) {
   return (
-    <Button
+    <KitButton
       {...props}
       data-tone={tone}
-      type={props.type ?? "button"}
-      variant={
-        tone === "primary"
-          ? "primary"
-          : tone === "danger"
-            ? "destructive"
-            : tone === "quiet"
-              ? "ghost"
-              : "outline"
-      }
+      variant={toneToVariant[tone]}
+      // A labelled button holding only an icon is square, like the kit icon button.
+      iconOnly={Boolean(props["aria-label"]) && isValidElement(children) && children.type === Icon}
       className={`wp-button ${props.className ?? ""}`}
     >
       {children}
-    </Button>
+    </KitButton>
   );
 }
 export function Icon({

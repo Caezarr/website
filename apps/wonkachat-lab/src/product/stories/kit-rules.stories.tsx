@@ -12,6 +12,7 @@ const meta = {
   title: "WonkaChat/Kit/Rules",
   decorators: [kitDecorator],
   parameters: {
+    layout: "fullscreen",
     docs: {
       description: {
         component:
