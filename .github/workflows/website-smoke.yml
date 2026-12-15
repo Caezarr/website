@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      # Run the trusted tests from main even when the preview comes from a PR.
+      # Use the same tests and translations as the deployed revision.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event.deployment.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
