@@ -1,0 +1,45 @@
+name: Website smoke tests
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke test ${{ github.event.deployment.environment }}
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.creator.login == 'vercel[bot]' &&
+      (github.event.deployment.environment == 'Preview – website' ||
+       github.event.deployment.environment == 'Production – website')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Use the same tests and translations as the deployed revision.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps --only-shell chromium
+      - name: Check deployed pages in Chromium
+        env:
+          DEPLOYMENT_URL: ${{ github.event.deployment_status.environment_url }}
+          CHECK_LIVE_DOMAIN: ${{ github.event.deployment.environment == 'Production – website' }}
+        run: bunx playwright test --config scripts/smoke/playwright.config.mjs
+      - name: Save failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-smoke-failures
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
