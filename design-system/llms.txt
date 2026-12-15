@@ -1,6 +1,6 @@
 # Wonka Design System
 
-Version: 0.4.0
+Version: 0.5.0
 Brand version: wonka-brand-v0.1.0
 Status: beta
 
@@ -39,6 +39,10 @@ Repository-local equivalents live under `design-system/`.
 - Never activate or publish a new brand version without human approval.
 - Treat `review_required` as unapproved; do not present it as an active brand decision.
 - Never broaden a rule exception beyond its exact approved finding fingerprint.
+
+## WonkaChat product (wonka.chat)
+
+For any WonkaChat screen, use the WonkaChat kit: `component.wonkachat.*` components (source `packages/product-ui/src/kit/`, guide `design-system/product/WONKACHAT-KIT.md`) and the `rule.product-*` rules. Kit tokens are a verbatim copy of WonkaChat production tokens; keep them in sync with `bun run ds:sync-wonkachat`. WonkaChat is light-only. Where production implements a component several ways, the kit version is canonical.
 
 ## Query interface
 

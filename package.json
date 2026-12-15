@@ -22,6 +22,7 @@
     "ds:check": "node scripts/design-system/validate.mjs",
     "preds:query": "node scripts/design-system/validate.mjs --quiet",
     "ds:query": "node scripts/design-system/query.mjs",
+    "ds:sync-wonkachat": "node scripts/design-system/sync-wonkachat.mjs",
     "storybook": "bun run ds:build && storybook dev -p 6006",
     "storybook:build": "bun run ds:build && storybook build",
     "test:storybook": "vitest run --project=storybook-light --project=storybook-dark",

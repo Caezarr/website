@@ -37,6 +37,7 @@ bun run ds:query -- pattern pattern.presentation.decision-slide
 bun run ds:query -- channel presentation
 bun run ds:query -- policy --channel campaign
 bun run ds:query -- search focus
+bun run ds:sync-wonkachat -- /path/to/WonkaChat   # refresh the WonkaChat kit tokens from production
 bun run storybook
 bun run storybook:build
 bun run test:storybook
@@ -50,6 +51,10 @@ bun run test:storybook
 
 The Storybook deploys as the isolated `apps/design-system-docs` Vercel project.
 Its static build settings must not be applied to the main Next.js project.
+
+## WonkaChat kit
+
+The canonical look and rules for wonka.chat live in `packages/product-ui/src/kit/` (Storybook section **Kit** in the WonkaChat lab). Read `product/WONKACHAT-KIT.md` before building a WonkaChat feature.
 
 ## Brand pack
 

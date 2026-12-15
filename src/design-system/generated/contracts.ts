@@ -5,7 +5,7 @@ export const designSystemManifest = {
   "schemaVersion": "1.0.0",
   "id": "wonka-design-system",
   "name": "Wonka Design System",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "brandVersionId": "wonka-brand-v0.1.0",
   "status": "beta",
   "approval": {
@@ -126,7 +126,7 @@ export const designSystemManifest = {
 export const ruleCatalog = {
   "$schema": "/design-system/schemas/rule-catalog.schema.json",
   "schemaVersion": "1.0.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "rules": [
     {
       "id": "rule.no-raw-color",
@@ -396,6 +396,526 @@ export const ruleCatalog = {
         "approvedBy": null,
         "approvedAt": null
       }
+    },
+    {
+      "id": "rule.product-kit-first",
+      "name": "Build WonkaChat screens from the kit",
+      "description": "New WonkaChat UI composes the WonkaChat kit components and roles; legacy look-alikes are not copied.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Use the kit component for buttons, fields, select, menus, tabs, switches, badges, dialogs, toasts, notices, empty/error/loading states, sidebar rows, settings rows and library cards.",
+          "Read colours, radii, shadows and motion from the kit roles (--wk-*) or the synced production tokens, never raw values.",
+          "Do not copy the legacy variants listed in design-system/product/WONKACHAT-KIT.md (Radix DropdownMenu greys, OGDialogTemplate dark button, Projects/Templates cards, pulse Skeleton, 4px signal button).",
+          "If the kit lacks a component, add it to the kit first, then use it in the product."
+        ]
+      },
+      "rationale": "One implementation per component is what keeps new features consistent with the rest of WonkaChat.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-surfaces",
+      "name": "Shell, canvas, white",
+      "description": "Surfaces follow one ladder: shell around the app, canvas for pages, white only for things the user touches.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Sidebar and window use --wk-shell; page backgrounds use --wk-canvas.",
+          "Cards, inputs, menus, dialogs and the composer are white (--wk-surface).",
+          "Hover is translucent ink (--wk-hover); the current row or tab is --wk-active; never an accent fill for selection in navigation.",
+          "Dividers and card edges use --wk-hairline; control borders use --wk-border."
+        ]
+      },
+      "rationale": "A consistent surface ladder makes hierarchy readable without extra borders or colour.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-nested-radius",
+      "name": "Concentric radius ladder",
+      "description": "Corners come from the ladder 4 / 8 / 12 / 16 / 24 and nested corners are concentric (outer = inner + gap).",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Controls (buttons, inputs, rows, tabs, menu items) are 8px; cards, menus, popovers and toasts are 12px; dialogs and the content frame are 16px; the composer is 24px.",
+          "Siblings share one radius: a primary button and its Cancel are both 8px.",
+          "A menu is 12px because its 8px items sit 4px inside it."
+        ]
+      },
+      "rationale": "Concentric corners and one radius per role remove the visual noise seen in mixed 4/6/8/12px screens.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-one-primary",
+      "name": "One primary action per view",
+      "description": "Each view has at most one primary (signal) button; everything else is secondary, soft or ghost.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Primary = the main forward action (Create agent, Save in a dialog).",
+          "Secondary (outline) is the everyday button; soft is for row/card actions and is never blue; ghost is for toolbars and Cancel.",
+          "Solid red appears only on the final confirm button of a destructive dialog."
+        ]
+      },
+      "rationale": "A single strong action per view is what users scan for first (Hick, Fitts).",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-interaction-states",
+      "name": "Every control has every state",
+      "description": "Interactive elements define default, hover, focus-visible, pressed, disabled and, where relevant, loading and selected states.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Focus is always visible: the 2px blue focus ring, or the blue border plus 3px halo on fields. Never remove an outline without a replacement.",
+          "Loading keeps the control width, shows a spinner, sets aria-busy and blocks repeat clicks.",
+          "Icon-only controls have an aria-label and a tooltip.",
+          "Everything works by keyboard; overlays return focus to their trigger when they close."
+        ]
+      },
+      "rationale": "Missing states are the most common accessibility and polish regressions in WonkaChat.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-touch-targets",
+      "name": "44px on touch",
+      "description": "Every tap target is at least 44px on touch devices, with 8px between targets.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Dense 28-32px icon buttons extend their hit area with an ::after inset.",
+          "Menu items grow to 44px under pointer: coarse; nav rows grow to 40px.",
+          "Hover-revealed actions are always visible on touch (hover: none)."
+        ]
+      },
+      "rationale": "WonkaChat is desktop-first but must stay usable on a phone.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-text-contrast",
+      "name": "Readable secondary text",
+      "description": "Body and secondary text reach 4.5:1 on every surface they sit on, including shell and hover fills.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Use --wk-text-secondary for secondary text; the production #76766b falls under 4.5:1 on canvas, shell and tinted rows.",
+          "Status colours (success, warning) are for icons and fills; words use the *-text roles.",
+          "No text under 12px; inputs are 16px on phones."
+        ]
+      },
+      "rationale": "Low-contrast secondary text is the main accessibility failure found in the production sidebar.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-motion",
+      "name": "Short, purposeful motion",
+      "description": "Motion uses the motion tokens, animates only transform and opacity, and respects reduced motion.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "forbidden_pattern",
+        "pattern": "transition:\\s*all\\b|\\btransition-all\\b"
+      },
+      "rationale": "Fast, quiet motion keeps the product feeling responsive (Doherty threshold).",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-menus",
+      "name": "One menu surface",
+      "description": "Every dropdown, overflow and select popup uses the kit menu surface and item anatomy.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Menu: 12px radius, 4px padding, --wk-border edge, float shadow; items 32px (44px on touch), 8px radius, 16px secondary icon.",
+          "Group items by intent with separators; the destructive item is last, red, separated, and opens a confirm dialog.",
+          "Single-select shows a check; multi-select keeps the menu open; never a switch inside a menu row.",
+          "Permissions hide items rather than disable them."
+        ]
+      },
+      "rationale": "Five menu implementations with different heights and hover colours are the largest inconsistency in production.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-destructive-flow",
+      "name": "Destructive actions are confirmed",
+      "description": "Destructive actions go through a confirm dialog that names the object; irreversible account actions add a typed gate.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Entry point is a danger-outline button or a red menu item; never delete on first click.",
+          "The dialog title names the object (Delete “Sales brief”?) and the confirm button repeats the verb.",
+          "Focus starts on Cancel; Enter never destroys by accident.",
+          "After confirming, close the dialog, remove the row optimistically and show one toast that turns pending into success or error + Retry."
+        ]
+      },
+      "rationale": "Consistent destructive flows prevent data loss and give one predictable recovery path.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-data-states",
+      "name": "Loading, empty and error for every list",
+      "description": "Every piece of fetched data has a loading, an empty and an error state.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Loading is a skeleton with the same box as the content (no layout shift), role=status, aria-busy.",
+          "Empty is an icon bubble, one sentence and at most one action; a filtered-empty state offers a way out.",
+          "Error says what failed and offers Retry; role=alert."
+        ]
+      },
+      "rationale": "Missing states make the product feel broken exactly when users need guidance.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-page-layout",
+      "name": "One column per page type",
+      "description": "Pages use the shared frames and widths instead of inventing their own.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Settings: 768px column, serif title with back arrow, flat hairline rows of at least 64px.",
+          "Library pages (Agents, Projects, Skills): 1024px column, serif title, toolbar with scope tabs left and filters/search/view right.",
+          "Chat: 768px (896px at xl). Auth and org picker: 440px.",
+          "Under 768px the sidebar becomes a drawer and the content frame loses its margin, radius and shadow."
+        ]
+      },
+      "rationale": "Shared frames make every page feel like the same product.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-settings-rows",
+      "name": "Settings rows",
+      "description": "Settings are flat rows: toggles and selects act at once, typed values open a form dialog, destructive rows use danger-outline.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Label (and optional 12px description) left, control right, at least 64px tall, hairline between rows.",
+          "Typed values are read-only in the row with an Edit button that opens a FormDialog.",
+          "Never save a typed setting on blur without feedback."
+        ]
+      },
+      "rationale": "Predictable settings anatomy lets every team add a setting without designing it.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
+    },
+    {
+      "id": "rule.product-token-sync",
+      "name": "Kit tokens match production",
+      "description": "The kit tokens are a verbatim copy of WonkaChat production tokens.",
+      "lifecycle": "review_required",
+      "stability": "beta",
+      "introducedIn": "0.5.0",
+      "severity": "error",
+      "channelIds": [
+        "channel.product"
+      ],
+      "scope": {
+        "include": [
+          "packages/product-ui/src/kit/**/*",
+          "apps/wonkachat-lab/src/product/stories/kit-*.stories.tsx"
+        ],
+        "exclude": [
+          "**/tokens.generated.css"
+        ]
+      },
+      "validator": {
+        "kind": "manual",
+        "checklist": [
+          "Run `bun run ds:sync-wonkachat -- <WonkaChat checkout>` after a WonkaChat token change.",
+          "Run `bun run ds:sync-wonkachat -- --check <WonkaChat checkout>` before releasing the design system.",
+          "Never edit packages/product-ui/src/kit/tokens.generated.css by hand."
+        ]
+      },
+      "rationale": "The design system is only useful while it describes what production renders.",
+      "exceptionsAllowed": true,
+      "provenance": {
+        "source": "WonkaChat production audit (WonkaChat dev, December 2026)",
+        "owner": "Wonka Design System",
+        "approvedBy": null,
+        "approvedAt": null
+      }
     }
   ]
 } as const;
@@ -403,14 +923,14 @@ export const ruleCatalog = {
 export const exceptionCatalog = {
   "$schema": "/design-system/schemas/rule-exceptions.schema.json",
   "schemaVersion": "1.0.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "exceptions": []
 } as const;
 
 export const patternCatalog = {
   "$schema": "/design-system/schemas/pattern-catalog.schema.json",
   "schemaVersion": "1.0.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "brandVersionId": "wonka-brand-v0.1.0",
   "patterns": [
     {
@@ -945,7 +1465,7 @@ export const patternCatalog = {
 export const channelCatalog = {
   "$schema": "/design-system/schemas/channel-catalog.schema.json",
   "schemaVersion": "1.0.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "brandVersionId": "wonka-brand-v0.1.0",
   "channels": [
     {
@@ -1091,7 +1611,19 @@ export const channelCatalog = {
         "component.product.approval-card",
         "component.product.workflow-runs",
         "component.product.prompt-library",
-        "component.product.notification-toast"
+        "component.product.notification-toast",
+        "component.wonkachat.button",
+        "component.wonkachat.field",
+        "component.wonkachat.select",
+        "component.wonkachat.choice",
+        "component.wonkachat.tabs",
+        "component.wonkachat.menu",
+        "component.wonkachat.dialog",
+        "component.wonkachat.toast",
+        "component.wonkachat.feedback",
+        "component.wonkachat.navigation",
+        "component.wonkachat.settings",
+        "component.wonkachat.library"
       ]
     },
     {
@@ -1448,7 +1980,7 @@ export const channelCatalog = {
 export const assetCatalog = {
   "$schema": "/design-system/schemas/asset-catalog.schema.json",
   "schemaVersion": "1.0.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "assets": [
     {
       "id": "asset.logo.wordmark",
