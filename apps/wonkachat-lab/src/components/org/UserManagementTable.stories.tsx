@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import UserManagementTable from './UserManagementTable';
 
 const meta: Meta<typeof UserManagementTable> = {
-  title: 'Organizations/UserManagementTable',
+  title: 'Legacy/Organizations/UserManagementTable',
   component: UserManagementTable,
 };
 export default meta;

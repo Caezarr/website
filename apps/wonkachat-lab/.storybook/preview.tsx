@@ -21,6 +21,8 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
+      // WonkaChat kit and product stories draw their own production surface (light only).
+      if (context.title.startsWith('WonkaChat/')) return <Story />;
       const theme = context.globals.theme ?? 'light';
       document.documentElement.classList.toggle('dark', theme === 'dark');
       return (
@@ -31,6 +33,16 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    options: {
+      storySort: {
+        // The kit is canonical. Legacy holds the pre-kit replicas, kept for reference only.
+        order: [
+          'WonkaChat',
+          ['Kit', ['Foundations', 'Controls', 'Feedback', 'Patterns', 'Rules'], 'Product'],
+          'Legacy',
+        ],
+      },
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,

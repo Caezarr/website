@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import ConnectAppsMenu from './ConnectAppsMenu';
 
 const meta: Meta<typeof ConnectAppsMenu> = {
-  title: 'Chat/ConnectAppsMenu',
+  title: 'Legacy/Chat/ConnectAppsMenu',
   component: ConnectAppsMenu,
   parameters: { layout: 'padded' },
 };

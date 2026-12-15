@@ -6,7 +6,7 @@ import { Button } from './Button';
  * names match the brand design system's, not the old local implementation's.
  */
 const meta: Meta<typeof Button> = {
-  title: 'Primitives/Button',
+  title: 'Legacy/Primitives/Button',
   component: Button,
   argTypes: {
     variant: {

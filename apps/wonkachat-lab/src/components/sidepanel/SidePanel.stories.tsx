@@ -49,7 +49,7 @@ function SidePanelDemo() {
 }
 
 const meta: Meta<typeof SidePanelDemo> = {
-  title: 'SidePanel/SidePanel',
+  title: 'Legacy/SidePanel/SidePanel',
   component: SidePanelDemo,
 };
 export default meta;

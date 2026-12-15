@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import Nav from './Nav';
 
 const meta: Meta<typeof Nav> = {
-  title: 'SidePanel/Nav',
+  title: 'Legacy/SidePanel/Nav',
   component: Nav,
   parameters: { layout: 'fullscreen' },
   decorators: [

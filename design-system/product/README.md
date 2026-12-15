@@ -17,7 +17,7 @@ bun run --cwd apps/wonkachat-lab dev --host 127.0.0.1 --port 5187
 - `/?mode=capture&scenario=execution&frame=150&clean=1` : plan de capture 1920×1080.
 - `&theme=dark` : thème sombre canonique.
 
-`bun run storybook` regroupe le produit dans la section composée **WonkaChat Product** existante. Les huit familles **Product** appartiennent au Storybook du lab, avec ses composants historiques ; elles ne sont pas dupliquées dans la navigation principale. En local, lancer le Storybook du lab sur 6007 puis définir `WONKACHAT_STORYBOOK_URL=http://127.0.0.1:6007` pour le Storybook central. Aucun déploiement public automatique n’est supposé.
+`bun run storybook` affiche le produit dans la section **WonkaChat** du Storybook central : **WonkaChat/Kit** (le kit canonique) puis **WonkaChat/Product** (les huit familles). Les stories vivent dans `apps/wonkachat-lab/src/product/stories` et sont rendues depuis le dépôt, donc chaque preview Vercel montre le code de la branche. L’ancienne composition par ref vers `wonkachat.wonka-ai.com` est retirée : elle affichait un déploiement figé. Dans le Storybook du lab, les composants historiques de `src/components` sont rangés sous **Legacy**.
 
 ## Ce qui existait et ce qui est ajouté
 

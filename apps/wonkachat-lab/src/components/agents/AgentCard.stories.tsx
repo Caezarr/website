@@ -8,7 +8,7 @@ import AgentCard, { type MockAgent } from './AgentCard';
  * that grid cell so the card renders at a realistic width in isolation.
  */
 const meta: Meta<typeof AgentCard> = {
-  title: 'Agents/AgentCard',
+  title: 'Legacy/Agents/AgentCard',
   component: AgentCard,
   decorators: [
     (Story) => (

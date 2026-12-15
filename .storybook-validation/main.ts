@@ -1,7 +1,6 @@
 import config from "../.storybook/main";
 
-// Validate both the main design system and the new product stories without
-// duplicating product stories in the main Storybook navigation.
+// Same stories as the main Storybook, with refs disabled for isolated test runs.
 export default {
   ...config,
   stories: [

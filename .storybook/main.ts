@@ -1,7 +1,12 @@
 import type { StorybookConfig } from "@storybook/nextjs-vite";
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  stories: [
+    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    // WonkaChat product kit and product patterns render from this repo, so every
+    // preview shows the code in the branch (not a separately deployed Storybook).
+    "../apps/wonkachat-lab/src/product/stories/*.stories.tsx",
+  ],
   staticDirs: [{ from: "../public", to: "/" }],
   addons: [
     "@storybook/addon-docs",
@@ -14,12 +19,6 @@ const config: StorybookConfig = {
   },
   docs: {
     autodocs: "tag",
-  },
-  refs: {
-    "wonkachat-product": {
-      title: "WonkaChat Product",
-      url: process.env.WONKACHAT_STORYBOOK_URL || "https://wonkachat.wonka-ai.com",
-    },
   },
   viteFinal: async (viteConfig) => ({
     ...viteConfig,

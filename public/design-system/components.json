@@ -1,7 +1,7 @@
 {
   "$schema": "/design-system/schemas/component-catalog.schema.json",
   "schemaVersion": "1.0.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "components": [
     {
       "id": "component.button",
@@ -281,7 +281,7 @@
       "name": "ProductTheme",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "ProductTheme"
       ],
@@ -319,7 +319,7 @@
       "name": "ActionButton",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "ActionButton"
       ],
@@ -356,7 +356,7 @@
       "name": "Icon",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "Icon"
       ],
@@ -393,7 +393,7 @@
       "name": "IdentityAvatar",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "IdentityAvatar"
       ],
@@ -430,7 +430,7 @@
       "name": "Panel",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "Panel"
       ],
@@ -467,7 +467,7 @@
       "name": "Field",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "Field"
       ],
@@ -504,7 +504,7 @@
       "name": "Toggle",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "Toggle"
       ],
@@ -541,7 +541,7 @@
       "name": "Tag",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "Tag"
       ],
@@ -578,7 +578,7 @@
       "name": "SearchInput",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "SearchInput"
       ],
@@ -615,7 +615,7 @@
       "name": "StateNotice",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "StateNotice"
       ],
@@ -652,7 +652,7 @@
       "name": "ProductDialog",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-foundations",
+      "storyId": "wonkachat-product-foundations",
       "exports": [
         "ProductDialog"
       ],
@@ -689,7 +689,7 @@
       "name": "MotionStage",
       "status": "draft",
       "source": "packages/product-ui/src/foundation.tsx",
-      "storyId": "wonkachat-product_product-motion",
+      "storyId": "wonkachat-product-motion",
       "exports": [
         "MotionStage"
       ],
@@ -729,7 +729,7 @@
       "name": "ConnectorCard",
       "status": "draft",
       "source": "packages/product-ui/src/connectors.tsx",
-      "storyId": "wonkachat-product_product-connectors",
+      "storyId": "wonkachat-product-connectors",
       "exports": [
         "ConnectorCard"
       ],
@@ -774,7 +774,7 @@
       "name": "ConnectorConfiguration",
       "status": "draft",
       "source": "packages/product-ui/src/connectors.tsx",
-      "storyId": "wonkachat-product_product-connectors",
+      "storyId": "wonkachat-product-connectors",
       "exports": [
         "ConnectorConfiguration"
       ],
@@ -811,7 +811,7 @@
       "name": "ConnectorAuthorization",
       "status": "draft",
       "source": "packages/product-ui/src/connectors.tsx",
-      "storyId": "wonkachat-product_product-connectors",
+      "storyId": "wonkachat-product-connectors",
       "exports": [
         "ConnectorAuthorization"
       ],
@@ -848,7 +848,7 @@
       "name": "ConnectorCatalog",
       "status": "draft",
       "source": "packages/product-ui/src/connectors.tsx",
-      "storyId": "wonkachat-product_product-connectors",
+      "storyId": "wonkachat-product-connectors",
       "exports": [
         "ConnectorCatalog"
       ],
@@ -885,7 +885,7 @@
       "name": "TemplateCard",
       "status": "draft",
       "source": "packages/product-ui/src/templates.tsx",
-      "storyId": "wonkachat-product_product-templates",
+      "storyId": "wonkachat-product-templates",
       "exports": [
         "TemplateCard"
       ],
@@ -923,7 +923,7 @@
       "name": "TemplateGallery",
       "status": "draft",
       "source": "packages/product-ui/src/templates.tsx",
-      "storyId": "wonkachat-product_product-templates",
+      "storyId": "wonkachat-product-templates",
       "exports": [
         "TemplateGallery"
       ],
@@ -964,7 +964,7 @@
       "name": "TemplateDetail",
       "status": "draft",
       "source": "packages/product-ui/src/templates.tsx",
-      "storyId": "wonkachat-product_product-templates",
+      "storyId": "wonkachat-product-templates",
       "exports": [
         "TemplateDetail"
       ],
@@ -1005,7 +1005,7 @@
       "name": "BuilderSection",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "BuilderSection"
       ],
@@ -1042,7 +1042,7 @@
       "name": "AgentBuilderHeader",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "AgentBuilderHeader"
       ],
@@ -1079,7 +1079,7 @@
       "name": "ModelPicker",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "ModelPicker"
       ],
@@ -1116,7 +1116,7 @@
       "name": "SkillPicker",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "SkillPicker"
       ],
@@ -1153,7 +1153,7 @@
       "name": "ToolPicker",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "ToolPicker"
       ],
@@ -1190,7 +1190,7 @@
       "name": "KnowledgeFiles",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "KnowledgeFiles"
       ],
@@ -1230,7 +1230,7 @@
       "name": "ScheduleEditor",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "ScheduleEditor"
       ],
@@ -1267,7 +1267,7 @@
       "name": "VersionHistory",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "VersionHistory"
       ],
@@ -1304,7 +1304,7 @@
       "name": "AgentBuilder",
       "status": "draft",
       "source": "packages/product-ui/src/builder.tsx",
-      "storyId": "wonkachat-product_product-builder",
+      "storyId": "wonkachat-product-builder",
       "exports": [
         "AgentBuilder"
       ],
@@ -1346,7 +1346,7 @@
       "name": "ProductShell",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "ProductShell"
       ],
@@ -1383,7 +1383,7 @@
       "name": "ProductAgentCard",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "ProductAgentCard"
       ],
@@ -1420,7 +1420,7 @@
       "name": "AgentLibrary",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "AgentLibrary"
       ],
@@ -1457,7 +1457,7 @@
       "name": "ChatComposer",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "ChatComposer"
       ],
@@ -1497,7 +1497,7 @@
       "name": "ExecutionTrace",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "ExecutionTrace"
       ],
@@ -1537,7 +1537,7 @@
       "name": "SourceCitation",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "SourceCitation"
       ],
@@ -1574,7 +1574,7 @@
       "name": "ChatMessage",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "ChatMessage"
       ],
@@ -1611,7 +1611,7 @@
       "name": "DeliverablePreview",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "DeliverablePreview"
       ],
@@ -1648,7 +1648,7 @@
       "name": "SharingPanel",
       "status": "draft",
       "source": "packages/product-ui/src/workspace.tsx",
-      "storyId": "wonkachat-product_product-workspace",
+      "storyId": "wonkachat-product-workspace",
       "exports": [
         "SharingPanel"
       ],
@@ -1689,7 +1689,7 @@
       "name": "SettingsNavigation",
       "status": "draft",
       "source": "packages/product-ui/src/settings.tsx",
-      "storyId": "wonkachat-product_product-settings",
+      "storyId": "wonkachat-product-settings",
       "exports": [
         "SettingsNavigation"
       ],
@@ -1726,7 +1726,7 @@
       "name": "MembersTable",
       "status": "draft",
       "source": "packages/product-ui/src/settings.tsx",
-      "storyId": "wonkachat-product_product-settings",
+      "storyId": "wonkachat-product-settings",
       "exports": [
         "MembersTable"
       ],
@@ -1763,7 +1763,7 @@
       "name": "ResourceTable",
       "status": "draft",
       "source": "packages/product-ui/src/settings.tsx",
-      "storyId": "wonkachat-product_product-settings",
+      "storyId": "wonkachat-product-settings",
       "exports": [
         "ResourceTable"
       ],
@@ -1800,7 +1800,7 @@
       "name": "UsageOverview",
       "status": "draft",
       "source": "packages/product-ui/src/settings.tsx",
-      "storyId": "wonkachat-product_product-settings",
+      "storyId": "wonkachat-product-settings",
       "exports": [
         "UsageOverview"
       ],
@@ -1837,7 +1837,7 @@
       "name": "SettingsPanel",
       "status": "draft",
       "source": "packages/product-ui/src/settings.tsx",
-      "storyId": "wonkachat-product_product-settings",
+      "storyId": "wonkachat-product-settings",
       "exports": [
         "SettingsPanel"
       ],
@@ -1878,7 +1878,7 @@
       "name": "SettingsWorkspace",
       "status": "draft",
       "source": "packages/product-ui/src/settings.tsx",
-      "storyId": "wonkachat-product_product-settings",
+      "storyId": "wonkachat-product-settings",
       "exports": [
         "SettingsWorkspace"
       ],
@@ -1915,7 +1915,7 @@
       "name": "SkillCard",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "SkillCard"
       ],
@@ -1952,7 +1952,7 @@
       "name": "SkillLibrary",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "SkillLibrary"
       ],
@@ -1989,7 +1989,7 @@
       "name": "SkillDetail",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "SkillDetail"
       ],
@@ -2026,7 +2026,7 @@
       "name": "OnboardingChecklist",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "OnboardingChecklist"
       ],
@@ -2063,7 +2063,7 @@
       "name": "ApprovalCard",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "ApprovalCard"
       ],
@@ -2102,7 +2102,7 @@
       "name": "WorkflowRuns",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "WorkflowRuns"
       ],
@@ -2139,7 +2139,7 @@
       "name": "PromptLibrary",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "PromptLibrary"
       ],
@@ -2176,7 +2176,7 @@
       "name": "NotificationToast",
       "status": "draft",
       "source": "packages/product-ui/src/resources.tsx",
-      "storyId": "wonkachat-product_product-resources",
+      "storyId": "wonkachat-product-resources",
       "exports": [
         "NotificationToast"
       ],
@@ -2206,6 +2206,524 @@
         "dont": [
           "Treat demo state changes as backend integrations.",
           "Override the canonical palette with raw brand colors."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.button",
+      "name": "Button",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/primitives.tsx",
+      "storyId": "wonkachat-kit-controls--buttons",
+      "exports": [
+        "Button",
+        "IconButton"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "soft",
+        "ghost",
+        "danger-outline",
+        "danger",
+        "link",
+        "sm",
+        "md",
+        "lg",
+        "icon-only",
+        "loading"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color",
+        "component.button.primary.background",
+        "component.button.primary.foreground",
+        "radius.sm"
+      ],
+      "accessibility": [
+        "Native button; icon-only requires aria-label.",
+        "Loading sets aria-busy and disables the button.",
+        "IconButton keeps a 44px hit area on touch."
+      ],
+      "usage": {
+        "do": [
+          "One primary per view.",
+          "Secondary (outline) as the default button.",
+          "Ghost for Cancel and toolbars; danger only as the final confirm."
+        ],
+        "dont": [
+          "Use the 4px signal button, the dark OGDialogTemplate button or bg-gray-900 actions.",
+          "Put solid red on an entry point."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.field",
+      "name": "Field, Input, Textarea, SearchInput",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/primitives.tsx",
+      "storyId": "wonkachat-kit-controls--forms",
+      "exports": [
+        "Field",
+        "Input",
+        "Textarea",
+        "SearchInput"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "default",
+        "hint",
+        "error",
+        "read-only",
+        "disabled",
+        "search"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "Visible label linked to the control; hint or error linked with aria-describedby.",
+        "Errors set aria-invalid and are announced (role=alert).",
+        "Inputs are 16px on phones."
+      ],
+      "usage": {
+        "do": [
+          "Label above, one error at a time that says how to fix it."
+        ],
+        "dont": [
+          "Use placeholders as labels.",
+          "Validate on every keystroke."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.select",
+      "name": "Select",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/overlays.tsx",
+      "storyId": "wonkachat-kit-controls--forms",
+      "exports": [
+        "Select"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "single"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "Trigger announces label and current value; options are menuitemradio with aria-checked."
+      ],
+      "usage": {
+        "do": [
+          "Use for short lists (up to ~7 options)."
+        ],
+        "dont": [
+          "Use for long or searchable lists (use a menu with search)."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.choice",
+      "name": "Checkbox, Switch, Segmented",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/primitives.tsx",
+      "storyId": "wonkachat-kit-controls--forms",
+      "exports": [
+        "Checkbox",
+        "Switch",
+        "Segmented"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "checked",
+        "indeterminate",
+        "disabled"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "Switch is role=switch with aria-checked.",
+        "Segmented is a radiogroup with arrow-key roving."
+      ],
+      "usage": {
+        "do": [
+          "Switch for settings that act at once; checkbox for choices confirmed later; segmented for 2-4 view options."
+        ],
+        "dont": [
+          "Put a switch inside a menu row."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.tabs",
+      "name": "ScopeTabs, UnderlineTabs",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/primitives.tsx",
+      "storyId": "wonkachat-kit-controls--tabs",
+      "exports": [
+        "ScopeTabs",
+        "UnderlineTabs"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "scope",
+        "underline"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "tablist/tab roles, aria-selected, roving tabindex with Arrow/Home/End."
+      ],
+      "usage": {
+        "do": [
+          "Scope tabs to filter one list; underline tabs for stages of one object."
+        ],
+        "dont": [
+          "Mix both styles on one page."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.menu",
+      "name": "Menu",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/overlays.tsx",
+      "storyId": "wonkachat-kit-controls--overflow-menu",
+      "exports": [
+        "Menu",
+        "MenuList"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "actions",
+        "single-select",
+        "with label",
+        "with separator",
+        "danger item",
+        "instant"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "role=menu; arrows, Home/End, Escape; focus returns to the trigger.",
+        "Trigger exposes aria-haspopup and aria-expanded."
+      ],
+      "usage": {
+        "do": [
+          "Group by intent; destructive last and separated.",
+          "Hide items the user may not use."
+        ],
+        "dont": [
+          "Hard-code grey hover colours.",
+          "Delete directly from a menu item."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.dialog",
+      "name": "Dialog, ConfirmDialog, FormDialog",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/overlays.tsx",
+      "storyId": "wonkachat-kit-feedback--dialogs",
+      "exports": [
+        "Dialog",
+        "ConfirmDialog",
+        "FormDialog"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "sm",
+        "md",
+        "lg",
+        "destructive",
+        "typed gate",
+        "loading"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color",
+        "radius.lg"
+      ],
+      "accessibility": [
+        "Modal with focus trap and Escape; labelled by its title.",
+        "Destructive confirms focus Cancel first; focus returns to the opener.",
+        "Cannot be dismissed while a request is in flight."
+      ],
+      "usage": {
+        "do": [
+          "Name the object in the title and repeat the verb on the button."
+        ],
+        "dont": [
+          "Use OK/Yes labels.",
+          "Add a close X next to Cancel."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.toast",
+      "name": "Toast",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/overlays.tsx",
+      "storyId": "wonkachat-kit-feedback--toasts",
+      "exports": [
+        "Toast",
+        "ToastStack"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "error",
+        "pending",
+        "with action"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "role=status (polite) or role=alert for errors.",
+        "Dismiss button has an aria-label."
+      ],
+      "usage": {
+        "do": [
+          "One toast per action; pending turns into the result."
+        ],
+        "dont": [
+          "Show a toast for the click itself.",
+          "Colour the whole card."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.feedback",
+      "name": "Badge, Tag, Avatar, Notice, EmptyState, ErrorState, Skeleton, Spinner",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/primitives.tsx",
+      "storyId": "wonkachat-kit-feedback--loading-empty-error",
+      "exports": [
+        "Badge",
+        "CountBadge",
+        "Tag",
+        "Avatar",
+        "Notice",
+        "EmptyState",
+        "ErrorState",
+        "Skeleton",
+        "Spinner",
+        "Tooltip",
+        "SectionLabel",
+        "Kbd"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "neutral",
+        "accent",
+        "success",
+        "warning",
+        "danger",
+        "outline"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "Status is always written, never colour alone.",
+        "Skeleton containers set role=status and aria-busy.",
+        "ErrorState is role=alert."
+      ],
+      "usage": {
+        "do": [
+          "Skeleton with the final box size.",
+          "Empty state with at most one action."
+        ],
+        "dont": [
+          "Use the pulse skeleton.",
+          "Use status colours for body text."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.navigation",
+      "name": "AppShell, Sidebar, NavRow, NavGroup",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/patterns.tsx",
+      "storyId": "wonkachat-kit-patterns--sidebar-nav",
+      "exports": [
+        "AppShell",
+        "Sidebar",
+        "NavRow",
+        "NavGroup",
+        "AccountButton"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "expanded",
+        "collapsed",
+        "current",
+        "with actions",
+        "danger"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "Sidebar is a labelled nav landmark; the current row has aria-current=page.",
+        "Collapsed rows expose their label via aria-label and tooltip."
+      ],
+      "usage": {
+        "do": [
+          "Quiet rows: secondary text, ink hover, ink-active current, never bold or blue."
+        ],
+        "dont": [
+          "Add a second active row.",
+          "Hide actions only on hover on touch devices."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.settings",
+      "name": "SettingsPage, SettingRow, SettingsEditRow, SettingsHubCard",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/patterns.tsx",
+      "storyId": "wonkachat-kit-patterns--settings-page-pattern",
+      "exports": [
+        "SettingsPage",
+        "SettingRow",
+        "SettingsEditRow",
+        "SettingsHubCard"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "toggle",
+        "select",
+        "edit",
+        "danger"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "Each row label names its control.",
+        "Edit buttons name the setting they edit."
+      ],
+      "usage": {
+        "do": [
+          "Toggles and selects act at once; typed values open a FormDialog."
+        ],
+        "dont": [
+          "Put settings on a white card.",
+          "Edit typed values inline."
+        ]
+      }
+    },
+    {
+      "id": "component.wonkachat.library",
+      "name": "LibraryPage, Toolbar, LibraryCard",
+      "status": "beta",
+      "source": "packages/product-ui/src/kit/patterns.tsx",
+      "storyId": "wonkachat-kit-patterns--library-page-grid",
+      "exports": [
+        "LibraryPage",
+        "Toolbar",
+        "LibraryCard"
+      ],
+      "channels": [
+        "product"
+      ],
+      "variants": [
+        "grid",
+        "table",
+        "pinned",
+        "empty"
+      ],
+      "tokens": [
+        "semantic.color.background",
+        "semantic.color.text",
+        "semantic.color.surface",
+        "semantic.color.border",
+        "component.focus-ring.color"
+      ],
+      "accessibility": [
+        "The card title is a button stretched over the card; corner controls are separate buttons (no nested interactive).",
+        "Corner actions stay reachable by keyboard and visible on touch."
+      ],
+      "usage": {
+        "do": [
+          "Use the Agents look for every library (Projects, Skills, Templates)."
+        ],
+        "dont": [
+          "Make the whole card role=button with buttons inside it."
         ]
       }
     }

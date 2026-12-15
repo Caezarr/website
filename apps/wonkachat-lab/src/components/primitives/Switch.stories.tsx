@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Switch } from './Switch';
 
 const meta: Meta<typeof Switch> = {
-  title: 'Primitives/Switch',
+  title: 'Legacy/Primitives/Switch',
   component: Switch,
 };
 export default meta;

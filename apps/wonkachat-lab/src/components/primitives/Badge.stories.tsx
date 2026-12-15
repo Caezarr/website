@@ -4,7 +4,7 @@ import { Wrench, Search, Calculator } from 'lucide-react';
 import { Badge } from './Badge';
 
 const meta: Meta<typeof Badge> = {
-  title: 'Primitives/Badge',
+  title: 'Legacy/Primitives/Badge',
   component: Badge,
   args: { label: 'Web search', icon: Search, isAvailable: true },
 };

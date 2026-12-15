@@ -5,7 +5,8 @@ import * as UI from "../../../../../packages/product-ui/src";
 import * as F from "../fixtures";
 import { productDecorator } from "./product-story-layout";
 const meta = {
-  title: "Product/Workspace",
+  title: "WonkaChat/Product/Workspace",
+  parameters: { layout: "fullscreen" },
   decorators: [productDecorator],
 } satisfies Meta;
 export default meta;
