@@ -35,7 +35,7 @@ Some components are built several ways in production. For each of those, the kit
 | Skeleton | Sheen (`.wonka-skeleton` look), same box as the content | `animate-pulse` `Skeleton` |
 | Library card | Agents card (12px, hairline, 2px lift, corner actions on hover); title button stretched over the card | Projects card (`shadow-md`, 16px semibold title), Templates card (gradient cover); `role=button` cards with buttons inside |
 | Section label | 13px medium secondary + hairline rule, sentence case | 11px uppercase eyebrows inside menus and Projects |
-| Secondary text | `--wk-text-secondary` `#6a6a60` (4.5:1 or more everywhere) | Production `#76766b`, which is 4.36:1 on canvas, 4.1:1 on the sidebar and about 3.8:1 on hover fills |
+| Secondary text | `--wk-text-secondary` = production `--text-secondary` (`#636359`, 4.5:1 or more everywhere) | Production used `#76766b` (under 4.5:1 on canvas, sidebar and hover fills) until AB#7495 |
 
 ## Rules for new features
 
@@ -65,9 +65,9 @@ The rules below are the short version. Each one is in the rule catalog with a ch
 
 ## Follow-ups for WonkaChat production
 
-The audit found these production issues. Items 1 to 7 and the stale `DESIGN.md` are filed in Azure DevOps with a fix PR to `dev` (AB numbers below). Items 8 to 10 are still open.
+The audit found these production issues. Items 1 to 7 and the stale `DESIGN.md` were filed in Azure DevOps (AB numbers below). Items 1 to 5 and 7 are merged into `dev`; 6 and the `DESIGN.md` refresh are approved and waiting to merge. Items 8 to 10 are still open.
 
-1. Change `--text-secondary` / `--text-tertiary` (`#76766b`) to an AA-safe value such as `#6a6a60`, which affects the whole sidebar. Give tertiary its own value or remove it. (AB#7495)
+1. Change `--text-secondary` / `--text-tertiary` (`#76766b`) to an AA-safe value. Done: `#636359`, synced into the kit. (AB#7495)
 2. Fix the primary button radius: `.wonka-signal-button` is 4px while every sibling is 8px. Remove `.wonka-primary-button` as a second primary. (AB#7498)
 3. Move Radix `DropdownMenu` onto tokens (it uses hard-coded `bg-white`, `gray-100` and `text-gray-700`) and align all menus on one surface and item height. (AB#7497)
 4. Fix the toast close and secondary action, which use white-on-colour classes on a white card. (AB#7496)

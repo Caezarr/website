@@ -24,11 +24,10 @@
   --wk-active: var(--color-ink-active);
   --wk-selected: var(--color-blue-100);
 
-  /* Text. Production uses #76766b for secondary text, which falls under
-   * 4.5:1 on canvas, shell and tinted rows. The kit darkens it until the
-   * production token is fixed (follow-up in WONKACHAT-KIT.md). */
+  /* Text. Secondary text is the production text token (AA on every surface
+   * since AB#7495), no longer a kit-only override. */
   --wk-text: var(--color-black);
-  --wk-text-secondary: #6a6a60;
+  --wk-text-secondary: var(--text-secondary);
   --wk-text-on-accent: var(--color-white);
   --wk-link: var(--color-blue-700);
 
