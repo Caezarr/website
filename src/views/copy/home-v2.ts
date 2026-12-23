@@ -30,6 +30,13 @@ export interface SecurityPoint {
 export interface HomeV2Copy {
   seo: { title: string; description: string };
   award: { label: string };
+  availability: {
+    belgiumBefore: string;
+    belgiumAfter: string;
+    countryBefore: string;
+    countryAfter: string;
+    global: string;
+  };
   hero: {
     title: string;
     titleAccent: string;
@@ -125,6 +132,13 @@ const en: HomeV2Copy = {
       "Describe a task, WonkaChat builds the agent, connects it to your tools and shares it with your teams. 40+ AI consultants help you get it into production.",
   },
   award: { label: "#1 AI start-up of the year · Belgium Startup Awards 2026" },
+  availability: {
+    belgiumBefore: "Made in",
+    belgiumAfter: "and used across the world",
+    countryBefore: "Available in",
+    countryAfter: "and globally",
+    global: "Available globally",
+  },
   hero: {
     title: "Make AI work for your whole team.",
     titleAccent: "",
@@ -312,6 +326,13 @@ const fr: HomeV2Copy = {
       "Décrivez une tâche, WonkaChat crée l'agent, le connecte à vos outils et le partage à vos équipes. Plus de 40 consultants IA vous accompagnent jusqu'à la production.",
   },
   award: { label: "Start-up IA n°1 de l'année · Belgium Startup Awards 2026" },
+  availability: {
+    belgiumBefore: "Conçu en",
+    belgiumAfter: "et utilisé dans le monde entier",
+    countryBefore: "Disponible en",
+    countryAfter: "et dans le monde",
+    global: "Disponible dans le monde",
+  },
   hero: {
     title: "Faites fonctionner l'IA pour toute votre équipe.",
     titleAccent: "",
@@ -499,6 +520,13 @@ const nl: HomeV2Copy = {
       "Beschrijf een taak, WonkaChat bouwt de agent, koppelt hem aan uw tools en deelt hem met uw teams. Meer dan 40 AI-consultants begeleiden u tot in productie.",
   },
   award: { label: "#1 AI-start-up van het jaar · Belgium Startup Awards 2026" },
+  availability: {
+    belgiumBefore: "Gemaakt in",
+    belgiumAfter: "en wereldwijd gebruikt",
+    countryBefore: "Beschikbaar in",
+    countryAfter: "en wereldwijd",
+    global: "Wereldwijd beschikbaar",
+  },
   hero: {
     title: "Laat AI werken voor uw hele team.",
     titleAccent: "",

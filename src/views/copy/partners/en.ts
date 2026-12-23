@@ -11,7 +11,6 @@ export const PARTNERS_COPY_EN = {
     subtitle:
       "Become a Wonka AI solutions partner and bring a controlled AI workspace to your clients.",
     primaryCta: "Become a partner",
-    secondaryCta: "Partner Event at our office · 17 December",
   },
   whyPartner: {
     heading: "Why partner with Wonka AI?",
@@ -36,60 +35,6 @@ export const PARTNERS_COPY_EN = {
         number: "04",
         title: "Everything you need to sell it",
         body: "Online training and certification, a partner portal with sales material and a place on our partner page.",
-      },
-    ],
-  },
-  partnerEvent: {
-    title: "Partner Event",
-    text: "Thursday 17 December at our Diegem office: a focused afternoon with fellow integrators, a short master class, a live demo of AI agents on Odoo and drinks with the Wonka AI team.",
-    button: "Request your seat",
-  },
-  partnerEventModal: {
-    title: "Partner Event",
-    dateLine: "Thursday 17 December 2026 · our office in Diegem",
-    description:
-      "A focused afternoon at our office for integrators who want to see AI agents on Odoo in practice: a short master class, a live demo and the Wonka AI Partner Program, then drinks with the team. We keep the group small so there is time to talk and ask questions.",
-    mapsLabel: "Open in Google Maps",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=(re)space+Airport,+De+Kleetlaan+2,+1831+Diegem",
-    registerButton: "Request your seat",
-    seeDetailsLabel: "See details",
-    deadlineNote:
-      "Register before Monday 14 December. We host a limited group at our office and confirm every registration personally.",
-    closeAriaLabel: "Close",
-    details: [
-      {
-        id: "date",
-        label: "Date",
-        value: "Thursday 17 December 2026",
-      },
-      {
-        id: "time",
-        label: "Time",
-        value:
-          "Doors at 14:30, programme from 15:00 to 16:00, drinks until 17:00",
-      },
-      {
-        id: "location",
-        label: "Location",
-        value: "Wonka AI office, (re)space Airport, De Kleetlaan 2, 1831 Diegem",
-        showMapsLink: true,
-      },
-      {
-        id: "getting-there",
-        label: "Getting there",
-        value:
-          "Parking on site, and Diegem station is a five-minute walk",
-      },
-      {
-        id: "language",
-        label: "Language",
-        value: "English",
-      },
-      {
-        id: "food",
-        label: "Drinks",
-        value: "After the programme, with the Wonka AI team",
       },
     ],
   },

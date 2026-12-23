@@ -12,7 +12,6 @@ export const PARTNERS_COPY_FR = {
     subtitle:
       "Rejoignez le programme partenaires Wonka AI et apportez à vos clients un espace IA maîtrisé avec Wonka Workspace.",
     primaryCta: "Devenir partenaire",
-    secondaryCta: "Partner Event à nos bureaux · 17 décembre",
   },
   whyPartner: {
     heading: "Pourquoi devenir partenaire Wonka AI ?",
@@ -37,60 +36,6 @@ export const PARTNERS_COPY_FR = {
         number: "04",
         title: "Tout ce qu'il faut pour le vendre",
         body: "Formation et certification en ligne, portail partenaire avec supports commerciaux et une place sur notre page partenaires.",
-      },
-    ],
-  },
-  partnerEvent: {
-    title: "Partner Event",
-    text: "Jeudi 17 décembre à nos bureaux de Diegem : un après-midi ciblé entre intégrateurs, une courte master class, une démo live d'agents IA sur Odoo et un verre avec l'équipe Wonka AI.",
-    button: "Réserver votre place",
-  },
-  partnerEventModal: {
-    title: "Partner Event",
-    dateLine: "Jeudi 17 décembre 2026 · nos bureaux à Diegem",
-    description:
-      "Un après-midi à nos bureaux pour les intégrateurs qui veulent voir des agents IA sur Odoo en conditions réelles : courte master class, démo live et présentation du programme partenaires Wonka AI, puis un verre avec l'équipe. Nous limitons le groupe pour laisser le temps d'échanger et de poser vos questions.",
-    mapsLabel: "Ouvrir dans Google Maps",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=(re)space+Airport,+De+Kleetlaan+2,+1831+Diegem",
-    registerButton: "Réserver votre place",
-    seeDetailsLabel: "Voir les détails",
-    deadlineNote:
-      "Inscrivez-vous avant lundi 14 décembre. Nous accueillons un groupe limité à nos bureaux et confirmons chaque inscription personnellement.",
-    closeAriaLabel: "Fermer",
-    details: [
-      {
-        id: "date",
-        label: "Date",
-        value: "Jeudi 17 décembre 2026",
-      },
-      {
-        id: "time",
-        label: "Horaire",
-        value:
-          "Accueil à 14 h 30, programme de 15 h 00 à 16 h 00, verre jusqu'à 17 h 00",
-      },
-      {
-        id: "location",
-        label: "Lieu",
-        value: "Bureaux Wonka AI, (re)space Airport, De Kleetlaan 2, 1831 Diegem",
-        showMapsLink: true,
-      },
-      {
-        id: "getting-there",
-        label: "Accès",
-        value:
-          "Parking sur place, gare de Diegem à cinq minutes à pied",
-      },
-      {
-        id: "language",
-        label: "Langue",
-        value: "Anglais",
-      },
-      {
-        id: "food",
-        label: "Boissons",
-        value: "Après le programme, avec l'équipe Wonka AI",
       },
     ],
   },

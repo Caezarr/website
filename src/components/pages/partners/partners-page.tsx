@@ -2,25 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { PartnerEventModal } from "@/components/pages/partners/partner-event-modal";
+import { useMemo } from "react";
 import {
   PartnerIconListing,
   PartnerIconPortal,
   PartnerIconTraining,
 } from "@/components/pages/partners/partner-line-icons";
 import { FaqSection } from "@/components/sections/faq-section";
-import { useCookieConsent } from "@/components/cookie-consent/cookie-consent-provider";
 import { TourVideoPlayButton } from "@/components/sections/hero-video-poster";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -32,7 +22,6 @@ import { headingClass, radius } from "@/lib/design-tokens";
 import { meetingTrackProps } from "@/lib/meeting-track";
 import { cn } from "@/lib/utils";
 import { HOME_V2_WORKSPACE_TOUR } from "@/views/copy/home-v2";
-import type { PartnerEventRegisterPlacement } from "@/lib/analytics";
 import type { PartnersCopy } from "@/views/copy/partners";
 import { PARTNER_MEETING_URL, getPartnersCopy } from "@/views/copy/partners";
 
@@ -43,52 +32,11 @@ const partnerMeetingLinkProps = {
   ...meetingTrackProps("partner-program"),
 };
 
-const PARTNER_EVENT_HASH = "#partner-event";
-/** @deprecated Old deeplinks; treated like #partner-event */
-const PARTNER_EVENT_LEGACY_HASH = "#partner-night";
-
-const PARTNER_EVENT_OPEN_HASHES = new Set([
-  PARTNER_EVENT_HASH,
-  PARTNER_EVENT_LEGACY_HASH,
-]);
-const PARTNER_EVENT_AUTO_DELAY_MS = 5000;
-const PARTNER_EVENT_TIMED_SESSION_KEY = "wonka:partner-event-timed-dismissed";
-
-function isPartnerEventOpenHash(hash: string): boolean {
-  return PARTNER_EVENT_OPEN_HASHES.has(hash);
-}
-
-function isPartnerEventTimedSuppressedInSession(): boolean {
-  try {
-    return sessionStorage.getItem(PARTNER_EVENT_TIMED_SESSION_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function suppressPartnerEventTimedForSession(): void {
-  try {
-    sessionStorage.setItem(PARTNER_EVENT_TIMED_SESSION_KEY, "1");
-  } catch {
-    // sessionStorage unavailable
-  }
-}
-
-const PartnerEventContext = createContext<{
-  openPartnerEvent: (placement: PartnerEventRegisterPlacement) => void;
-} | null>(null);
-
 const SECTION_PAD = "py-16 md:py-20";
 const BENTO_CARD = "bg-mid-gray";
 const CARD_BODY = "type-paragraph-m text-text/62";
 const MUTED_LINK =
   "type-paragraph-m mt-6 inline-flex items-center gap-1 text-text/80 underline underline-offset-4 transition-colors hover:text-text";
-
-function usePartnerEventContext() {
-  const ctx = useContext(PartnerEventContext);
-  if (!ctx) throw new Error("PartnerEventContext missing");
-  return ctx;
-}
 
 const SMALL_CARD_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   portal: PartnerIconPortal,
@@ -173,7 +121,6 @@ function PartnersPageContent({
   locale: Locale;
 }) {
   const t = useT();
-  const { openPartnerEvent } = usePartnerEventContext();
 
   const faqData = useMemo(
     () => ({
@@ -195,14 +142,6 @@ function PartnersPageContent({
             <ButtonLink variant="primary" {...partnerMeetingLinkProps}>
               {copy.hero.primaryCta}
             </ButtonLink>
-            <Button
-              type="button"
-              variant="secondary"
-              className="h-[2.6875rem] px-[1.125rem] type-paragraph-m-bold text-text/80"
-              onClick={() => openPartnerEvent("hero")}
-            >
-              {copy.hero.secondaryCta}
-            </Button>
           </div>
         </ScrollReveal>
       </Section>
@@ -332,35 +271,6 @@ function PartnersPageContent({
         </Section>
       </PartnerBand>
 
-      <Section className={cn(SECTION_PAD, "pt-10 md:pt-12")}>
-        <ScrollReveal>
-          <div id="partner-event">
-            <NaturePanel
-              imageSrc="/images/how-to-start/how-to-start-bg.avif"
-              overlay="gradient"
-              className="p-8 md:p-10 lg:p-12"
-            >
-              <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-14 lg:gap-20">
-                <div className="flex max-w-3xl flex-col gap-4">
-                  <h2 className={cn(headingClass.subsection, "text-white")}>
-                    {copy.partnerEvent.title}
-                  </h2>
-                  <p className="type-body text-white/92">{copy.partnerEvent.text}</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="primary"
-                  className="w-fit shrink-0 self-start md:self-center"
-                  onClick={() => openPartnerEvent("banner")}
-                >
-                  {copy.partnerEvent.button}
-                </Button>
-              </div>
-            </NaturePanel>
-          </div>
-        </ScrollReveal>
-      </Section>
-
       <Section className={cn(SECTION_PAD, "pt-12 md:pt-14")}>
         <ScrollReveal>
           <SectionHeader align="center" heading={copy.whatYouGet.heading} />
@@ -476,101 +386,5 @@ function PartnersPageContent({
 
 export function PartnersPage({ locale }: { locale: Locale }) {
   const copy = getPartnersCopy(locale);
-  const { isCookieOverlayOpen } = useCookieConsent();
-  const [partnerEventOpen, setPartnerEventOpen] = useState(false);
-  const [partnerEventPlacement, setPartnerEventPlacement] =
-    useState<PartnerEventRegisterPlacement>("hero");
-  const suppressTimedPartnerEventRef = useRef(false);
-  const openedFromHashRef = useRef(false);
-
-  const openPartnerEventFullModal = useCallback(() => {
-    suppressTimedPartnerEventRef.current = true;
-    suppressPartnerEventTimedForSession();
-    openedFromHashRef.current = false;
-    setPartnerEventPlacement("banner");
-    setPartnerEventOpen(true);
-  }, []);
-
-  const openPartnerEvent = useCallback((placement: PartnerEventRegisterPlacement) => {
-    if (placement !== "timed") {
-      suppressTimedPartnerEventRef.current = true;
-      suppressPartnerEventTimedForSession();
-    }
-    openedFromHashRef.current = false;
-    setPartnerEventPlacement(placement);
-    setPartnerEventOpen(true);
-  }, []);
-
-  const syncPartnerEventFromHash = useCallback(() => {
-    if (!isPartnerEventOpenHash(window.location.hash)) {
-      if (openedFromHashRef.current) {
-        openedFromHashRef.current = false;
-        setPartnerEventOpen(false);
-      }
-      return;
-    }
-
-    if (window.location.hash === PARTNER_EVENT_LEGACY_HASH) {
-      const path =
-        window.location.pathname +
-        window.location.search +
-        PARTNER_EVENT_HASH;
-      window.history.replaceState(null, "", path);
-    }
-
-    openedFromHashRef.current = true;
-    suppressTimedPartnerEventRef.current = true;
-    suppressPartnerEventTimedForSession();
-    setPartnerEventPlacement("hero");
-    setPartnerEventOpen(true);
-  }, []);
-
-  const closePartnerEvent = useCallback(() => {
-    openedFromHashRef.current = false;
-    suppressTimedPartnerEventRef.current = true;
-    suppressPartnerEventTimedForSession();
-    if (isPartnerEventOpenHash(window.location.hash)) {
-      const path = window.location.pathname + window.location.search;
-      window.history.replaceState(null, "", path);
-    }
-    setPartnerEventOpen(false);
-  }, []);
-
-  useEffect(() => {
-    syncPartnerEventFromHash();
-    window.addEventListener("hashchange", syncPartnerEventFromHash);
-    return () => window.removeEventListener("hashchange", syncPartnerEventFromHash);
-  }, [syncPartnerEventFromHash]);
-
-  useEffect(() => {
-    if (isCookieOverlayOpen) return;
-    if (isPartnerEventTimedSuppressedInSession()) return;
-    if (isPartnerEventOpenHash(window.location.hash)) return;
-
-    const timeoutId = window.setTimeout(() => {
-      if (isCookieOverlayOpen) return;
-      if (isPartnerEventTimedSuppressedInSession()) return;
-      if (isPartnerEventOpenHash(window.location.hash)) return;
-      if (suppressTimedPartnerEventRef.current) return;
-      openPartnerEvent("timed");
-    }, PARTNER_EVENT_AUTO_DELAY_MS);
-
-    return () => window.clearTimeout(timeoutId);
-  }, [isCookieOverlayOpen, openPartnerEvent]);
-
-  const value = useMemo(() => ({ openPartnerEvent }), [openPartnerEvent]);
-
-  return (
-    <PartnerEventContext.Provider value={value}>
-      <PartnersPageContent copy={copy} locale={locale} />
-      <PartnerEventModal
-        open={partnerEventOpen}
-        onClose={closePartnerEvent}
-        placement={partnerEventPlacement}
-        bannerCopy={copy.partnerEvent}
-        modalCopy={copy.partnerEventModal}
-        onOpenFullModal={openPartnerEventFullModal}
-      />
-    </PartnerEventContext.Provider>
-  );
+  return <PartnersPageContent copy={copy} locale={locale} />;
 }
