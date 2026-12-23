@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { AwardPopup } from "@/components/award-popup/award-popup";
 import { CookieConsentProvider } from "@/components/cookie-consent/cookie-consent-provider";
 import { InlineScript } from "@/components/inline-script";
 import { JsonLd } from "@/components/json-ld/json-ld";
@@ -148,6 +149,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <CookieConsentProvider>
           <AnalyticsProvider />
           {children}
+          <AwardPopup />
           <ApolloTracker />
           <MetaPixel />
         </CookieConsentProvider>

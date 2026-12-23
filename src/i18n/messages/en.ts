@@ -6,8 +6,8 @@ import home from "./en/home.json";
 import sections from "./en/sections.json";
 import pricing from "./en/pricing.json";
 import article from "./en/article.json";
+import award from "./en/award.json";
 
-
-export const en = { common, shell, cookies, leadForm, home, sections, pricing, article };
+export const en = { common, shell, cookies, leadForm, home, sections, pricing, article, award };
 
 export type UiMessages = typeof en;

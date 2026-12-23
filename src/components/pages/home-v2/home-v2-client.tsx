@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { ClientProofCard } from "@/components/sections/home-client-proof";
+import { GeoAvailabilityPill } from "@/components/pages/home-v2/geo-availability-pill";
 import { HomeV2Reveal } from "@/components/pages/home-v2/reveal";
 import { HomeV2PlatformStack } from "@/components/sections/home-v2-platform-stack";
 import { HomeV2WorkspaceTour } from "@/components/sections/home-v2-workspace-tour";
@@ -145,50 +146,6 @@ function ToolTile({ tool, size = "md" }: { tool: Tool; size?: "sm" | "md" }) {
   );
 }
 
-/* ───────────────────────── award ───────────────────────── */
-
-function CrownIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 16"
-      className="relative z-10 h-3.5 w-5"
-      fill="none"
-      aria-hidden
-    >
-      <path
-        d="M2 14 L3 3 L8 9 L12 2 L16 9 L21 3 L22 14 Z"
-        stroke="#e8c477"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function AwardTag({ copy }: { copy: HomeV2Copy["award"] }) {
-  const [title, event] = copy.label.split(" · ");
-  return (
-    <div
-      className="award-marble-badge relative flex w-fit items-center gap-2 overflow-hidden rounded-full border border-[#c9962c]/75 px-3 py-1.5 text-white backdrop-blur-md md:px-4"
-      style={{ animation: "award-glow 3s ease-in-out infinite" }}
-    >
-      <CrownIcon />
-      <span className="relative z-10 h-4 w-px shrink-0 bg-gradient-to-b from-transparent via-[#d7a23c]/80 to-transparent" />
-      <span className="relative z-10 flex flex-col text-left text-[0.56rem] leading-3.5 font-medium tracking-[0.08em] whitespace-nowrap uppercase md:flex-row md:gap-[0.5em] md:text-xs md:leading-4 md:tracking-[0.14em]">
-        <span>{title}</span>
-        {event ? (
-          <>
-            <span className="hidden md:inline" aria-hidden>
-              ·
-            </span>
-            <span>{event}</span>
-          </>
-        ) : null}
-      </span>
-    </div>
-  );
-}
-
 /* ───────────────────────── hero ───────────────────────── */
 
 /** Infinite client-logo marquee under a dark hero. Reused by the ads landings. */
@@ -237,11 +194,13 @@ export function TrustBand({ label }: { label: string }) {
 
 function Hero({
   copy,
-  award,
+  availability,
+  locale,
   links,
 }: {
   copy: HomeV2Copy["hero"];
-  award: HomeV2Copy["award"];
+  availability: HomeV2Copy["availability"];
+  locale: Locale;
   links: HomeV2Links;
 }) {
   return (
@@ -262,7 +221,7 @@ function Hero({
       <div className="flex flex-1 items-center justify-center px-6 pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="flex max-w-4xl flex-col items-center gap-6 text-center">
           <Reveal>
-            <AwardTag copy={award} />
+            <GeoAvailabilityPill copy={availability} locale={locale} />
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="text-text font-serif text-[2.6rem] leading-[1.03] tracking-[-0.015em] text-balance md:text-[4.4rem]">
@@ -726,7 +685,12 @@ export function HomeV2Client({
 }) {
   return (
     <main className="bg-background text-text">
-      <Hero copy={copy.hero} award={copy.award} links={links} />
+      <Hero
+        copy={copy.hero}
+        availability={copy.availability}
+        locale={locale}
+        links={links}
+      />
       <HomeV2WorkspaceTour copy={copy.workspaceTour} />
       <HomeV2PlatformStack copy={copy.platform} locale={locale} />
       <HomeSecurityBanner

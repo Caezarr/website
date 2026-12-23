@@ -9,6 +9,8 @@ import { getSiteUrl } from "@/lib/site-url";
 import { hubPath, itemPath } from "@/lib/locale-path";
 import { getContentLanguages } from "@/lib/content-languages";
 import { ArticleSchema, FaqSchema, BreadcrumbSchema } from "@/components/json-ld";
+import { AwardArticle } from "@/components/article/award-article";
+import { AWARD_BLOG_SLUG } from "@/lib/award";
 import { SmartPortableText } from "@/components/portable-text-components";
 import { WonkaSolves } from "@/components/sections/wonka-solves";
 import { Cta } from "@/components/sections/cta";
@@ -99,6 +101,19 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const p = post as BlogPost;
+  if (slug === AWARD_BLOG_SLUG) {
+    const { data: meetingUrl } = await sanityFetch({ query: MEETING_URL_QUERY });
+    const bookingUrl = resolveTeamMeetingUrl(meetingUrl as string | null, locale as Locale);
+    const t = getT(locale);
+    return (
+      <AwardArticle
+        post={p}
+        locale={locale}
+        bookingUrl={bookingUrl}
+        imageAlt={t("award.imageAlt")}
+      />
+    );
+  }
   const [{ data: relatedTerms }, { data: relatedPosts }, { data: relatedConnectors }, { data: relatedComparisons }, { data: meetingUrl }] = await Promise.all([
     sanityFetch({ query: RELATED_GLOSSARY_TERMS_QUERY, params: { slug, language: locale, tags: p.tags ?? [] } }),
     sanityFetch({ query: RELATED_BLOG_POSTS_QUERY,     params: { slug, language: locale, tags: p.tags ?? [] } }),

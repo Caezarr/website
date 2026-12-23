@@ -11,30 +11,9 @@ const BY_LOCALE: Record<Locale, PartnersCopy> = {
   nl: PARTNERS_COPY_NL,
 };
 
-/** Legacy copy field names before Partner Event rename (runtime guard only). */
-type PartnersCopySource = PartnersCopy & {
-  partnerNight?: PartnersCopy["partnerEvent"];
-  partnerNightModal?: PartnersCopy["partnerEventModal"];
-};
-
-function withPartnerEventFields(raw: PartnersCopySource): PartnersCopy {
-  const fallback = PARTNERS_COPY_EN as PartnersCopySource;
-  return {
-    ...raw,
-    partnerEvent: raw.partnerEvent ?? raw.partnerNight ?? fallback.partnerEvent,
-    partnerEventModal:
-      raw.partnerEventModal ??
-      raw.partnerNightModal ??
-      fallback.partnerEventModal,
-  };
-}
-
 export function getPartnersCopy(locale: Locale): PartnersCopy {
-  return withPartnerEventFields(BY_LOCALE[locale] as PartnersCopySource);
+  return BY_LOCALE[locale];
 }
-
-export const PARTNER_EVENT_FORM_URL =
-  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=tGoxC5TIu0qHSju9xicnP-YH6sqoFalFry_jngs4Pe1UMzQzQk1YRkczUFZDRUtZSTA3NkowVzdLSC4u";
 
 export const PARTNER_MEETING_URL =
   "https://bookings.cloud.microsoft/book/WonkaAIPartnerProgram@meetwonka.com/s/24N-TUHNxEeerq1aehvMkg2?ismsaljsauthenabled";
