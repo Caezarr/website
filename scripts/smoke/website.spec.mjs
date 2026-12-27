@@ -83,3 +83,32 @@ test("mobile navigation in French", async ({ page, baseURL }) => {
   await page.locator('nav a[href="/fr/workspace"]:visible').first().click();
   await expect(page).toHaveURL(new URL("/fr/workspace", baseURL).href);
 });
+
+for (const [path, locale] of [
+  ["/smoke-missing-page", "en"],
+  ["/fr/smoke-missing-page", "fr"],
+  ["/nl/smoke-missing-page", "nl"],
+  ["/france/smoke-missing-page", "fr"],
+]) {
+  test(`404 page ${path}`, async ({ page, baseURL }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto(new URL(path, baseURL).href, {
+      waitUntil: "load",
+    });
+    expect(response.status()).toBe(404);
+
+    const { notFound } = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../src/i18n/messages/${locale}/common.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    await expect(page.locator("h1")).toHaveText(notFound.title);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    expect(errors, "React errors").toEqual([]);
+  });
+}
