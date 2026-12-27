@@ -41,7 +41,8 @@ export function AnalyticsProvider() {
       const landing =
         anchor.closest<HTMLElement>("[data-landing]")?.dataset.landing;
 
-      if (isWonkaSignup || isBlueprintImport) {
+      // Other app links (login…) only link the visit to the account with consent.
+      if (isWonkaSignup || isBlueprintImport || (isWonkaChat && consent.categories.analytics)) {
         anchor.href = decorateWonkaChatUrl(anchor.href);
       }
 
@@ -54,9 +55,11 @@ export function AnalyticsProvider() {
       }
 
       const tracked = anchor.closest<HTMLElement>("[data-track]");
-      if (!tracked && !isWonkaSignup) return;
+      if (!tracked && !isWonkaChat) return;
       trackWebsiteEvent(WEBSITE_EVENTS.CTA_CLICKED, {
-        cta_type: isWonkaSignup ? "trial" : tracked?.dataset.track || "cta",
+        cta_type: isWonkaSignup
+          ? "trial"
+          : tracked?.dataset.track || (isWonkaChat ? "app" : "cta"),
         cta_context: tracked?.dataset.meetingType || "general",
         cta_id: anchor.id || undefined,
         destination_host: destination.hostname,
