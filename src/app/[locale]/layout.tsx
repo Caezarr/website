@@ -3,7 +3,7 @@ import type { Locale } from '@/i18n/config';
 import { locales } from '@/i18n/config';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { getSiteUrl } from '@/lib/site-url';
 import { HtmlLang } from '@/components/html-lang';
 
@@ -46,6 +46,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   if (!locales.includes(locale as Locale)) {
     notFound();
   }
+
+  // Static pages have no request to read the language from (404 page included).
+  setRequestLocale(locale);
 
   const messages = await getMessages();
 
