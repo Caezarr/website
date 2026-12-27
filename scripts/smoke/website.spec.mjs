@@ -89,6 +89,8 @@ for (const [path, locale] of [
   ["/fr/smoke-missing-page", "fr"],
   ["/nl/smoke-missing-page", "nl"],
   ["/france/smoke-missing-page", "fr"],
+  ["/fr/blog/smoke-missing-page", "fr"],
+  ["/nl/leren/smoke-missing-page", "nl"],
 ]) {
   test(`404 page ${path}`, async ({ page, baseURL }) => {
     const errors = [];
