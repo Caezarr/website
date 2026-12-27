@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PageLayout } from "@/components/layout/page-layout";
-import { ButtonLink } from "@/components/ui/button";
+import { NotFoundCopy } from "@/components/not-found-copy";
 import { HERO_BG_IMAGE } from "@/components/sections/hero";
 
 export const dynamic = "force-static";
@@ -32,17 +32,7 @@ export default function NotFound() {
             404
           </p>
 
-          <div className="flex max-w-xl flex-col items-center gap-4 -mt-4 md:-mt-8">
-            <h1 className="type-h5">This page wandered off</h1>
-            <p className="type-body text-text/80">
-              The page you&rsquo;re looking for doesn&rsquo;t exist or has been
-              moved. Let&rsquo;s get you back on track.
-            </p>
-          </div>
-
-          <ButtonLink href="/" variant="primary" className="mt-2">
-            Back to homepage
-          </ButtonLink>
+          <NotFoundCopy />
         </div>
       </section>
     </PageLayout>

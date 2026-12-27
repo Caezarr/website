@@ -96,7 +96,7 @@ export const ACCULTURATION_IA_COPY: Partial<Record<Locale, LandingCopy>> = {
         {
           title: "Un espace de travail IA sécurisé pour tous",
           body: "WonkaChat réunit l'IA de toute l'équipe au même endroit : le modèle de votre choix, les droits d'accès que vous définissez et une validation humaine pour les actions importantes.",
-          link: { label: "Découvrir WonkaChat", href: "/fr/wonka-chat" },
+          link: { label: "Découvrir WonkaChat", href: "/fr/workspace" },
         },
         {
           title: "Des quick wins dès le premier jour",
@@ -177,7 +177,7 @@ export const ACCULTURATION_IA_COPY: Partial<Record<Locale, LandingCopy>> = {
         { label: "Audit IA", href: "/fr/audit-ia", description: "Évaluer votre maturité IA et prioriser les cas d'usage." },
         { label: "Charte IA d'entreprise", href: "/fr/charte-ia-entreprise", description: "Les règles communes pour utiliser l'IA en sécurité." },
         { label: "Programme Start AI", href: "/fr/start-ai", description: "Stratégie IA, acculturation et feuille de route en 6 semaines." },
-        { label: "WonkaChat", href: "/fr/wonka-chat", description: "L'espace de travail IA sécurisé pour toute l'équipe." },
+        { label: "WonkaChat", href: "/fr/workspace", description: "L'espace de travail IA sécurisé pour toute l'équipe." },
         { label: "ChatGPT pour entreprise", href: "/fr/chatgpt-entreprise", description: "Passer des ChatGPT personnels à un outil d'entreprise." },
         { label: "Chatbot d'entreprise", href: "/fr/chatbot-entreprise", description: "Un assistant IA connecté à vos documents et outils." },
         { label: "Diagnostic IA gratuit", href: "/france/diagnostic", description: "5 questions, 2 minutes, 3 agents adaptés à vos outils." },

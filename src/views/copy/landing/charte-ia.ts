@@ -218,7 +218,7 @@ export const CHARTE_IA_COPY: Partial<Record<Locale, LandingCopy>> = {
         },
         {
           label: "WonkaChat",
-          href: "/fr/wonka-chat",
+          href: "/fr/workspace",
           description: "L'espace de travail IA gouverné pour toute l'organisation.",
         },
         { label: "Shadow AI : définition et risques", href: "/fr/shadow-ai", description: "Reprendre la main sur les usages d'IA non encadrés, sans les interdire." },

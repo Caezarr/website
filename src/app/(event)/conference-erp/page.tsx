@@ -133,9 +133,9 @@ export default function ConferenceErpPage() {
             className="font-serif text-white leading-none mb-6"
             style={{ fontSize: "clamp(3.5rem, 9vw, 8rem)" }}
           >
-            L'IA rencontre
+            L&apos;IA rencontre
             <br />
-            <em className="not-italic text-white/40">l'ERP.</em>
+            <em className="not-italic text-white/40">l&apos;ERP.</em>
           </h1>
 
           <p className="font-serif text-white/60 text-xl md:text-2xl leading-snug max-w-xl mb-14">
@@ -180,7 +180,7 @@ export default function ConferenceErpPage() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-[200px_1fr] gap-12">
           <div>
             <p className="text-xs uppercase tracking-widest text-light-brown font-medium pt-1">
-              L'invitation
+              L&apos;invitation
             </p>
           </div>
           <div className="space-y-6 max-w-xl">
@@ -191,7 +191,7 @@ export default function ConferenceErpPage() {
             </p>
             <p className="text-black text-lg leading-relaxed">
               Nous invitons un petit groupe de dirigeants à passer une matinée ensemble pour une
-              conversation franche sur ce que ce moment exige, et ce qu'il rend possible.
+              conversation franche sur ce que ce moment exige, et ce qu&apos;il rend possible.
             </p>
             <p className="text-black text-lg leading-relaxed font-medium">
               Nous espérons vous voir le 25.
@@ -212,9 +212,9 @@ export default function ConferenceErpPage() {
             className="font-serif text-white leading-tight max-w-3xl"
             style={{ fontSize: "clamp(1.75rem, 4vw, 3.5rem)" }}
           >
-            "Les ERP contiennent toute la mémoire de l'entreprise.
+            &quot;Les ERP contiennent toute la mémoire de l&apos;entreprise.
             <br />
-            <em className="text-white/50">L'IA lui donne enfin une voix."</em>
+            <em className="text-white/50">L&apos;IA lui donne enfin une voix.&quot;</em>
           </blockquote>
         </div>
       </section>
@@ -238,7 +238,7 @@ export default function ConferenceErpPage() {
           </div>
           <div className="max-w-xl space-y-6">
             <h2 className="font-serif text-black text-4xl md:text-5xl leading-tight">
-              L'ERP sait tout.
+              L&apos;ERP sait tout.
               <br />
               <em className="text-light-brown">Mais il ne parle pas.</em>
             </h2>
@@ -248,23 +248,23 @@ export default function ConferenceErpPage() {
               rapports, chercher des informations, relancer des processus à la main.
             </p>
             <p className="text-black text-base leading-relaxed">
-              L'IA change fondamentalement cette équation. Pas en remplaçant l'ERP, en le
+              L&apos;IA change fondamentalement cette équation. Pas en remplaçant l&apos;ERP, en le
               rendant enfin accessible, conversationnel, autonome.
             </p>
             <p className="text-black text-base leading-relaxed">
-              Posez une question en langage naturel. Déclenchez un flux de travail d'une phrase.
-              Obtenez une analyse en secondes plutôt qu'en heures.
+              Posez une question en langage naturel. Déclenchez un flux de travail d&apos;une phrase.
+              Obtenez une analyse en secondes plutôt qu&apos;en heures.
             </p>
 
             <div className="pt-6 flex items-center gap-6 text-light-brown">
               <div className="text-center">
                 <p className="font-serif text-4xl text-black">2020</p>
-                <p className="text-xs uppercase tracking-widest mt-1">L'ERP seul</p>
+                <p className="text-xs uppercase tracking-widest mt-1">L&apos;ERP seul</p>
               </div>
               <div className="flex-1 h-px bg-dark-gray" />
               <div className="text-center">
                 <p className="font-serif text-4xl text-black">2026</p>
-                <p className="text-xs uppercase tracking-widest mt-1">L'ERP + IA</p>
+                <p className="text-xs uppercase tracking-widest mt-1">L&apos;ERP + IA</p>
               </div>
             </div>
           </div>

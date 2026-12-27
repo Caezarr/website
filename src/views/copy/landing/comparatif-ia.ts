@@ -105,7 +105,7 @@ export const COMPARATIF_IA_COPY: Partial<Record<Locale, LandingCopy>> = {
         {
           title: "Plusieurs modèles, et une IA connectée à votre ERP",
           body: "Pour utiliser différents modèles selon les tâches, connecter l'IA à Odoo, SharePoint ou Salesforce et déployer des agents avec validation humaine, un espace multi-modèles comme WonkaChat est plus adapté.",
-          link: { label: "Découvrir WonkaChat", href: "/fr/wonka-chat" },
+          link: { label: "Découvrir WonkaChat", href: "/fr/workspace" },
         },
       ],
     },

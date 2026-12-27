@@ -4,6 +4,7 @@ import { SITE_SETTINGS_QUERY, WONKA_BUILD_CONTENT_QUERY } from "@sanity/lib/quer
 import { ContactBlock } from "@/components/sections/contact-block";
 import { DeliverablesPanel } from "@/components/sections/deliverables-panel";
 import { FaqSection } from "@/components/sections/faq-section";
+import { FaqSchema } from "@/components/json-ld";
 import { IndustryTabs } from "@/components/sections/industry-tabs";
 import { LogoStrip } from "@/components/sections/logo-strip";
 import { NumberedCards } from "@/components/sections/numbered-cards";
@@ -77,6 +78,7 @@ export async function WonkaBuildView({ locale }: { locale: Locale }) {
         className="py-24"
         locale={locale}
       />
+      <FaqSchema items={content.faq.items ?? []} />
       <FaqSection data={content.faq} bordered={false} className="py-24" />
     </>
   );

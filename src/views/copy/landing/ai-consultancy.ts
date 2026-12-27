@@ -92,7 +92,7 @@ export const AI_CONSULTANCY_COPY: Record<Locale, LandingCopy> = {
         {
           title: "WonkaChat: one secure AI workspace",
           body: "One place for every employee to work with AI, connected to your company tools and data, with the AI model of your choice, access permissions and human-in-the-loop approvals for important actions.",
-          link: { label: "Discover WonkaChat", href: "/wonka-chat" },
+          link: { label: "Discover WonkaChat", href: "/workspace" },
         },
         {
           title: "AI agents that act in your tools",
@@ -182,7 +182,7 @@ export const AI_CONSULTANCY_COPY: Record<Locale, LandingCopy> = {
       links: [
         { label: "Start AI programme", href: "/start-ai", description: "A 6-week AI strategy and roadmap programme." },
         { label: "Wonka Build", href: "/wonka-build", description: "Custom AI agents and applications, shipped to production." },
-        { label: "WonkaChat", href: "/wonka-chat", description: "The secure AI workspace for your whole team." },
+        { label: "WonkaChat", href: "/workspace", description: "The secure AI workspace for your whole team." },
         { label: "AI for business", href: "/ai-for-business", description: "What companies can do with AI, and how to start." },
         { label: "AI agents for companies", href: "/ai-agents", description: "Private agents connected to your business tools." },
         { label: "Customer case studies", href: "/case-studies", description: "How Itzu and N-allo put AI into production." },
@@ -279,7 +279,7 @@ export const AI_CONSULTANCY_COPY: Record<Locale, LandingCopy> = {
         {
           title: "WonkaChat : un espace de travail IA sécurisé",
           body: "Un seul endroit où chaque collaborateur travaille avec l'IA, connecté aux outils et données de l'entreprise, avec le modèle d'IA de votre choix, des droits d'accès et une validation humaine pour les actions importantes.",
-          link: { label: "Découvrir WonkaChat", href: "/fr/wonka-chat" },
+          link: { label: "Découvrir WonkaChat", href: "/fr/workspace" },
         },
         {
           title: "Des agents IA qui agissent dans vos outils",
@@ -369,7 +369,7 @@ export const AI_CONSULTANCY_COPY: Record<Locale, LandingCopy> = {
       links: [
         { label: "Programme Start AI", href: "/fr/start-ai", description: "Stratégie IA et feuille de route en 6 semaines." },
         { label: "Wonka Build", href: "/fr/wonka-build", description: "Agents et applications IA sur mesure, en production." },
-        { label: "WonkaChat", href: "/fr/wonka-chat", description: "L'espace de travail IA sécurisé pour toute l'équipe." },
+        { label: "WonkaChat", href: "/fr/workspace", description: "L'espace de travail IA sécurisé pour toute l'équipe." },
         { label: "L'IA pour entreprise", href: "/fr/ia-pour-entreprise", description: "Ce que l'IA peut faire pour votre entreprise, et par où commencer." },
         { label: "Agent IA pour entreprise", href: "/fr/agent-ia-entreprise", description: "Des agents privés connectés à vos outils métier." },
         { label: "Cas clients", href: "/fr/cas-clients", description: "Comment nos clients ont mis l'IA en production." },
@@ -475,7 +475,7 @@ export const AI_CONSULTANCY_COPY: Record<Locale, LandingCopy> = {
         {
           title: "WonkaChat: één veilige AI-werkplek",
           body: "Eén plek waar elke medewerker met AI werkt, gekoppeld aan uw bedrijfstools en data, met het AI-model van uw keuze, toegangsrechten en menselijke goedkeuring voor belangrijke acties.",
-          link: { label: "Ontdek WonkaChat", href: "/nl/wonka-chat" },
+          link: { label: "Ontdek WonkaChat", href: "/nl/workspace" },
         },
         {
           title: "AI-agents die handelen in uw tools",
@@ -570,7 +570,7 @@ export const AI_CONSULTANCY_COPY: Record<Locale, LandingCopy> = {
           description: "Tot 70% subsidie voor Vlaamse kmo's.",
         },
         { label: "Wonka Build", href: "/nl/wonka-build", description: "AI-agents en applicaties op maat, in productie." },
-        { label: "WonkaChat", href: "/nl/wonka-chat", description: "De veilige AI-werkplek voor uw hele team." },
+        { label: "WonkaChat", href: "/nl/workspace", description: "De veilige AI-werkplek voor uw hele team." },
         { label: "AI voor bedrijven", href: "/nl/ai-voor-bedrijven", description: "Wat bedrijven met AI kunnen doen, en hoe u start." },
         { label: "AI-agents voor bedrijven", href: "/nl/ai-agents", description: "Private agents gekoppeld aan uw bedrijfstools." },
         { label: "Klantcases", href: "/nl/klantcases", description: "Hoe klanten AI in productie brachten." },

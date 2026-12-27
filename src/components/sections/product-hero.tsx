@@ -4,13 +4,13 @@ import { Section } from "@/components/ui/section";
 import { HeroLeadForm } from "@/components/sections/hero-lead-form";
 import { HeroVideoPoster } from "@/components/sections/hero-video-poster";
 import { resolveImageAlt, resolveImageSrc } from "@/lib/cms-image";
+import { isSvg } from "@/lib/is-svg";
 import type { Locale } from "@/i18n/config";
 import { localizeHref } from "@/i18n/routes";
 import { getT } from "@/i18n/ui";
 import { meetingTrackProps, type MeetingTrackType } from "@/lib/meeting-track";
 import { headingClass, radius } from "@/lib/design-tokens";
 import type { LeadSource } from "@/lib/lead-capture";
-import { hasSanityImage } from "@/lib/resolve-cms";
 import type { ProductHeroResolved } from "@/lib/types/page-sections";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
@@ -146,15 +146,10 @@ export function ProductHero({
   if (theme === "light") {
     return (
       <Section containerClassName="pb-12 pt-32 md:pb-16 md:pt-40">
-        {scrollReveal ? (
-          <ScrollReveal className="mx-auto max-w-3xl text-center">
-            {renderLightHeroCopy()}
-          </ScrollReveal>
-        ) : (
-          <div className="mx-auto max-w-3xl text-center">
-            {renderLightHeroCopy()}
-          </div>
-        )}
+        {/* No reveal animation: this text is the largest paint on mobile. */}
+        <div className="mx-auto max-w-3xl text-center">
+          {renderLightHeroCopy()}
+        </div>
         {heroSrc ? (
           scrollReveal ? (
             <ScrollReveal
@@ -171,7 +166,7 @@ export function ProductHero({
                   playLabel={getT(locale)("common.playVideo")}
                   closeLabel={getT(locale)("common.closeVideo")}
                   sizes="(min-width: 1400px) 1400px, 100vw"
-                  unoptimized={!hasSanityImage(data.heroImage)}
+                  unoptimized={isSvg(heroSrc)}
                   priority
                 />
               ) : (
@@ -183,7 +178,7 @@ export function ProductHero({
                   priority
                   sizes="(min-width: 1400px) 1400px, 100vw"
                   className="h-auto w-full"
-                  unoptimized={!hasSanityImage(data.heroImage)}
+                  unoptimized={isSvg(heroSrc)}
                 />
               )}
             </ScrollReveal>
@@ -199,7 +194,7 @@ export function ProductHero({
                   playLabel={getT(locale)("common.playVideo")}
                   closeLabel={getT(locale)("common.closeVideo")}
                   sizes="(min-width: 1400px) 1400px, 100vw"
-                  unoptimized={!hasSanityImage(data.heroImage)}
+                  unoptimized={isSvg(heroSrc)}
                   priority
                 />
               ) : (
@@ -211,7 +206,7 @@ export function ProductHero({
                   priority
                   sizes="(min-width: 1400px) 1400px, 100vw"
                   className="h-auto w-full"
-                  unoptimized={!hasSanityImage(data.heroImage)}
+                  unoptimized={isSvg(heroSrc)}
                 />
               )}
             </div>
@@ -228,7 +223,7 @@ export function ProductHero({
           src={bgSrc}
           alt=""
           fill
-          unoptimized
+          unoptimized={isSvg(bgSrc)}
           sizes="100vw"
           className="pointer-events-none object-cover opacity-80"
           priority

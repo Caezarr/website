@@ -95,7 +95,7 @@ export const SHADOW_AI_COPY: Partial<Record<Locale, LandingCopy>> = {
         {
           title: "Offrir une alternative officielle",
           body: "WonkaChat garde l'expérience de chat que vos collaborateurs apprécient, dans un espace gouverné : hébergement dans Azure West Europe, choix de modèles approuvés, connexion à vos documents et outils.",
-          link: { label: "Découvrir WonkaChat", href: "/fr/wonka-chat" },
+          link: { label: "Découvrir WonkaChat", href: "/fr/workspace" },
         },
         {
           title: "Appliquer les règles dans l'outil",
@@ -208,7 +208,7 @@ export const SHADOW_AI_COPY: Partial<Record<Locale, LandingCopy>> = {
         },
         {
           label: "WonkaChat",
-          href: "/fr/wonka-chat",
+          href: "/fr/workspace",
           description: "L'espace de travail IA gouverné pour toute l'organisation.",
         },
         {

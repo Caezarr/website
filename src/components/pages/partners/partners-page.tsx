@@ -9,6 +9,7 @@ import {
   PartnerIconTraining,
 } from "@/components/pages/partners/partner-line-icons";
 import { FaqSection } from "@/components/sections/faq-section";
+import { FaqSchema } from "@/components/json-ld";
 import { TourVideoPlayButton } from "@/components/sections/hero-video-poster";
 import { ButtonLink } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -379,6 +380,7 @@ function PartnersPageContent({
         </ScrollReveal>
       </Section>
 
+      <FaqSchema items={faqData.items ?? []} />
       <FaqSection data={faqData} scrollReveal bordered variant="default" className="pt-4" />
     </main>
   );

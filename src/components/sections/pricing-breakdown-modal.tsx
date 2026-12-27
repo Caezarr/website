@@ -51,6 +51,7 @@ export function PricingBreakdownModal({
 
   useEffect(() => {
     if (!open) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restart from the page values on each opening
     setBilling(initialBilling);
     setAccess(initialAccess);
   }, [open, initialBilling, initialAccess]);

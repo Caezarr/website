@@ -14,6 +14,9 @@ export const COMMERCIAL_PATHS = {
   aiAgents: "/ai-agents",
   wonkaChat: "/wonka-chat",
   wonkaChatOdoo: "/wonka-chat/odoo",
+  workspace: "/workspace",
+  workspaceAiAgents: "/workspace/ai-agents",
+  workspaceGovernance: "/workspace/governance",
   aiChat: "/workspace/ai-chat",
   security: "/security",
   pricing: "/pricing",
@@ -31,9 +34,6 @@ const COMMERCIAL_PATH_SET = new Set<string>(Object.values(COMMERCIAL_PATHS));
 /** Translated pages that share a slug across locales but stay out of the sitemap. */
 export const UNLISTED_TRANSLATED_PATHS = new Set<string>([
   "/team",
-  "/workspace",
-  "/workspace/ai-agents",
-  "/workspace/governance",
   "/links",
 ]);
 

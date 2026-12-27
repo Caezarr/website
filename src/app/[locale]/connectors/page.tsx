@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/config";
 import type { ConnectorPage } from "@/lib/types";
 import { resolveConnectorList, type ConnectorView } from "@/lib/resolve-connectors";
 import { radius } from "@/lib/design-tokens";
+import { isSvg } from "@/lib/is-svg";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -85,7 +86,7 @@ function ConnectorLogo({ connector, size = "md" }: { connector: ConnectorView; s
           alt={connector.logoAlt}
           width={32}
           height={32}
-          unoptimized
+          unoptimized={isSvg(connector.logoSrc)}
           className={cn("object-contain", size === "sm" ? "size-6" : "size-8")}
         />
       ) : (
