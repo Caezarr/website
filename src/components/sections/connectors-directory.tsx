@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { radius } from "@/lib/design-tokens";
+import { isSvg } from "@/lib/is-svg";
 import { cn } from "@/lib/utils";
 
 export interface ConnectorsDirectoryItem {
@@ -70,7 +71,7 @@ export function ConnectorsDirectory({ title, searchPlaceholder, emptyLabel, item
               <div className="mb-4 flex items-center gap-3">
                 <div className={cn("grid size-10 shrink-0 place-items-center border border-border bg-background", radius.sm)}>
                   {item.logoSrc ? (
-                    <Image src={item.logoSrc} alt={item.logoAlt} width={24} height={24} unoptimized className="size-6 object-contain" />
+                    <Image src={item.logoSrc} alt={item.logoAlt} width={24} height={24} unoptimized={isSvg(item.logoSrc)} className="size-6 object-contain" />
                   ) : (
                     <span className="type-paragraph-m-bold text-text/40">{item.toolName.slice(0, 1)}</span>
                   )}

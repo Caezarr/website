@@ -223,19 +223,20 @@ function Hero({
           <Reveal>
             <GeoAvailabilityPill copy={availability} locale={locale} />
           </Reveal>
-          <Reveal delay={0.08}>
+          {/* No reveal animation: the title is the largest paint on mobile. */}
+          <div>
             <h1 className="text-text font-serif text-[2.6rem] leading-[1.03] tracking-[-0.015em] text-balance md:text-[4.4rem]">
               {copy.title}
               {copy.titleAccent ? (
                 <span className="text-text/65 block">{copy.titleAccent}</span>
               ) : null}
             </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
+          </div>
+          <div>
             <p className="type-body text-text/90 max-w-[36rem]">
               {copy.subtitle}
             </p>
-          </Reveal>
+          </div>
           <Reveal delay={0.24} className="mt-2 flex justify-center">
             <ButtonLink href={links.meetingUrl} variant="primary">
               {copy.secondaryCta}

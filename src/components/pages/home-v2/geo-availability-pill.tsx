@@ -51,6 +51,7 @@ export function GeoAvailabilityPill({
     const params = new URLSearchParams(window.location.search);
     const override = normalizeCountryCode(params.get("country"));
     if (override) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- URL override only exists in the browser
       setCountry(override);
       return;
     }
@@ -73,6 +74,7 @@ export function GeoAvailabilityPill({
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- retry the flag for each new country
     setFlagMissing(false);
   }, [country]);
 

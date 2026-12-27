@@ -12,7 +12,7 @@ import { getWorkspaceGovernanceFeatures } from "@/lib/page-defaults/workspace-go
 
 import { resolveMeetingUrl } from "@/lib/resolve-meeting-url";
 
-import { buildMetadata } from "@/lib/seo";
+import { buildCommercialMetadata } from "@/lib/seo";
 
 import type { SiteSettings } from "@/lib/types";
 
@@ -21,22 +21,17 @@ import { WORKSPACE_GOVERNANCE_COPY } from "@/views/copy/workspace-governance";
 
 
 
-const PAGE_PATH = "/workspace/governance";
-
 
 
 export async function workspaceGovernanceMetadata(locale: Locale): Promise<Metadata> {
 
   const { seo } = WORKSPACE_GOVERNANCE_COPY[locale];
 
-  const path = locale === "en" ? PAGE_PATH : `/${locale}${PAGE_PATH}`;
-
-  return buildMetadata(
-
+  return buildCommercialMetadata(
     { metaTitle: seo.title, metaDescription: seo.description, ogImage: null },
-
-    { path, fallbackTitle: seo.title, locale },
-
+    "workspaceGovernance",
+    locale,
+    seo.title,
   );
 
 }

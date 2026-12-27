@@ -250,11 +250,10 @@ function HeroCopy({
       <FadeIn delay={0.05}>
         <AwardBadge label={awardBadge} />
       </FadeIn>
-      <FadeIn delay={0.15}>
-        <h1 className={cn(headingClass.hero, "max-w-[14ch] text-balance")}>
-          {title}
-        </h1>
-      </FadeIn>
+      {/* No fade-in: the title is the largest paint on mobile. */}
+      <h1 className={cn(headingClass.hero, "max-w-[14ch] text-balance")}>
+        {title}
+      </h1>
       <FadeIn delay={0.3}>
         <p className="type-body text-text/90 max-w-[32rem] leading-6">
           {subtitle}

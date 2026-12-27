@@ -17,7 +17,7 @@ import {
   type LandingPage,
 } from "@/i18n/routes";
 
-// /wonka-chat redirects to /workspace (a duplicate of the homepage): not listed.
+// /wonka-chat redirects to /workspace: not listed.
 // /security is hidden (redirects home): not listed.
 const COMMERCIAL_PRIORITY: Record<Exclude<CommercialPage, "wonkaChat" | "security">, number> = {
   home: 1.0,
@@ -25,6 +25,9 @@ const COMMERCIAL_PRIORITY: Record<Exclude<CommercialPage, "wonkaChat" | "securit
   wonkaBuild: 0.9,
   aiAgents: 0.85,
   wonkaChatOdoo: 0.85,
+  workspace: 0.9,
+  workspaceAiAgents: 0.85,
+  workspaceGovernance: 0.8,
   aiChat: 0.85,
   pricing: 0.85,
   contact: 0.85,
@@ -35,13 +38,14 @@ type SlugItem = { slug: { current: string }; language: string; _updatedAt?: stri
 
 const sections = ["blog", "connectors", "glossary", "comparisons", "case-studies"] as const;
 
-function latestModified(items: SlugItem[]): Date {
+/** Undefined when unknown: a made-up date teaches crawlers to ignore lastmod. */
+function latestModified(items: SlugItem[]): Date | undefined {
   const latest = items
     .map((item) => item._updatedAt ? new Date(item._updatedAt).getTime() : 0)
     .filter(Boolean)
     .sort((a, b) => b - a)[0];
 
-  return latest ? new Date(latest) : new Date();
+  return latest ? new Date(latest) : undefined;
 }
 
 function uniqueByUrl(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
@@ -50,7 +54,6 @@ function uniqueByUrl(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const lastModified = new Date();
 
   // Commercial pages: one entry per locale, each listing its EN/FR/NL siblings
   const commercialPages: MetadataRoute.Sitemap = (
@@ -60,7 +63,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const path = commercialPath(page, locale as Locale);
       return {
         url: path === "/" ? siteUrl : `${siteUrl}${path}`,
-        lastModified,
         changeFrequency: page === "home" ? ("weekly" as const) : ("monthly" as const),
         priority: COMMERCIAL_PRIORITY[page],
         alternates: { languages: commercialLanguages(siteUrl, page) },
@@ -77,7 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (!path) return [];
       return [{
         url: `${siteUrl}${path}`,
-        lastModified,
         changeFrequency: "monthly" as const,
         priority: 0.85,
         alternates: { languages: landingLanguages(siteUrl, page) },
@@ -88,25 +89,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     ...commercialPages,
     ...landingPages,
-    { url: `${siteUrl}/ai-agent-blueprint`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${siteUrl}/services/start-ai-subsidized-flanders`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/case-studies/itzu`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteUrl}/case-studies/n-allo`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteUrl}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/cookies`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/france`, lastModified, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${siteUrl}/france/diagnostic`, lastModified, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/vs/dust`, lastModified, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/fr/vs/dust`, lastModified, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/vs/langdock`, lastModified, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/fr/vs/langdock`, lastModified, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/fr/agent-ia-entreprise`, lastModified, changeFrequency: "monthly", priority: 0.80 },
+    { url: `${siteUrl}/ai-agent-blueprint`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/services/start-ai-subsidized-flanders`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/case-studies/itzu`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteUrl}/case-studies/n-allo`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/cookies`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/france`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${siteUrl}/france/diagnostic`, changeFrequency: "monthly", priority: 0.80 },
+    { url: `${siteUrl}/vs/dust`, changeFrequency: "monthly", priority: 0.80 },
+    { url: `${siteUrl}/fr/vs/dust`, changeFrequency: "monthly", priority: 0.80 },
+    { url: `${siteUrl}/vs/langdock`, changeFrequency: "monthly", priority: 0.80 },
+    { url: `${siteUrl}/fr/vs/langdock`, changeFrequency: "monthly", priority: 0.80 },
+    { url: `${siteUrl}/fr/agent-ia-entreprise`, changeFrequency: "monthly", priority: 0.80 },
     // Hub pages with hreflang
     ...sections.flatMap((section) =>
       locales.map((locale) => ({
         url: `${siteUrl}${hubPath(section, locale as Locale)}`,
-        lastModified,
         changeFrequency: "weekly" as const,
         priority: 0.8,
         alternates: { languages: buildHubLanguages(siteUrl, section, locales) },

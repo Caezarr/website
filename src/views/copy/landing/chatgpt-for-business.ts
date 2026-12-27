@@ -81,7 +81,7 @@ const en: LandingCopy = {
       {
         title: "Replace personal ChatGPT accounts",
         body: "Move employees from personal ChatGPT accounts to one approved workspace. They keep the chat experience they like; you regain visibility and control over company data.",
-        link: { label: "Discover WonkaChat", href: "/wonka-chat" },
+        link: { label: "Discover WonkaChat", href: "/workspace" },
       },
       {
         title: "Ask questions across company documents",
@@ -236,7 +236,7 @@ const en: LandingCopy = {
       },
       {
         label: "WonkaChat, the AI workspace",
-        href: "/wonka-chat",
+        href: "/workspace",
         description: "Chat, agents and tool connections in one place.",
       },
       {
@@ -351,7 +351,7 @@ const fr: LandingCopy = {
       {
         title: "Remplacer les comptes ChatGPT personnels",
         body: "Faites passer vos collaborateurs des comptes ChatGPT personnels à un seul espace validé. Ils gardent l'expérience de chat qu'ils apprécient ; vous retrouvez visibilité et contrôle sur les données de l'entreprise.",
-        link: { label: "Découvrir WonkaChat", href: "/fr/wonka-chat" },
+        link: { label: "Découvrir WonkaChat", href: "/fr/workspace" },
       },
       {
         title: "Interroger les documents de l'entreprise",
@@ -506,7 +506,7 @@ const fr: LandingCopy = {
       },
       {
         label: "WonkaChat, l'espace de travail IA",
-        href: "/fr/wonka-chat",
+        href: "/fr/workspace",
         description: "Chat, agents et connexions à vos outils, au même endroit.",
       },
       {
@@ -623,7 +623,7 @@ const nl: LandingCopy = {
       {
         title: "Persoonlijke ChatGPT-accounts vervangen",
         body: "Breng medewerkers van persoonlijke ChatGPT-accounts naar één goedgekeurde werkplek. Zij behouden de chatervaring die ze kennen; u krijgt opnieuw zicht en controle over bedrijfsdata.",
-        link: { label: "Ontdek WonkaChat", href: "/nl/wonka-chat" },
+        link: { label: "Ontdek WonkaChat", href: "/nl/workspace" },
       },
       {
         title: "Vragen stellen over bedrijfsdocumenten",
@@ -778,7 +778,7 @@ const nl: LandingCopy = {
       },
       {
         label: "WonkaChat, de AI-werkplek",
-        href: "/nl/wonka-chat",
+        href: "/nl/workspace",
         description: "Chat, agents en koppelingen met uw tools op één plek.",
       },
       {

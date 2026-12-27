@@ -2,9 +2,9 @@ import type { FaqItem } from "@/lib/types";
 
 export const PARTNERS_COPY_EN = {
   seo: {
-    title: "Wonka AI Partner Program · Offer sovereign AI to your clients | Wonka AI",
+    title: "Partner Program: offer sovereign AI to clients | Wonka AI",
     description:
-      "Become a Wonka AI partner and offer your clients a sovereign, controlled AI workspace built in Belgium, with commission on every client, training and a partner portal.",
+      "Become a Wonka AI partner and offer your clients a sovereign, controlled AI workspace built in Belgium. Commission, training and partner portal included.",
   },
   hero: {
     title: "Become a solutions partner.",
@@ -48,7 +48,7 @@ export const PARTNERS_COPY_EN = {
       title: "IT and ERP partners",
       body: "Not working with Odoo? You are just as welcome, because Wonka Workspace has 120+ connectors, from SharePoint, Teams and Outlook to Salesforce and other ERPs, so you can offer the same AI to clients on any stack.",
       linkLabel: "Browse all connectors",
-      href: "/connectors",
+      href: "/integrations",
       moreLabel: "and more",
     },
     currentPartners: {

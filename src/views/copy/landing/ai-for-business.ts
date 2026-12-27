@@ -85,7 +85,7 @@ const en: LandingCopy = {
       {
         title: "Give every employee a secure AI workspace",
         body: "WonkaChat gives your whole team one place to chat with AI, use company knowledge and shared agents, with the AI model that fits your needs and the controls your organisation expects.",
-        link: { label: "Discover the WonkaChat AI workspace", href: "/wonka-chat" },
+        link: { label: "Discover the WonkaChat AI workspace", href: "/workspace" },
       },
       {
         title: "Automate workflows with AI agents",
@@ -185,7 +185,7 @@ const en: LandingCopy = {
       },
       {
         label: "WonkaChat: private AI workspace",
-        href: "/wonka-chat",
+        href: "/workspace",
         description: "One secure AI workspace for your entire organisation.",
       },
       {
@@ -302,7 +302,7 @@ const fr: LandingCopy = {
       {
         title: "Un assistant IA entreprise pour chaque collaborateur",
         body: "WonkaChat offre à toute votre équipe un seul endroit pour échanger avec l'IA, exploiter le savoir de l'entreprise et des agents partagés, avec le modèle d'IA qui vous convient et les contrôles attendus.",
-        link: { label: "Découvrir l'espace de travail WonkaChat", href: "/fr/wonka-chat" },
+        link: { label: "Découvrir l'espace de travail WonkaChat", href: "/fr/workspace" },
       },
       {
         title: "Automatiser vos workflows avec un agent IA entreprise",
@@ -397,7 +397,7 @@ const fr: LandingCopy = {
       },
       {
         label: "WonkaChat : espace de travail IA privé",
-        href: "/fr/wonka-chat",
+        href: "/fr/workspace",
         description: "Un espace IA sécurisé pour toute votre organisation.",
       },
       {
@@ -527,7 +527,7 @@ const nl: LandingCopy = {
       {
         title: "Een beveiligde AI-werkruimte voor elke medewerker",
         body: "WonkaChat geeft uw hele team één plek om met AI te werken, met bedrijfskennis en gedeelde agents, het AI-model dat bij u past en de controles die uw organisatie verwacht.",
-        link: { label: "Ontdek de WonkaChat AI-werkruimte", href: "/nl/wonka-chat" },
+        link: { label: "Ontdek de WonkaChat AI-werkruimte", href: "/nl/workspace" },
       },
       {
         title: "Workflows automatiseren met AI-agents",
@@ -627,7 +627,7 @@ const nl: LandingCopy = {
       },
       {
         label: "WonkaChat: private AI-werkruimte",
-        href: "/nl/wonka-chat",
+        href: "/nl/workspace",
         description: "Eén beveiligde AI-werkruimte voor uw hele organisatie.",
       },
       {

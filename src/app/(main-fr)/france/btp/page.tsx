@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { BadgeGdpr } from "@/components/ui/icons/badge-gdpr";
 import { BadgeIso } from "@/components/ui/icons/badge-iso";
@@ -456,9 +457,9 @@ export default function BtpLandingPage() {
                 <li>Préparer comptes rendus et tableaux</li>
               </ul>
             </div>
-            <a className={styles.planCtaSecondary} href={contactHref}>
+            <Link className={styles.planCtaSecondary} href={contactHref}>
               Découvrir Wonka Chat <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <small>Tarifs et conditions présentés lors de l’échange.</small>
           </article>
 
@@ -515,9 +516,9 @@ export default function BtpLandingPage() {
                 <li>Accompagnement au déploiement convenu</li>
               </ul>
             </div>
-            <a className={styles.planCtaSecondary} href={contactHref}>
+            <Link className={styles.planCtaSecondary} href={contactHref}>
               Évaluer mon déploiement <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <small>
               Nous accompagnons 5 entreprises par mois. Une fois les places
               prises, les nouvelles demandes passent au mois suivant.

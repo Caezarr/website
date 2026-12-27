@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { FaqItem } from "@/lib/types";
 
 function PlusIcon({ className }: { className?: string }) {
@@ -39,6 +39,7 @@ function MinusIcon({ className }: { className?: string }) {
 
 function FaqAccordionItem({ question, answer, link }: FaqItem) {
   const [open, setOpen] = useState(false);
+  const answerId = useId();
 
   return (
     <div className="py-5">
@@ -47,6 +48,7 @@ function FaqAccordionItem({ question, answer, link }: FaqItem) {
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between gap-4 text-left"
         aria-expanded={open}
+        aria-controls={answerId}
       >
         <span className="type-body text-text">{question}</span>
         {open ? (
@@ -55,22 +57,21 @@ function FaqAccordionItem({ question, answer, link }: FaqItem) {
           <PlusIcon className="h-4 w-4 shrink-0 text-text/50" />
         )}
       </button>
-      {open ? (
-        <p className="mt-3 type-paragraph-m text-text/65">
-          {answer}
-          {link ? (
-            <>
-              {" "}
-              <Link
-                href={link.href}
-                className="text-text underline underline-offset-4 hover:text-text/70"
-              >
-                {link.label}
-              </Link>
-            </>
-          ) : null}
-        </p>
-      ) : null}
+      {/* Always in the HTML: search and AI crawlers read answers without scripts. */}
+      <p id={answerId} hidden={!open} className="mt-3 type-paragraph-m text-text/65">
+        {answer}
+        {link ? (
+          <>
+            {" "}
+            <Link
+              href={link.href}
+              className="text-text underline underline-offset-4 hover:text-text/70"
+            >
+              {link.label}
+            </Link>
+          </>
+        ) : null}
+      </p>
     </div>
   );
 }

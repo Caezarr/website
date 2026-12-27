@@ -3,6 +3,12 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
+// IndexNow only trusts a key for URLs at or below its own folder, so it has to
+// be served from the root rather than from /api.
+const rewrites = async () => [
+  { source: '/indexnow-key.txt', destination: '/api/indexnow' },
+];
+
 const redirects = async () => [
   // Security page hidden for now (temporary, so it can come back)
   { source: '/security', destination: '/', permanent: false },
@@ -87,6 +93,19 @@ const redirects = async () => [
 
 const headers = async () => [
   {
+    source: '/:path*',
+    headers: [
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+    ],
+  },
+  {
+    // Clickjacking protection. The Studio is left out: Sanity may embed it.
+    source: '/((?!studio).*)',
+    headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'self'" }],
+  },
+  {
     source: '/fr/:path*',
     headers: [{ key: 'Content-Language', value: 'fr-FR' }],
   },
@@ -98,6 +117,7 @@ const headers = async () => [
 
 const config: NextConfig = {
   redirects,
+  rewrites,
   headers,
   images: {
     remotePatterns: [

@@ -32,7 +32,6 @@ type CookieConsentContextValue = {
   consent: ConsentRecord | null;
   acceptEssentialOnly: () => void;
   acceptAll: () => void;
-  rejectAll: () => void;
   savePreferences: (categories: ConsentCategories) => void;
   openPreferences: () => void;
   closePreferences: () => void;
@@ -45,7 +44,6 @@ const CookieConsentContext = createContext<CookieConsentContextValue>({
   consent: null,
   acceptEssentialOnly: () => {},
   acceptAll: () => {},
-  rejectAll: () => {},
   savePreferences: () => {},
   openPreferences: () => {},
   closePreferences: () => {},
@@ -162,12 +160,6 @@ export function CookieConsentProvider({
     setIsPreferencesOpen(false);
   }, [persist]);
 
-  const rejectAll = useCallback(() => {
-    persist("rejected", { analytics: false, marketing: false });
-    setBannerVisible(false);
-    setIsPreferencesOpen(false);
-  }, [persist]);
-
   const savePreferences = useCallback(
     (categories: ConsentCategories) => {
       persist(deriveChoice(categories), categories);
@@ -188,7 +180,6 @@ export function CookieConsentProvider({
         consent,
         acceptEssentialOnly,
         acceptAll,
-        rejectAll,
         savePreferences,
         openPreferences,
         closePreferences,

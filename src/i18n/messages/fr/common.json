@@ -7,5 +7,10 @@
   "learnMore": "En savoir plus",
   "comingSoon": "Bientôt disponible",
   "playVideo": "Lire la vidéo",
-  "closeVideo": "Fermer la vidéo"
+  "closeVideo": "Fermer la vidéo",
+  "notFound": {
+    "title": "Cette page s’est égarée",
+    "body": "La page que vous cherchez n’existe pas ou a été déplacée. Reprenons au bon endroit.",
+    "cta": "Retour à l’accueil"
+  }
 }

@@ -7,6 +7,7 @@ import {
 import { CapabilityGrid } from "@/components/sections/capability-grid";
 import { ContactBlock } from "@/components/sections/contact-block";
 import { FaqSection } from "@/components/sections/faq-section";
+import { FaqSchema } from "@/components/json-ld";
 import { HomeSecurityBanner } from "@/components/sections/home-security-banner";
 import { LogoStrip } from "@/components/sections/logo-strip";
 import { ProductHero } from "@/components/sections/product-hero";
@@ -28,21 +29,20 @@ import { getWorkspaceLogoStrip } from "@/lib/page-defaults/workspace-logo-strip"
 import { resolveWonkaChatContent } from "@/lib/page-defaults/resolve-pages";
 import { resolveSectionHeader } from "@/lib/resolve-cms";
 import { resolveMeetingUrl } from "@/lib/resolve-meeting-url";
-import { buildMetadata } from "@/lib/seo";
+import { buildCommercialMetadata } from "@/lib/seo";
 import type { SiteSettings, WonkaChatContent } from "@/lib/types";
 import { WORKSPACE_AI_AGENTS_IMAGES } from "@/lib/workspace-ai-agents-images";
 import { AI_CHAT_COPY } from "@/views/copy/ai-chat";
 import { HOME_V2_COPY } from "@/views/copy/home-v2";
 import { WORKSPACE_AI_AGENTS_COPY } from "@/views/copy/workspace-ai-agents";
 
-const PAGE_PATH = "/workspace/ai-agents";
-
 export async function workspaceAiAgentsMetadata(locale: Locale): Promise<Metadata> {
   const { seo } = WORKSPACE_AI_AGENTS_COPY[locale];
-  const path = locale === "en" ? PAGE_PATH : `/${locale}${PAGE_PATH}`;
-  return buildMetadata(
+  return buildCommercialMetadata(
     { metaTitle: seo.title, metaDescription: seo.description, ogImage: null },
-    { path, fallbackTitle: seo.title, locale },
+    "workspaceAiAgents",
+    locale,
+    seo.title,
   );
 }
 
@@ -126,6 +126,7 @@ export async function WorkspaceAiAgentsView({ locale }: { locale: Locale }) {
         id="security"
         data={HOME_V2_COPY[locale].security}
       />
+      <FaqSchema items={content.faq.items ?? []} />
       <FaqSection data={content.faq} bordered={false} scrollReveal />
       <ContactBlock
         id="contact"

@@ -75,7 +75,13 @@ High-priority GEO/SEO topics for Wonka include:
 ## Canonical site sections
 
 - Homepage: https://www.wonka-ai.com/
-- WonkaChat product: https://www.wonka-ai.com/wonka-chat
+- Wonka Workspace (WonkaChat product): https://www.wonka-ai.com/workspace
+- AI chat on company knowledge: https://www.wonka-ai.com/workspace/ai-chat
+- AI agents for teams: https://www.wonka-ai.com/workspace/ai-agents
+- AI governance: https://www.wonka-ai.com/workspace/governance
+- AI agent blueprint (free tool): https://www.wonka-ai.com/ai-agent-blueprint
+- Partner program: https://www.wonka-ai.com/partners
+- Contact: https://www.wonka-ai.com/contact
 - WonkaChat for Odoo: https://www.wonka-ai.com/wonka-chat/odoo
 - Start AI program: https://www.wonka-ai.com/start-ai
 - Wonka Build: https://www.wonka-ai.com/wonka-build

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -11,6 +12,7 @@ import type {
 import { ConnectorsVisual } from "@/components/sections/connectors-visual";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { headingClass } from "@/lib/design-tokens";
+import { isSvg } from "@/lib/is-svg";
 import { cn } from "@/lib/utils";
 
 const CARD_STAGGER = 0.06;
@@ -132,25 +134,19 @@ function CardImage({
           : undefined
       }
     >
-      {/* Static `/images/*` assets: native img avoids Next/Image + broken 2x srcSet when @2x was missing. */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- marketing PNGs from public/ */}
-      <img
+      <Image
         alt={image.alt}
-        src={image.src}
-        srcSet={
-          image.hiResSrc
-            ? `${image.src} 1x, ${image.hiResSrc} 2x`
-            : undefined
-        }
+        src={image.hiResSrc ?? image.src}
+        fill
+        sizes="(min-width: 1024px) 640px, 100vw"
+        unoptimized={isSvg(image.src)}
         className={cn(
-          "absolute inset-0 size-full object-center",
+          "object-center",
           cover ? "object-cover" : "object-contain",
         )}
         style={
           image.objectPosition ? { objectPosition: image.objectPosition } : undefined
         }
-        loading="lazy"
-        decoding="async"
       />
     </div>
   );

@@ -72,7 +72,7 @@ const en: AiChatCopy = {
 
     description:
 
-      "Find answers and get work done with AI connected to your company knowledge, business tools and leading models. EU-hosted, with enterprise access control. Talk to our team to get started.",
+      "Find answers and get work done with AI connected to your company knowledge, business tools and leading models. EU-hosted, with enterprise access control.",
 
   },
 
@@ -223,7 +223,7 @@ const fr: AiChatCopy = {
 
     description:
 
-      "Trouvez des réponses et avancez le travail avec l'IA, la connaissance de l'entreprise, vos outils métier et les principaux modèles. Hébergé dans l'UE, avec contrôle d'accès. Contactez notre équipe.",
+      "Trouvez des réponses et avancez avec une IA reliée aux connaissances et aux outils de votre entreprise. Hébergée dans l'UE, avec contrôle d'accès.",
 
   },
 

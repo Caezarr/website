@@ -4,7 +4,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { locales } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import { itemPath, hubPath } from "@/lib/locale-path";
-import { HREFLANG } from "@/lib/hreflang";
+import { buildHubLanguages, HREFLANG } from "@/lib/hreflang";
 import {
   commercialLanguages,
   commercialPath,
@@ -67,11 +67,7 @@ function buildLanguages(
     for (const section of sections) {
       for (const loc of locales) {
         if (hubPath(section, loc as Locale) === path) {
-          const languages: Record<string, string> = { "x-default": siteUrl };
-          locales.forEach((l) => {
-            languages[HREFLANG[l]] = `${siteUrl}${hubPath(section, l as Locale)}`;
-          });
-          return languages;
+          return buildHubLanguages(siteUrl, section, locales);
         }
       }
     }
@@ -80,7 +76,9 @@ function buildLanguages(
 
   // { section, slug }
   const { section, slug } = hreflang;
-  const languages: Record<string, string> = { "x-default": siteUrl };
+  const languages: Record<string, string> = {
+    "x-default": `${siteUrl}${itemPath(section, "en", slug)}`,
+  };
   locales.forEach((l) => {
     languages[HREFLANG[l]] = `${siteUrl}${itemPath(section, l as Locale, slug)}`;
   });

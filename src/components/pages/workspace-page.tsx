@@ -7,6 +7,7 @@ import {
 import { CapabilityGrid } from "@/components/sections/capability-grid";
 import { ContactBlock } from "@/components/sections/contact-block";
 import { FaqSection } from "@/components/sections/faq-section";
+import { FaqSchema } from "@/components/json-ld";
 import { LogoStrip } from "@/components/sections/logo-strip";
 import { ProductHero } from "@/components/sections/product-hero";
 import { HomeSecurityBanner } from "@/components/sections/home-security-banner";
@@ -24,7 +25,7 @@ import { resolveWonkaChatContent } from "@/lib/page-defaults/resolve-pages";
 import { resolveSectionHeader } from "@/lib/resolve-cms";
 import { fetchPageDoc, resolveMeetingLabel } from "@/lib/localized-content";
 import { resolveMeetingUrl } from "@/lib/resolve-meeting-url";
-import { buildMetadata } from "@/lib/seo";
+import { buildCommercialMetadata } from "@/lib/seo";
 import type { SiteSettings, WonkaChatContent } from "@/lib/types";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { HOME_V2_COPY } from "@/views/copy/home-v2";
@@ -44,17 +45,16 @@ async function getPageContent(locale: Locale) {
   };
 }
 
-/** Home metadata: `/`, `/fr`, `/nl` canonicals with the full hreflang cluster. */
+/** Workspace metadata: localized canonical with the full hreflang cluster. */
 export async function workspaceMetadata(locale: Locale): Promise<Metadata> {
   const { content } = await getPageContent(locale);
-  const path = locale === "en" ? "/workspace" : `/${locale}/workspace`;
-  return buildMetadata(content.seo, {
-    path,
+  return buildCommercialMetadata(
+    content.seo,
+    "workspace",
     locale,
-    fallbackTitle:
-      getPageDefaults(locale).wonkaChat.seo.metaTitle ??
+    getPageDefaults(locale).wonkaChat.seo.metaTitle ??
       "Discover Wonka Workspace | Wonka",
-  });
+  );
 }
 
 export async function WorkspacePage({ locale = "en" }: { locale?: Locale }) {
@@ -117,6 +117,7 @@ export async function WorkspacePage({ locale = "en" }: { locale?: Locale }) {
         id="security"
         data={HOME_V2_COPY[locale].security}
       />
+      <FaqSchema items={content.faq.items ?? []} />
       <FaqSection data={content.faq} bordered={false} scrollReveal />
       <ContactBlock
         id="contact"

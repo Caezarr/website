@@ -31,7 +31,9 @@ export async function PageLayout({
   const settings = await getSiteSettings();
   const navItems = resolveNavigation(settings?.navigation, locale);
   return (
-    <div className="relative">
+    // The root layout renders <html lang="en">; this makes the language right in
+    // the HTML itself, for screen readers and crawlers that do not run scripts.
+    <div className="relative" lang={locale}>
       <Header
         navItems={navItems}
         headerCta={resolveHeaderCta(

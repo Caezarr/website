@@ -3,7 +3,7 @@ import type { FaqItem } from "@/lib/types";
 export const PARTNERS_COPY_NL = {
   seo: {
     title:
-      "Wonka AI-partnerprogramma · Bied soevereine AI aan uw klanten | Wonka AI",
+      "Partnerprogramma: soevereine AI voor uw klanten | Wonka AI",
     description:
       "Word Wonka AI-partner en bied uw klanten een soevereine, gecontroleerde Wonka Workspace uit België, met commissie per klant, opleiding en een partnerportaal.",
   },
@@ -49,7 +49,7 @@ export const PARTNERS_COPY_NL = {
       title: "IT- en ERP-partners",
       body: "Werkt u niet met Odoo? U bent even welkom, want Wonka Workspace heeft meer dan 120 connectors, van SharePoint, Teams en Outlook tot Salesforce en andere ERP's, zodat u dezelfde AI kunt aanbieden op elke stack.",
       linkLabel: "Alle connectors bekijken",
-      href: "/connectors",
+      href: "/integrations",
       moreLabel: "en meer",
     },
     currentPartners: {

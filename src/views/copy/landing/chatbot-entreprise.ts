@@ -204,7 +204,7 @@ export const CHATBOT_ENTREPRISE_COPY: Partial<Record<Locale, LandingCopy>> = {
         },
         {
           label: "WonkaChat",
-          href: "/fr/wonka-chat",
+          href: "/fr/workspace",
           description: "L'espace de travail IA pour toute votre organisation.",
         },
         {

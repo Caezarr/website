@@ -138,7 +138,7 @@ const TOPICS: Record<ArticleTopic, TopicConfig> = {
     links: (l) => [
       landing("comparatifIa", l, ...T.comparatif),
       landing("chatgptForBusiness", l, ...T.chatgpt),
-      page("/wonka-chat", l, ...T.wonkaChat),
+      page("/workspace", l, ...T.wonkaChat),
       page("/pricing", l, ...T.pricing),
       page("/vs/wonka-ai-vs-chatgpt-enterprise", l, ...T.vsChatgpt),
     ],
@@ -176,7 +176,7 @@ const TOPICS: Record<ArticleTopic, TopicConfig> = {
       landing("comparatifIa", l, ...T.comparatif),
       page("/vs/private-llm-vs-public-llm", l, ...T.privateLlm),
       glossary("llm", l, ...T.gLlm),
-      page("/wonka-chat", l, ...T.wonkaChat),
+      page("/workspace", l, ...T.wonkaChat),
       landing("chatgptForBusiness", l, ...T.chatgpt),
     ],
   },
@@ -232,7 +232,7 @@ const TOPICS: Record<ArticleTopic, TopicConfig> = {
       landing("chatbotEntreprise", l, L("Company chatbot", "Chatbot entreprise", "Bedrijfschatbot"), L("An internal assistant that knows your documents.", "Un assistant interne qui connaît vos documents.", "Een interne assistent die uw documenten kent.")),
       glossary("rag", l, ...T.gRag),
       page("/integrations", l, ...T.integrations),
-      page("/wonka-chat", l, ...T.wonkaChat),
+      page("/workspace", l, ...T.wonkaChat),
     ],
   },
   governance: {
@@ -250,7 +250,7 @@ const TOPICS: Record<ArticleTopic, TopicConfig> = {
       landing("shadowAi", l, ...T.shadowAi),
       glossary("data-sovereignty", l, ...T.gSovereignty),
       page("/start-ai", l, ...T.startAi),
-      page("/wonka-chat", l, ...T.wonkaChat),
+      page("/workspace", l, ...T.wonkaChat),
     ],
   },
 };

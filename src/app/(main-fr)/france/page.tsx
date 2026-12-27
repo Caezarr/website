@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { sanityFetch } from "@sanity/lib/live";
 import { SITE_SETTINGS_QUERY } from "@sanity/lib/queries";
 import { Problem, type ProblemItem } from "@/components/sections/problem";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       metaDescription: description,
       ogImage: null,
     },
-    { path: pagePath, fallbackTitle: title },
+    { path: pagePath, fallbackTitle: title, locale: "fr" },
   );
 }
 
@@ -107,24 +108,24 @@ export default async function FrancePage() {
             <p className="type-body text-text/70">
               -50 % de temps sur les mails de support, équipe de +70 personnes.
             </p>
-            <a
+            <Link
               href="/case-studies/n-allo"
               className="mt-4 inline-block type-paragraph-m-bold text-accent hover:underline"
             >
               Lire le cas client →
-            </a>
+            </Link>
           </div>
           <div className="rounded-sm border border-border bg-background p-8">
             <h3 className={cn(headingClass.card, "mb-4")}>Itzu</h3>
             <p className="type-body text-text/70">
               100 % des salariés ont leur WonkaChat personnel. Plusieurs heures gagnées chaque semaine.
             </p>
-            <a
+            <Link
               href="/case-studies/itzu"
               className="mt-4 inline-block type-paragraph-m-bold text-accent hover:underline"
             >
               Lire le cas client →
-            </a>
+            </Link>
           </div>
         </div>
       </section>

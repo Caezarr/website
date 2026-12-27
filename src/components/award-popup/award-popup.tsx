@@ -37,6 +37,7 @@ export function AwardPopup() {
   const isHome = stripLocale(pathname) === "/";
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset when leaving the homepage
     setVisible(false);
     setFadedIn(false);
     if (!isHome) return;

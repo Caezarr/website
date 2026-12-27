@@ -23,7 +23,7 @@ interface ResolvedCard {
   ctaHref: string;
 }
 
-const DEFAULT_CARD_HREFS = ["/start-ai", "/wonka-build", "/wonka-chat"];
+const DEFAULT_CARD_HREFS = ["/start-ai", "/wonka-build", "/workspace"];
 
 function defaultCards(t: UiTranslator): Omit<ResolvedCard, "_key">[] {
   const copy = t.raw("home.howItWorks.cards") as Array<
@@ -45,7 +45,7 @@ function resolveCards(
   const productUrls = [
     sharedLinks?.startAiUrl ?? "/start-ai",
     sharedLinks?.wonkaBuildUrl ?? "/wonka-build",
-    sharedLinks?.wonkaChatUrl ?? "/wonka-chat",
+    sharedLinks?.wonkaChatUrl ?? "/workspace",
   ];
   const source: Array<WhatWeDoCard | Omit<ResolvedCard, "_key">> =
     data?.cards?.length ? data.cards : DEFAULT_CARDS;

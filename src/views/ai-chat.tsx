@@ -4,6 +4,7 @@ import { SITE_SETTINGS_QUERY, WONKA_CHAT_CONTENT_QUERY } from "@sanity/lib/queri
 import { CapabilityGrid } from "@/components/sections/capability-grid";
 import { ContactBlock } from "@/components/sections/contact-block";
 import { FaqSection } from "@/components/sections/faq-section";
+import { FaqSchema } from "@/components/json-ld";
 import { LogoStrip } from "@/components/sections/logo-strip";
 import { ProductHero } from "@/components/sections/product-hero";
 import { HomeSecurityBanner } from "@/components/sections/home-security-banner";
@@ -89,6 +90,7 @@ export async function AiChatView({ locale }: { locale: Locale }) {
         id="security"
         data={HOME_V2_COPY[locale].security}
       />
+      <FaqSchema items={content.faq.items ?? []} />
       <FaqSection data={content.faq} bordered={false} scrollReveal />
       <ContactBlock
         id="contact"

@@ -7,5 +7,10 @@
   "learnMore": "Meer weten",
   "comingSoon": "Binnenkort beschikbaar",
   "playVideo": "Video afspelen",
-  "closeVideo": "Video sluiten"
+  "closeVideo": "Video sluiten",
+  "notFound": {
+    "title": "Deze pagina is verdwaald",
+    "body": "De pagina die u zoekt, bestaat niet of is verplaatst. We helpen u weer op weg.",
+    "cta": "Terug naar de homepage"
+  }
 }

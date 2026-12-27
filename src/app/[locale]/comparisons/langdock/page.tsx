@@ -4,6 +4,7 @@ import { Problem, type ProblemItem } from "@/components/sections/problem";
 import { Stats } from "@/components/sections/stats";
 import { Security } from "@/components/sections/security";
 import { Cta } from "@/components/sections/cta";
+import { BreadcrumbSchema, FaqSchema } from "@/components/json-ld";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 import type { HeroData } from "@/lib/types";
@@ -58,7 +59,7 @@ const content = {
     linksHeading: "Internal links",
     links: [
       { href: "/france", text: "France" },
-      { href: "/wonka-chat", text: "WonkaChat" },
+      { href: "/workspace", text: "WonkaChat" },
       { href: "/wonka-chat/odoo", text: "Odoo" },
       { href: "/integrations", text: "Integrations" },
       { href: "/ai-agents", text: "AI agents" },
@@ -108,7 +109,7 @@ const content = {
     linksHeading: "Liens internes",
     links: [
       { href: "/france", text: "France" },
-      { href: "/wonka-chat", text: "WonkaChat" },
+      { href: "/workspace", text: "WonkaChat" },
       { href: "/fr/wonka-chat/odoo", text: "Odoo" },
       { href: "/fr/integrations", text: "Intégrations" },
       { href: "/ai-agents", text: "Agents IA" },
@@ -144,8 +145,20 @@ export default async function LangdockVsPage({ params }: PageProps) {
   const diagnosticUrl = "/france/diagnostic?utm_campaign=france&utm_source=vs-langdock";
   const heroData: HeroData = c.hero;
 
+  const hubPrefix = locale === "fr" ? "/fr" : "";
+
   return (
     <>
+      <FaqSchema
+        items={c.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Wonka AI", url: `${getSiteUrl()}${hubPrefix}` },
+          { name: locale === "fr" ? "Comparatifs" : "Comparisons", url: `${getSiteUrl()}${hubPrefix}/vs` },
+          { name: c.title, url: `${getSiteUrl()}${c.path}` },
+        ]}
+      />
       <Hero data={heroData} ctaHref={diagnosticUrl} ctaLabel={c.ctaLabel} />
       <Problem id="problem" items={c.problem} />
 

@@ -3,9 +3,9 @@ import type { FaqItem } from "@/lib/types";
 export const PARTNERS_COPY_FR = {
   seo: {
     title:
-      "Programme Partenaires Wonka AI · Offrez une IA souveraine à vos clients | Wonka AI",
+      "Programme partenaires : une IA souveraine à offrir | Wonka AI",
     description:
-      "Devenez partenaire Wonka AI et proposez à vos clients un espace Wonka Workspace souverain et maîtrisé, conçu en Belgique, avec commission, formation et portail partenaire.",
+      "Devenez partenaire Wonka AI et proposez à vos clients une IA souveraine conçue en Belgique, avec commission, formation et portail partenaire.",
   },
   hero: {
     title: "Devenez partenaire solutions.",
@@ -49,7 +49,7 @@ export const PARTNERS_COPY_FR = {
       title: "Partenaires IT et ERP",
       body: "Vous ne travaillez pas avec Odoo ? Vous êtes tout aussi les bienvenus : Wonka Workspace compte plus de 120 connecteurs, de SharePoint, Teams et Outlook à Salesforce et d'autres ERP, pour proposer la même IA quelle que soit la stack du client.",
       linkLabel: "Voir tous les connecteurs",
-      href: "/connectors",
+      href: "/integrations",
       moreLabel: "et plus",
     },
     currentPartners: {

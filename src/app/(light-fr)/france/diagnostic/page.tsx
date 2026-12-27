@@ -186,6 +186,7 @@ export default function FranceDiagnosticPage() {
     }
 
     if (sectorFromLanding === "btp") initialAnswers.secteur = "btp";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- saved answers only exist in the browser
     setAnswers(initialAnswers);
     const nextQuestionIndex = QUESTIONS.findIndex(({ id }) => !initialAnswers[id]);
     if (nextQuestionIndex === -1) {
@@ -461,7 +462,7 @@ export default function FranceDiagnosticPage() {
               ) : (
                 <div className="mt-10 text-center">
                   <p className="type-body text-text/70">
-                    Merci d'avoir complété le diagnostic. Nous vous contacterons bientôt.
+                    Merci d&apos;avoir complété le diagnostic. Nous vous contacterons bientôt.
                   </p>
                 </div>
               )}
