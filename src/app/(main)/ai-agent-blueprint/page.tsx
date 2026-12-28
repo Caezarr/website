@@ -11,6 +11,7 @@ import { Problem } from "@/components/sections/problem";
 import { Stats } from "@/components/sections/stats";
 import { Testimonials } from "@/components/sections/testimonials";
 import { BreadcrumbSchema } from "@/components/json-ld";
+import { landingLanguages } from "@/i18n/routes";
 import { getSiteUrl } from "@/lib/site-url";
 import { sanityFetch } from "@sanity/lib/live";
 import { TESTIMONIALS_QUERY } from "@sanity/lib/queries";
@@ -31,7 +32,10 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: `${getSiteUrl()}${pagePath}` },
+  alternates: {
+    canonical: `${getSiteUrl()}${pagePath}`,
+    languages: landingLanguages(getSiteUrl(), "agentBlueprint"),
+  },
   openGraph: {
     title,
     description,

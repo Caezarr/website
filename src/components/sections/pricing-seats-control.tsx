@@ -4,10 +4,11 @@ import { useId, useState, type ReactNode } from "react";
 import { SegmentedControl } from "@/components/sections/pricing-segmented-control";
 import { clampSeats } from "@/lib/pricing-calculator";
 import {
-  PRICING_COPY,
   SEAT_PRESETS,
   type ModelAccess,
 } from "@/lib/pricing.config";
+import { useUiLocale } from "@/i18n/use-t";
+import { getPricingCopy } from "@/lib/pricing-i18n";
 import { radius } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +39,7 @@ export function ControlField({
 
 function ModelsAccessInfo({ access }: { access: ModelAccess }) {
   const tooltipId = useId();
-  const controls = PRICING_COPY.controls;
+  const controls = getPricingCopy(useUiLocale()).controls;
   const tooltip =
     access === "included"
       ? controls.includedTooltip
@@ -82,7 +83,7 @@ export function ModelsAccessControl({
   onChange: (value: ModelAccess) => void;
   className?: string;
 }) {
-  const controls = PRICING_COPY.controls;
+  const controls = getPricingCopy(useUiLocale()).controls;
   return (
     <ControlField
       label={
@@ -116,6 +117,7 @@ export function SeatsControl({
   className?: string;
 }) {
   const inputId = useId();
+  const controls = getPricingCopy(useUiLocale()).controls;
   const [draft, setDraft] = useState(String(seats));
   const [prevSeats, setPrevSeats] = useState(seats);
   if (seats !== prevSeats) {
@@ -125,7 +127,7 @@ export function SeatsControl({
 
   return (
     <ControlField
-      label={PRICING_COPY.controls.seats}
+      label={controls.seats}
       labelFor={inputId}
       className={className}
     >
@@ -148,7 +150,7 @@ export function SeatsControl({
           )}
         />
         <SegmentedControl<string>
-          label={PRICING_COPY.controls.seats}
+          label={controls.seats}
           value={String(seats)}
           options={SEAT_PRESETS.map((preset) => ({
             value: String(preset),

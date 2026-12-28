@@ -7,24 +7,20 @@ import {
   SeatsControl,
 } from "@/components/sections/pricing-seats-control";
 import { SegmentedControl } from "@/components/sections/pricing-segmented-control";
-import {
-  calculateBreakdown,
-  volumeBandLabel,
-} from "@/lib/pricing-calculator";
+import { calculateBreakdown } from "@/lib/pricing-calculator";
 import {
   PLAN_ORDER,
   PLANS,
-  PRICING_COPY,
   type Billing,
   type ModelAccess,
   type PlanId,
 } from "@/lib/pricing.config";
 import { formatEuro } from "@/lib/pricing-format";
+import { getPricingCopy, volumeBandLabel } from "@/lib/pricing-i18n";
+import { INTL_LOCALE } from "@/i18n/ui";
+import { useUiLocale } from "@/i18n/use-t";
 import { radius } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
-
-const copy = PRICING_COPY.breakdown;
-const controls = PRICING_COPY.controls;
 
 interface PricingBreakdownModalProps {
   open: boolean;
@@ -44,6 +40,8 @@ export function PricingBreakdownModal({
   access: initialAccess,
 }: PricingBreakdownModalProps) {
   const titleId = useId();
+  const locale = useUiLocale();
+  const { breakdown: copy, controls } = getPricingCopy(locale);
   const [plan, setPlan] = useState<PlanId>("chat");
   const [billing, setBilling] = useState<Billing>(initialBilling);
   const [access, setAccess] = useState<ModelAccess>(initialAccess);
@@ -172,15 +170,15 @@ export function PricingBreakdownModal({
                     row.seatsInBand === 0 && "text-text/40",
                   )}
                 >
-                  <td className="px-4 py-4">{volumeBandLabel(index)}</td>
+                  <td className="px-4 py-4">{volumeBandLabel(index, locale)}</td>
                   <td className="px-4 py-4 text-right tabular-nums">
-                    {row.seatsInBand.toLocaleString("en")}
+                    {row.seatsInBand.toLocaleString(INTL_LOCALE[locale])}
                   </td>
                   <td className="px-4 py-4 text-right tabular-nums">
-                    {formatEuro(row.pricePerSeat)}
+                    {formatEuro(row.pricePerSeat, locale)}
                   </td>
                   <td className="px-4 py-4 text-right tabular-nums">
-                    {formatEuro(row.subtotal)}
+                    {formatEuro(row.subtotal, locale)}
                   </td>
                 </tr>
               ))}
@@ -191,7 +189,7 @@ export function PricingBreakdownModal({
                   {copy.total}
                 </td>
                 <td className="px-4 py-4 text-right tabular-nums">
-                  {formatEuro(total)}
+                  {formatEuro(total, locale)}
                 </td>
               </tr>
             </tfoot>

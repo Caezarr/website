@@ -5,6 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { hubPath, itemPath } from "@/lib/locale-path";
 import { HubPopularLinks } from "@/components/sections/hub-popular-links";
 import { getHubPopularLinks } from "@/lib/hub-popular-links";
+import { getVsCards } from "@/lib/vs-pages";
 import type { Locale } from "@/i18n/config";
 import type { ComparisonPage } from "@/lib/types";
 
@@ -82,7 +83,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ComparaisonsPage({ params }: PageProps) {
   const { locale } = await params;
   const { data } = await sanityFetch({ query: COMPARISON_PAGES_QUERY, params: { language: locale } });
-  const comparisons = (data ?? []) as ComparisonPage[];
+  const cards = [
+    // Hand-written pages, not in Sanity: without these cards nothing links to them.
+    ...getVsCards(locale),
+    ...((data ?? []) as ComparisonPage[]).map((comparison) => ({
+      href: itemPath("comparisons", locale, comparison.slug.current),
+      competitor: comparison.competitor,
+      title: comparison.title,
+      excerpt: comparison.excerpt,
+    })),
+  ];
   const l = copy[locale];
 
   return (
@@ -110,16 +120,16 @@ export default async function ComparaisonsPage({ params }: PageProps) {
           </div>
         </div>
 
-        {!comparisons.length ? (
+        {!cards.length ? (
           <p className="type-body text-text/40">{l.empty}</p>
         ) : (
           <>
             <h2 className="type-h5 mb-6">{l.all}</h2>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {comparisons.map((comparison) => (
+              {cards.map((comparison) => (
                 <a
-                  key={comparison._id}
-                  href={itemPath("comparisons", locale, comparison.slug.current)}
+                  key={comparison.href}
+                  href={comparison.href}
                   className="group flex min-h-64 flex-col rounded-lg border border-border p-5 transition-colors hover:border-accent"
                 >
                   <span className="type-eyebrow text-text/40">Wonka vs {comparison.competitor}</span>

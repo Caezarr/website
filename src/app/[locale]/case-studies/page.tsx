@@ -17,16 +17,16 @@ const copy = {
     eyebrow: "Customer proof",
     title: "How teams deploy private AI with Wonka",
     subtitle: "Real workflows, connected systems and measurable outcomes from companies adopting private enterprise AI.",
-    proof: "What we prove",
+    proof: "What you will find here",
     all: "Customer stories",
     popular: "Deployment guides",
     empty: "Case studies are coming soon. In the meantime, explore integrations and AI agent workflows.",
     metrics: ["Private deployment", "Connected stack", "Measurable workflow", "Human oversight"],
-    explainer: "Wonka case studies focus on practical enterprise deployments: the systems connected, the teams involved, the workflow automated and the measurable operational result. The goal is to show how private AI moves from experiment to repeatable production use. Each story should make the operating model visible: who owns the workflow, which data sources are trusted, how users validate answers and what changed once the AI workflow became part of daily work. This makes the case study useful for buyers and operators: it shows the deployment pattern, not only the outcome.",
-    evaluationTitle: "How to read these customer stories",
-    evaluationBody: "When reviewing an enterprise AI case study, look for the operational path behind the result. A strong deployment starts with a narrow workflow, connects the trusted source systems, defines who can validate an AI answer, then measures whether the workflow becomes faster, safer or easier to repeat. Wonka uses this structure to separate useful AI rollouts from generic demos.",
-    adoptionBody: "The same lens applies before a project starts. If the workflow is unclear, the data source is disconnected or the owner cannot measure adoption, the AI system will struggle to become part of daily work. Case studies should therefore show the path from business problem to governed usage. They should also make clear which teams own the rollout, which permissions protect the data and which operational metric proves that the AI workflow is actually useful.",
-    evaluationPoints: ["Which workflow changed?", "Which systems were connected?", "How was adoption measured?"],
+    explainer: "Each story covers a real deployment: the systems we connected, the teams involved, the work that was automated and the result they measured.",
+    evaluationTitle: "How a good deployment starts",
+    evaluationBody: "Start with one precise task. Connect the systems your team already trusts, decide who validates the AI's answers, then measure whether the work gets faster, safer or easier to repeat.",
+    adoptionBody: "Before you launch, agree on three things: which team owns the project, which permissions protect your data, and which number will tell you it works.",
+    evaluationPoints: ["One precise task", "Trusted systems, connected", "A result you can measure"],
     seo: {
       metaTitle: "Private AI Case Studies | Wonka AI",
       metaDescription: "Explore Wonka AI case studies showing private enterprise AI deployments, connected workflows and measurable business outcomes.",
@@ -34,19 +34,19 @@ const copy = {
     },
   },
   fr: {
-    eyebrow: "Preuve client",
+    eyebrow: "Cas clients",
     title: "Comment les équipes déploient l'IA privée avec Wonka",
     subtitle: "Workflows réels, systèmes connectés et résultats mesurables d'entreprises qui adoptent l'IA privée.",
-    proof: "Ce que l'on prouve",
+    proof: "Ce que vous y trouverez",
     all: "Cas clients",
     popular: "Guides de déploiement",
     empty: "Les cas clients arrivent bientôt. En attendant, explorez les intégrations et workflows d'agents IA.",
     metrics: ["Déploiement privé", "Stack connectée", "Workflow mesurable", "Validation humaine"],
-    explainer: "Les cas clients Wonka montrent des déploiements IA enterprise concrets : systèmes connectés, équipes impliquées, workflow automatisé et résultat opérationnel mesurable. L'objectif est de montrer comment l'IA privée passe de l'expérimentation à un usage répété en production. Chaque histoire doit rendre le modèle opérationnel visible : qui porte le workflow, quelles sources de données sont fiables, comment les utilisateurs valident les réponses et ce qui change quand le workflow IA entre dans le travail quotidien. Cela rend le cas client utile pour les acheteurs comme pour les opérateurs : il montre le modèle de déploiement, pas seulement le résultat.",
-    evaluationTitle: "Comment lire ces cas clients",
-    evaluationBody: "Pour évaluer un cas client IA enterprise, regardez le chemin opérationnel derrière le résultat. Un bon déploiement part d'un workflow précis, connecte les systèmes sources fiables, définit qui peut valider une réponse IA, puis mesure si le travail devient plus rapide, plus sûr ou plus facile à répéter. Wonka utilise cette structure pour distinguer les vrais déploiements des simples démos.",
-    adoptionBody: "La même grille s'applique avant de lancer un projet. Si le workflow est flou, si la source de données est déconnectée ou si le responsable ne peut pas mesurer l'adoption, le système IA aura du mal à entrer dans le travail quotidien. Un cas client doit donc montrer le passage du problème métier à l'usage gouverné. Il doit aussi clarifier quelles équipes portent le déploiement, quelles permissions protègent les données et quelle métrique opérationnelle prouve que le workflow IA est réellement utile.",
-    evaluationPoints: ["Quel workflow a changé ?", "Quels systèmes ont été connectés ?", "Comment l'adoption a été mesurée ?"],
+    explainer: "Chaque cas présente un déploiement réel : les outils connectés, les équipes concernées, le travail automatisé et le résultat mesuré.",
+    evaluationTitle: "Comment démarre un bon déploiement",
+    evaluationBody: "Partez d'une tâche précise. Connectez les outils auxquels vos équipes font déjà confiance, décidez qui valide les réponses de l'IA, puis mesurez si le travail devient plus rapide, plus sûr ou plus facile à répéter.",
+    adoptionBody: "Avant de vous lancer, mettez-vous d'accord sur trois points : quelle équipe porte le projet, quels droits d'accès protègent vos données et quel chiffre vous dira que cela fonctionne.",
+    evaluationPoints: ["Une tâche précise", "Des outils fiables, connectés", "Un résultat mesurable"],
     seo: {
       metaTitle: "Cas clients IA privée | Wonka AI",
       metaDescription: "Découvrez des cas clients Wonka sur l'IA privée en entreprise, les workflows connectés et les résultats métier mesurables.",
@@ -54,19 +54,19 @@ const copy = {
     },
   },
   nl: {
-    eyebrow: "Customer proof",
+    eyebrow: "Klantcases",
     title: "Hoe teams private AI uitrollen met Wonka",
     subtitle: "Echte workflows, gekoppelde systemen en meetbare resultaten van bedrijven die private enterprise AI adopteren.",
-    proof: "Wat we bewijzen",
+    proof: "Wat u hier vindt",
     all: "Klantcases",
     popular: "Deploymentgidsen",
     empty: "Klantcases komen binnenkort. Bekijk intussen integraties en AI-agent workflows.",
     metrics: ["Private deployment", "Gekoppelde stack", "Meetbare workflow", "Menselijke controle"],
-    explainer: "Wonka-klantcases tonen praktische enterprise deployments: de systemen die gekoppeld zijn, de teams die ermee werken, de workflow die geautomatiseerd wordt en het meetbare operationele resultaat. Zo wordt private AI herhaalbaar in productie. Elke case moet het operationele model zichtbaar maken: wie eigenaar is van de workflow, welke databronnen betrouwbaar zijn, hoe gebruikers antwoorden valideren en wat verandert zodra AI deel wordt van dagelijks werk. Daardoor is de case nuttig voor kopers en operators: ze toont het deploymentpatroon, niet alleen het resultaat.",
-    evaluationTitle: "Hoe je deze klantcases leest",
-    evaluationBody: "Bij een enterprise AI-klantcase is vooral het operationele pad achter het resultaat belangrijk. Een sterke deployment begint met een afgebakende workflow, koppelt betrouwbare bronsystemen, bepaalt wie een AI-antwoord kan valideren en meet daarna of het werk sneller, veiliger of beter herhaalbaar wordt. Wonka gebruikt dit kader om echte rollouts te onderscheiden van demo's.",
-    adoptionBody: "Dezelfde lens geldt voordat een project start. Als de workflow onduidelijk is, de databron niet gekoppeld is of de eigenaar adoptie niet kan meten, wordt AI moeilijk onderdeel van dagelijks werk. Een klantcase moet daarom de stap tonen van bedrijfsprobleem naar beheerst gebruik. Ze moet ook duidelijk maken welke teams eigenaar zijn van de uitrol, welke permissies data beschermen en welke operationele metric bewijst dat de AI-workflow echt nuttig is.",
-    evaluationPoints: ["Welke workflow veranderde?", "Welke systemen werden gekoppeld?", "Hoe werd adoptie gemeten?"],
+    explainer: "Elke case beschrijft een echte uitrol: de gekoppelde systemen, de betrokken teams, het geautomatiseerde werk en het gemeten resultaat.",
+    evaluationTitle: "Hoe een goede uitrol begint",
+    evaluationBody: "Begin met één afgebakende taak. Koppel de systemen waarop uw team al vertrouwt, bepaal wie de antwoorden van de AI valideert en meet daarna of het werk sneller, veiliger of makkelijker herhaalbaar wordt.",
+    adoptionBody: "Maak vóór de start drie afspraken: welk team het project draagt, welke rechten uw data beschermen en welk cijfer u vertelt dat het werkt.",
+    evaluationPoints: ["Eén afgebakende taak", "Betrouwbare systemen, gekoppeld", "Een meetbaar resultaat"],
     seo: {
       metaTitle: "Private AI-klantcases | Wonka AI",
       metaDescription: "Bekijk Wonka AI-klantcases over private enterprise AI, gekoppelde workflows en meetbare bedrijfsresultaten.",
@@ -74,6 +74,58 @@ const copy = {
     },
   },
 } satisfies Record<Locale, { eyebrow: string; title: string; subtitle: string; proof: string; all: string; popular: string; empty: string; metrics: string[]; explainer: string; evaluationTitle: string; evaluationBody: string; adoptionBody: string; evaluationPoints: string[]; seo: { metaTitle: string; metaDescription: string; ogImage: null } }>;
+
+/** Shown when Sanity has no case study in this language. The stories themselves are in English. */
+const fallbackCases: Record<Locale, { slug: string; name: string; sector: string; headline: string; results: string[] }[]> = {
+  en: [
+    {
+      slug: "itzu",
+      name: "itzu",
+      sector: "Recruitment & HR",
+      headline: "How itzu empowers every employee with personal AI assistants",
+      results: ["100% employee adoption", "Several hours saved per employee every week"],
+    },
+    {
+      slug: "n-allo",
+      name: "N-allo (Engie)",
+      sector: "Energy & Utilities",
+      headline: "N-allo cuts support email time by 50% with AI agents",
+      results: ["50% less time spent on support emails", "Team of more than 70 employees"],
+    },
+  ],
+  fr: [
+    {
+      slug: "itzu",
+      name: "itzu",
+      sector: "Recrutement et RH",
+      headline: "Un assistant IA personnel pour chaque collaborateur d'itzu",
+      results: ["Adopté par 100 % des collaborateurs", "Plusieurs heures gagnées par personne chaque semaine"],
+    },
+    {
+      slug: "n-allo",
+      name: "N-allo (Engie)",
+      sector: "Énergie et services",
+      headline: "N-allo passe deux fois moins de temps sur les e-mails de support",
+      results: ["50 % de temps en moins sur les e-mails de support", "Une équipe de plus de 70 personnes"],
+    },
+  ],
+  nl: [
+    {
+      slug: "itzu",
+      name: "itzu",
+      sector: "Rekrutering en HR",
+      headline: "Een persoonlijke AI-assistent voor elke medewerker van itzu",
+      results: ["Gebruikt door 100% van de medewerkers", "Meerdere uren bespaard per medewerker per week"],
+    },
+    {
+      slug: "n-allo",
+      name: "N-allo (Engie)",
+      sector: "Energie en nutsbedrijven",
+      headline: "N-allo besteedt half zoveel tijd aan supportmails",
+      results: ["50% minder tijd voor supportmails", "Een team van meer dan 70 medewerkers"],
+    },
+  ],
+};
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -132,30 +184,22 @@ export default async function CasClientsPage({ params }: PageProps) {
           <>
             <h2 className="type-h5 mb-6">{l.all}</h2>
             <div className="grid gap-5 md:grid-cols-2">
-              <a
-                href={itemPath("case-studies", "en", "itzu")}
-                className="group flex min-h-72 flex-col rounded-lg border border-border p-6 transition-colors hover:border-accent"
-              >
-                <span className="type-eyebrow text-text/40">Recruitment & HR</span>
-                <h3 className="mt-4 type-h5 group-hover:text-accent">Itzu</h3>
-                <p className="mt-3 type-body text-text/65">How Itzu empowers every employee with personal AI assistants</p>
-                <ul className="mt-auto flex flex-col gap-2 pt-6">
-                  <li className="type-paragraph-s text-accent">100% employee adoption</li>
-                  <li className="type-paragraph-s text-accent">Multiple hours saved per employee weekly</li>
-                </ul>
-              </a>
-              <a
-                href={itemPath("case-studies", "en", "n-allo")}
-                className="group flex min-h-72 flex-col rounded-lg border border-border p-6 transition-colors hover:border-accent"
-              >
-                <span className="type-eyebrow text-text/40">Energy & Utilities</span>
-                <h3 className="mt-4 type-h5 group-hover:text-accent">N-allo (Engie)</h3>
-                <p className="mt-3 type-body text-text/65">N-allo cuts support email time by 50% with AI agents</p>
-                <ul className="mt-auto flex flex-col gap-2 pt-6">
-                  <li className="type-paragraph-s text-accent">50% time reduction on support emails</li>
-                  <li className="type-paragraph-s text-accent">Team of +70 employees</li>
-                </ul>
-              </a>
+              {fallbackCases[locale].map((item) => (
+                <a
+                  key={item.slug}
+                  href={itemPath("case-studies", "en", item.slug)}
+                  className="group flex min-h-72 flex-col rounded-lg border border-border p-6 transition-colors hover:border-accent"
+                >
+                  <span className="type-eyebrow text-text/40">{item.sector}</span>
+                  <h3 className="mt-4 type-h5 group-hover:text-accent">{item.name}</h3>
+                  <p className="mt-3 type-body text-text/65">{item.headline}</p>
+                  <ul className="mt-auto flex flex-col gap-2 pt-6">
+                    {item.results.map((result) => (
+                      <li key={result} className="type-paragraph-s text-accent">{result}</li>
+                    ))}
+                  </ul>
+                </a>
+              ))}
             </div>
             <HubPopularLinks title={l.popular} links={getHubPopularLinks(locale)} />
           </>

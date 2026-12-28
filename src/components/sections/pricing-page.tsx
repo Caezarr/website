@@ -24,18 +24,16 @@ import {
   DEFAULT_SEATS,
   PLAN_ORDER,
   PLANS,
-  PRICING_COPY,
   type Billing,
   type ModelAccess,
   type PlanId,
 } from "@/lib/pricing.config";
 import { formatEuro } from "@/lib/pricing-format";
+import { getPlan, getPricingCopy } from "@/lib/pricing-i18n";
 import { localizeHref } from "@/i18n/routes";
 import { useUiLocale } from "@/i18n/use-t";
 import { headingClass, radius } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
-
-const copy = PRICING_COPY;
 
 const priceAmountClass =
   "font-sans text-[1.875rem] leading-none md:text-[2.125rem] lg:text-[2.375rem]";
@@ -143,6 +141,7 @@ function SeatPrice({
   compact?: boolean;
   muted?: boolean;
 }) {
+  const locale = useUiLocale();
   return (
     <div className="flex flex-col gap-1">
       <p
@@ -173,7 +172,7 @@ function SeatPrice({
               : "text-text",
         )}
       >
-        {formatEuro(amount)}
+        {formatEuro(amount, locale)}
       </p>
       <p
         className={cn(
@@ -208,7 +207,9 @@ function PlanCard({
   href: string;
   className?: string;
 }) {
-  const plan = PLANS[planId];
+  const locale = useUiLocale();
+  const copy = getPricingCopy(locale);
+  const plan = getPlan(planId, locale);
   const emphasized = Boolean(plan.badge);
   const features = plan.features.map((feature) =>
     access === "byok" && feature.byokText
@@ -357,6 +358,7 @@ function PlanCard({
 }
 
 function EnterpriseCard({ href }: { href: string }) {
+  const copy = getPricingCopy(useUiLocale());
   return (
     <Surface
       variant="card"
@@ -405,6 +407,7 @@ function EnterpriseCard({ href }: { href: string }) {
 }
 
 export function PricingPage({ bookingHref }: PricingPageProps) {
+  const copy = getPricingCopy(useUiLocale());
   const [breakdownOpen, setBreakdownOpen] = useState(false);
   const [seats, setSeats] = useState(DEFAULT_SEATS);
   const [billing, setBilling] = useState<Billing>(DEFAULT_BILLING);

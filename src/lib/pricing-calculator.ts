@@ -3,16 +3,11 @@ import {
   MIN_SEATS,
   PLANS,
   seatPriceForBand,
-  VOLUME_BAND_LABELS,
   type Billing,
   type ModelAccess,
   type PlanId,
   type PriceBand,
 } from "@/lib/pricing.config";
-
-export function volumeBandLabel(bandIndex: number): string {
-  return VOLUME_BAND_LABELS[bandIndex] ?? `Band ${bandIndex + 1}`;
-}
 
 export interface BreakdownRow {
   from: number;

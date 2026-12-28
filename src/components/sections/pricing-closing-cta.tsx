@@ -5,11 +5,9 @@ import { Surface } from "@/components/ui/surface";
 import { SecurityPoints } from "@/components/sections/home-security-banner";
 import type { Locale } from "@/i18n/config";
 import { headingClass } from "@/lib/design-tokens";
-import { PRICING_COPY } from "@/lib/pricing.config";
+import { getPricingCopy } from "@/lib/pricing-i18n";
 import { cn } from "@/lib/utils";
 import { HOME_V2_COPY } from "@/views/copy/home-v2";
-
-const copy = PRICING_COPY.closing;
 
 const ctaClassName =
   "h-[2.6875rem] min-w-[9.5rem] px-[1.125rem] type-paragraph-m-bold";
@@ -21,6 +19,7 @@ export function PricingClosingCta({
   bookingHref: string;
   locale?: Locale;
 }) {
+  const copy = getPricingCopy(locale).closing;
   const security = HOME_V2_COPY[locale].security;
   return (
     <Section wide className="bg-background py-20 md:py-30">

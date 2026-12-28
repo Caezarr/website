@@ -7,16 +7,15 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { Surface } from "@/components/ui/surface";
 import {
   MODELS,
-  PRICING_COPY,
   PRICING_MODELS_SECTION_ID,
   PROVIDER_LOGOS,
   type ModelRegion,
   type PricingModel,
 } from "@/lib/pricing.config";
+import { useUiLocale } from "@/i18n/use-t";
+import { getPricingCopy, modelBestFor } from "@/lib/pricing-i18n";
 import { headingClass, radius } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
-
-const copy = PRICING_COPY.models;
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -57,6 +56,7 @@ function GlobeIcon({ className }: { className?: string }) {
 }
 
 function RegionLabel({ region }: { region: ModelRegion }) {
+  const copy = getPricingCopy(useUiLocale()).models;
   return (
     <span
       className={cn(
@@ -96,6 +96,7 @@ function ProviderLogo({ provider }: { provider: string }) {
 }
 
 function ModelCard({ model }: { model: PricingModel }) {
+  const locale = useUiLocale();
   return (
     <Surface
       variant="card"
@@ -104,7 +105,7 @@ function ModelCard({ model }: { model: PricingModel }) {
       <ProviderLogo provider={model.provider} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="type-paragraph-m-bold text-text">{model.name}</p>
-        <p className="type-paragraph-s text-text/60">{model.bestFor}</p>
+        <p className="type-paragraph-s text-text/60">{modelBestFor(model.bestFor, locale)}</p>
       </div>
       <RegionLabel region={model.region} />
     </Surface>
@@ -120,6 +121,7 @@ function groupByProvider(models: PricingModel[]) {
 }
 
 export function PricingModels() {
+  const copy = getPricingCopy(useUiLocale()).models;
   const [showAll, setShowAll] = useState(false);
   const listId = useId();
   const featured = MODELS.filter((model) => model.featured);
