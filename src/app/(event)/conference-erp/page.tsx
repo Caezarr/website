@@ -408,10 +408,10 @@ export default function ConferenceErpPage() {
           </div>
           <div className="flex items-center gap-6">
             <Link
-              href="https://meetwonka.com"
+              href="https://www.wonka-ai.com"
               className="text-white/30 text-xs hover:text-white/50 transition-colors"
             >
-              meetwonka.com
+              wonka-ai.com
             </Link>
             <span className="text-white/10">·</span>
             <p className="text-white/20 text-xs uppercase tracking-widest">
