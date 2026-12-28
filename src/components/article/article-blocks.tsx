@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ClipVideo } from "@/components/pages/home-v2/clip-video";
 import { ButtonLink } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/ui";
-import type { ResolvedTopic, TopicLink } from "@/lib/article-topics";
+import type { ArticleImage, ResolvedTopic, TopicLink } from "@/lib/article-topics";
+import type { ArticleClip } from "@/lib/article-visuals";
 import { radius } from "@/lib/design-tokens";
 import { meetingTrackProps } from "@/lib/meeting-track";
 
@@ -11,7 +13,7 @@ import { meetingTrackProps } from "@/lib/meeting-track";
 
 interface ArticleHeroProps {
   locale: Locale;
-  topic: ResolvedTopic;
+  cover: ArticleImage;
   title: string;
   excerpt?: string | null;
   category?: string | null;
@@ -31,7 +33,7 @@ function formatDate(value: string, locale: Locale): string {
 
 export function ArticleHero({
   locale,
-  topic,
+  cover,
   title,
   excerpt,
   category,
@@ -46,7 +48,7 @@ export function ArticleHero({
   return (
     <section className="relative isolate overflow-hidden bg-black text-white">
       <Image
-        src={topic.cover.src}
+        src={cover.src}
         alt=""
         fill
         priority
@@ -143,24 +145,46 @@ export function ArticleTocMobile({ locale, headings }: { locale: Locale; heading
 
 /* ── Product visual (inserted in the body) ────────────────────────────── */
 
-export function ArticleProductCard({ locale, topic }: { locale: Locale; topic: ResolvedTopic }) {
+/** Looping, silent clip. Its poster stays on screen when motion is reduced. */
+export function ArticleClipVideo({ clip }: { clip: ArticleClip }) {
+  return (
+    <div role="img" aria-label={`${clip.title}. ${clip.body}`}>
+      <ClipVideo src={clip.src} poster={clip.poster} className="aspect-video h-auto w-full object-cover" />
+    </div>
+  );
+}
+
+/** The article's own clip when it has one, otherwise the screenshot of its topic. */
+export function ArticleProductCard({
+  locale,
+  topic,
+  clip,
+}: {
+  locale: Locale;
+  topic: ResolvedTopic;
+  clip?: ArticleClip;
+}) {
   const t = getT(locale);
   return (
     <figure className={`not-prose my-12 overflow-hidden ${radius.sm} border border-border bg-mid-gray`}>
       <div className="bg-background">
-        <Image
-          src={topic.shot.src}
-          alt={topic.productTitle}
-          width={topic.shot.width}
-          height={topic.shot.height}
-          sizes="(min-width: 1024px) 760px, 100vw"
-          className="h-auto max-h-[340px] w-full object-contain"
-        />
+        {clip ? (
+          <ArticleClipVideo clip={clip} />
+        ) : (
+          <Image
+            src={topic.shot.src}
+            alt={topic.productTitle}
+            width={topic.shot.width}
+            height={topic.shot.height}
+            sizes="(min-width: 1024px) 760px, 100vw"
+            className="h-auto max-h-[340px] w-full object-contain"
+          />
+        )}
       </div>
       <figcaption className="flex flex-col gap-3 p-6 md:flex-row md:items-end md:justify-between md:gap-8">
         <div>
-          <p className="type-h6">{topic.productTitle}</p>
-          <p className="mt-2 max-w-xl type-paragraph-m text-text/65">{topic.productBody}</p>
+          <p className="type-h6">{clip?.title ?? topic.productTitle}</p>
+          <p className="mt-2 max-w-xl type-paragraph-m text-text/65">{clip?.body ?? topic.productBody}</p>
         </div>
         <Link
           href={topic.productHref}

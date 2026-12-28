@@ -29,10 +29,11 @@ import {
 import { extractHeadings } from "@/components/portable-text-components";
 import { HREFLANG } from "@/lib/hreflang";
 import { resolveTopic, topicForArticle } from "@/lib/article-topics";
+import { visualsForArticle } from "@/lib/article-visuals";
 import { autoLinkBody } from "@/lib/auto-link";
 import { getT } from "@/i18n/ui";
 import type { Locale } from "@/i18n/config";
-import type { BlogPost, ComparisonPage, ConnectorPage, GlossaryTerm } from "@/lib/types";
+import type { BlogPost, ComparisonPage, ConnectorPage, GlossaryTerm, SeoData } from "@/lib/types";
 
 export const dynamic = "force-static";
 
@@ -52,7 +53,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
   const siteUrl = getSiteUrl();
   const languages = await getContentLanguages(siteUrl, "blog", slug);
-  return buildMetadata((post as BlogPost).seo ?? null, {
+  const seo = (post as BlogPost).seo;
+  const ogImage = seo?.ogImage || visualsForArticle(slug, locale)?.shareImage || null;
+  return buildMetadata({ ...seo, ogImage } as SeoData, {
     path: itemPath("blog", locale, slug),
     fallbackTitle: (post as BlogPost).title,
     locale,
@@ -101,6 +104,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const p = post as BlogPost;
+  const visuals = visualsForArticle(slug, locale);
   if (slug === AWARD_BLOG_SLUG) {
     const { data: meetingUrl } = await sanityFetch({ query: MEETING_URL_QUERY });
     const bookingUrl = resolveTeamMeetingUrl(meetingUrl as string | null, locale as Locale);
@@ -111,6 +115,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         locale={locale}
         bookingUrl={bookingUrl}
         imageAlt={t("award.imageAlt")}
+        clip={visuals?.clip}
       />
     );
   }
@@ -136,10 +141,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // Rich template: topic-driven cover, product visual, proof block and links.
   const topic = resolveTopic(topicForArticle(slug, p.category), locale, postPath);
+  const cover = visuals?.cover ?? topic.cover;
   const body = p.body ? autoLinkBody(p.body as unknown[], locale, postPath) : [];
   const headings = extractHeadings(body);
   const inserts: Record<number, ReactNode> = {};
-  if (headings.length >= 2) inserts[1] = <ArticleProductCard locale={locale} topic={topic} />;
+  if (headings.length >= 2) inserts[1] = <ArticleProductCard locale={locale} topic={topic} clip={visuals?.clip} />;
   if (headings.length >= 4)
     inserts[Math.ceil(headings.length * 0.6)] = (
       <ArticleProof locale={locale} bookingUrl={bookingUrl} />
@@ -154,7 +160,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         publishedAt={p.publishedAt}
         updatedAt={p._updatedAt}
         url={postUrl}
-        imageUrl={`${siteUrl}${topic.cover.src}`}
+        imageUrl={`${siteUrl}${visuals?.shareImage ?? cover.src}`}
         inLanguage={HREFLANG[locale]}
       />
       <BreadcrumbSchema items={[{ name: t("article.home"), url: locale === "en" ? siteUrl : `${siteUrl}/${locale}` }, { name: L(labels.backToBlog, locale), url: hubUrl }, { name: p.title, url: postUrl }]} />
@@ -162,7 +168,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <ArticleHero
         locale={locale}
-        topic={topic}
+        cover={cover}
         title={p.title}
         excerpt={p.excerpt}
         category={catLabel}
