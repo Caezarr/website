@@ -22,7 +22,7 @@ export interface VsPageCopy {
   hero: { title: string; subtitle: string };
   problem: { heading: string; paragraphs: string[] };
   fit: { heading: string; bullets: string[] };
-  security: { heading: string; wonka: string; competitor: string };
+  security: { heading: string; body: string };
   table: { headers: [string, string, string]; rows: [string, string, string][] };
   faqs: { q: string; a: string }[];
 }
@@ -91,8 +91,8 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       problem: {
         heading: "Choosing between Dust and Wonka?",
         paragraphs: [
-          "Both give your teams AI agents in a shared, governed workspace instead of scattered personal accounts.",
-          "The difference is where the agents work. If your quotes, orders and deliveries live in Odoo, that is where Wonka starts.",
+          "Wonka gives your teams AI agents in one governed workspace instead of scattered personal accounts.",
+          "Its agents work where your business runs. If your quotes, orders and deliveries live in Odoo, that is where Wonka starts.",
         ],
       },
       fit: {
@@ -105,9 +105,7 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       },
       security: {
         heading: "Security and compliance",
-        wonka: wonkaSecurity.en,
-        competitor:
-          "Dust is SOC 2 Type II certified and GDPR compliant, and lets you choose EU or US hosting. Its public trust center does not mention ISO 27001.",
+        body: wonkaSecurity.en,
       },
       table: {
         headers: ["Criteria", "Dust", "Wonka"],
@@ -115,8 +113,7 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
           ["Odoo", "Not in the public integration list. Custom MCP possible", "Native"],
           ["SharePoint", "Yes", "Yes"],
           ["Hosting", "EU or US, your choice", "Azure West Europe"],
-          ["ISO 27001", "Not mentioned publicly", "Certified"],
-          ["SOC 2 Type II", "Certified", "In progress"],
+          ["Certifications", "SOC 2 Type II", "ISO 27001. SOC 2 Type II in progress"],
           ["Price per seat / month, billed annually", "Pro €24, Max €120", wonkaPrice("annual", "en")],
           ["Price per seat / month, billed monthly", "Pro €30, Max €150", wonkaPrice("monthly", "en")],
         ],
@@ -124,10 +121,6 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       faqs: [
         odooFaq.en,
         hostingFaq.en,
-        {
-          q: "When is Dust the better choice?",
-          a: "If you need a completed SOC 2 Type II report today, or US hosting, Dust offers both. If Odoo is at the centre of your work, or you need ISO 27001, look at Wonka.",
-        },
       ],
     },
     fr: {
@@ -145,8 +138,8 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       problem: {
         heading: "Vous hésitez entre Dust et Wonka ?",
         paragraphs: [
-          "Les deux donnent à vos équipes des agents IA dans un espace commun et encadré, à la place de comptes personnels dispersés.",
-          "La différence tient à l'endroit où les agents travaillent. Si vos devis, vos commandes et vos livraisons sont dans Odoo, c'est là que Wonka commence.",
+          "Wonka donne à vos équipes des agents IA dans un espace commun et encadré, à la place de comptes personnels dispersés.",
+          "Ses agents travaillent là où tourne votre activité. Si vos devis, vos commandes et vos livraisons sont dans Odoo, c'est là que Wonka commence.",
         ],
       },
       fit: {
@@ -159,9 +152,7 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       },
       security: {
         heading: "Sécurité et conformité",
-        wonka: wonkaSecurity.fr,
-        competitor:
-          "Dust est certifié SOC 2 Type II, conforme au RGPD et propose un hébergement dans l'UE ou aux États-Unis. Son centre de confiance public ne mentionne pas ISO 27001.",
+        body: wonkaSecurity.fr,
       },
       table: {
         headers: ["Critère", "Dust", "Wonka"],
@@ -169,8 +160,7 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
           ["Odoo", "Absent de la liste publique d'intégrations. MCP sur mesure possible", "Natif"],
           ["SharePoint", "Oui", "Oui"],
           ["Hébergement", "UE ou États-Unis, au choix", "Azure West Europe"],
-          ["ISO 27001", "Non mentionné publiquement", "Certifié"],
-          ["SOC 2 Type II", "Certifié", "En cours"],
+          ["Certifications", "SOC 2 Type II", "ISO 27001. SOC 2 Type II en cours"],
           ["Prix par licence et par mois, facturation annuelle", "Pro 24 €, Max 120 €", wonkaPrice("annual", "fr")],
           ["Prix par licence et par mois, facturation mensuelle", "Pro 30 €, Max 150 €", wonkaPrice("monthly", "fr")],
         ],
@@ -178,10 +168,6 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       faqs: [
         odooFaq.fr,
         hostingFaq.fr,
-        {
-          q: "Dans quel cas Dust est-il un meilleur choix ?",
-          a: "Si vous avez besoin dès aujourd'hui d'un rapport SOC 2 Type II finalisé, ou d'un hébergement aux États-Unis, Dust propose les deux. Si Odoo est au centre de votre activité, ou si vous exigez ISO 27001, regardez Wonka.",
-        },
       ],
     },
   },
@@ -201,8 +187,8 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       problem: {
         heading: "Choosing between Langdock and Wonka?",
         paragraphs: [
-          "Both offer leading AI models in one workspace, hosted in the EU and ISO 27001 certified.",
-          "The difference is Odoo. Wonka connects to it natively, so agents can prepare quotes, orders and deliveries where your team already works.",
+          "Wonka brings the leading AI models into one workspace, hosted in Europe and ISO 27001 certified.",
+          "It also connects natively to Odoo, so agents can prepare quotes, orders and deliveries where your team already works.",
         ],
       },
       fit: {
@@ -215,17 +201,14 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       },
       security: {
         heading: "Security and compliance",
-        wonka: wonkaSecurity.en,
-        competitor:
-          "Langdock is ISO 27001 and SOC 2 Type II certified, GDPR aligned, and hosted on Microsoft Azure in the EU.",
+        body: wonkaSecurity.en,
       },
       table: {
         headers: ["Criteria", "Langdock", "Wonka"],
         rows: [
           ["Odoo", "Not in the public integration list. Custom integration or MCP possible", "Native"],
           ["Hosting", "Microsoft Azure, EU", "Azure West Europe"],
-          ["ISO 27001", "Certified", "Certified"],
-          ["SOC 2 Type II", "Certified", "In progress"],
+          ["Certifications", "ISO 27001, SOC 2 Type II", "ISO 27001. SOC 2 Type II in progress"],
           ["Your own cloud or on-premise", "From 5,000 seats", "Enterprise plan, for 1,000+ seats"],
           ["Price per seat / month, billed annually", "Core: €23.20 for the first 50 seats, then lower", wonkaPrice("annual", "en")],
           ["Price per seat / month, billed monthly", "Core: €29.00", wonkaPrice("monthly", "en")],
@@ -234,10 +217,6 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       faqs: [
         odooFaq.en,
         hostingFaq.en,
-        {
-          q: "When is Langdock the better choice?",
-          a: "If you need a completed SOC 2 Type II report today and do not use Odoo, Langdock is a solid option. If your daily work runs through Odoo, look at Wonka.",
-        },
       ],
     },
     fr: {
@@ -255,8 +234,8 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       problem: {
         heading: "Vous hésitez entre Langdock et Wonka ?",
         paragraphs: [
-          "Les deux proposent les meilleurs modèles d'IA dans un seul espace, hébergé dans l'UE et certifié ISO 27001.",
-          "La différence, c'est Odoo. Wonka s'y connecte nativement : les agents préparent devis, commandes et livraisons là où votre équipe travaille déjà.",
+          "Wonka réunit les meilleurs modèles d'IA dans un seul espace, hébergé en Europe et certifié ISO 27001.",
+          "Il se connecte aussi nativement à Odoo : les agents préparent devis, commandes et livraisons là où votre équipe travaille déjà.",
         ],
       },
       fit: {
@@ -269,17 +248,14 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       },
       security: {
         heading: "Sécurité et conformité",
-        wonka: wonkaSecurity.fr,
-        competitor:
-          "Langdock est certifié ISO 27001 et SOC 2 Type II, conforme au RGPD et hébergé sur Microsoft Azure dans l'UE.",
+        body: wonkaSecurity.fr,
       },
       table: {
         headers: ["Critère", "Langdock", "Wonka"],
         rows: [
           ["Odoo", "Absent de la liste publique d'intégrations. Intégration sur mesure ou MCP possible", "Natif"],
           ["Hébergement", "Microsoft Azure, UE", "Azure West Europe"],
-          ["ISO 27001", "Certifié", "Certifié"],
-          ["SOC 2 Type II", "Certifié", "En cours"],
+          ["Certifications", "ISO 27001, SOC 2 Type II", "ISO 27001. SOC 2 Type II en cours"],
           ["Votre propre cloud ou vos serveurs", "À partir de 5 000 licences", "Offre Enterprise, dès 1 000 licences"],
           ["Prix par licence et par mois, facturation annuelle", "Core : 23,20 € pour les 50 premières licences, puis dégressif", wonkaPrice("annual", "fr")],
           ["Prix par licence et par mois, facturation mensuelle", "Core : 29,00 €", wonkaPrice("monthly", "fr")],
@@ -288,10 +264,6 @@ export const VS_COPY: Record<VsSlug, Record<VsLocale, VsPageCopy>> = {
       faqs: [
         odooFaq.fr,
         hostingFaq.fr,
-        {
-          q: "Dans quel cas Langdock est-il un meilleur choix ?",
-          a: "Si vous avez besoin dès aujourd'hui d'un rapport SOC 2 Type II finalisé et que vous n'utilisez pas Odoo, Langdock est une option solide. Si votre quotidien passe par Odoo, regardez Wonka.",
-        },
       ],
     },
   },

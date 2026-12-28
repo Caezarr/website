@@ -139,8 +139,7 @@ export function VsView({ slug, locale }: { slug: VsSlug; locale: VsLocale }) {
 
         <div className="mb-12 rounded-lg border border-border bg-background p-6 md:p-8">
           <h2 className="type-h4 mb-6">{c.security.heading}</h2>
-          <p className="type-body mb-4">{c.security.wonka}</p>
-          <p className="type-paragraph-m text-text/60">{c.security.competitor}</p>
+          <p className="type-body">{c.security.body}</p>
         </div>
 
         <div className="mb-12">
