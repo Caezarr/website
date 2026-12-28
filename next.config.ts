@@ -86,7 +86,9 @@ const redirects = async () => [
   { source: '/all-inisghts', destination: '/blog', permanent: true },
   { source: '/guides/:slug*', destination: '/blog', permanent: true },
   { source: '/downloadable-resources/:slug*', destination: '/blog', permanent: true },
-  { source: '/videos/:slug*', destination: '/blog', permanent: true },
+  // One segment without a dot only: /videos/* also serves our own files
+  { source: '/videos', destination: '/blog', permanent: true },
+  { source: '/videos/:slug([^./]+)', destination: '/blog', permanent: true },
   { source: '/feed', destination: '/blog', permanent: true },
   { source: '/success-stories/:slug*', destination: '/case-studies', permanent: true },
   { source: '/services/ai-academy', destination: '/start-ai', permanent: true },
