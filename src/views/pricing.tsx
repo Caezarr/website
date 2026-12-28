@@ -16,10 +16,9 @@ import { localizeHref } from "@/i18n/routes";
 import {
   PLAN_ORDER,
   PLANS,
-  PRICING_COPY,
-  PRICING_FAQ,
   type Billing,
 } from "@/lib/pricing.config";
+import { getPricingCopy, getPricingFaq } from "@/lib/pricing-i18n";
 import { resolveMeetingUrl } from "@/lib/resolve-meeting-url";
 import { buildCommercialMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
@@ -53,7 +52,7 @@ function getOffers(): ProductOffer[] {
 }
 
 function getFaqItems(locale: Locale): FaqItem[] {
-  return PRICING_FAQ.flatMap((item) =>
+  return getPricingFaq(locale).flatMap((item) =>
     item.answer
       ? [
           {
@@ -69,12 +68,13 @@ function getFaqItems(locale: Locale): FaqItem[] {
 }
 
 export async function pricingMetadata(locale: Locale): Promise<Metadata> {
+  const copy = getPricingCopy(locale).seo;
   const seo: SeoData = {
-    metaTitle: PRICING_COPY.seo.title,
-    metaDescription: PRICING_COPY.seo.description,
+    metaTitle: copy.title,
+    metaDescription: copy.description,
     ogImage: null,
   };
-  return buildCommercialMetadata(seo, "pricing", locale, PRICING_COPY.seo.title);
+  return buildCommercialMetadata(seo, "pricing", locale, copy.title);
 }
 
 export async function PricingView({ locale }: { locale: Locale }) {
@@ -82,12 +82,13 @@ export async function PricingView({ locale }: { locale: Locale }) {
   const settings = data as SiteSettings | null;
   const bookingHref = resolveMeetingUrl(settings?.sharedLinks, "wonka-chat", locale);
   const faqItems = getFaqItems(locale);
+  const copy = getPricingCopy(locale);
 
   return (
     <main className="bg-background text-text">
       <ProductOffersSchema
-        name={PRICING_COPY.seo.productName}
-        description={PRICING_COPY.seo.description}
+        name={copy.seo.productName}
+        description={copy.seo.description}
         url={`${getSiteUrl()}${localizeHref("/pricing", locale)}`}
         offers={getOffers()}
       />
@@ -103,7 +104,7 @@ export async function PricingView({ locale }: { locale: Locale }) {
 
       <FaqSection
         data={{
-          header: { eyebrow: null, heading: PRICING_COPY.faq.title, body: null },
+          header: { eyebrow: null, heading: copy.faq.title, body: null },
           items: faqItems,
         }}
       />

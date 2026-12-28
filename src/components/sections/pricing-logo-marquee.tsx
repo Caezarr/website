@@ -4,18 +4,21 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { HERO_LOGO_SIZE_CLASS } from "@/lib/home-v2-hero-logos";
 import { SHOW_LOGO_BANNERS } from "@/lib/feature-flags";
-import { PRICING_COPY, PRICING_LOGOS } from "@/lib/pricing.config";
+import { PRICING_LOGOS } from "@/lib/pricing.config";
+import { getPricingCopy } from "@/lib/pricing-i18n";
+import { useUiLocale } from "@/i18n/use-t";
 import { cn } from "@/lib/utils";
 
 export function PricingLogoMarquee() {
   const reduce = useReducedMotion();
+  const copy = getPricingCopy(useUiLocale());
   if (!SHOW_LOGO_BANNERS) return null;
   const logos = [...PRICING_LOGOS, ...PRICING_LOGOS];
 
   return (
     <div
       role="region"
-      aria-label={PRICING_COPY.social.ariaLabel}
+      aria-label={copy.social.ariaLabel}
       className="py-4"
     >
       <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">

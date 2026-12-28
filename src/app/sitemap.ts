@@ -16,6 +16,7 @@ import {
   type CommercialPage,
   type LandingPage,
 } from "@/i18n/routes";
+import { VS_LOCALES, VS_SLUGS, vsLanguages, vsPath } from "@/lib/vs-pages";
 
 // /wonka-chat redirects to /workspace: not listed.
 // /security is hidden (redirects home): not listed.
@@ -86,22 +87,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
+  // Hand-written competitor pages, EN and FR only
+  const vsPages: MetadataRoute.Sitemap = VS_SLUGS.flatMap((slug) =>
+    VS_LOCALES.map((locale) => ({
+      url: `${siteUrl}${vsPath(slug, locale)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: { languages: vsLanguages(siteUrl, slug) },
+    }))
+  );
+
+  // /terms, /privacy and /cookies are noindex: not listed.
   const staticPages: MetadataRoute.Sitemap = [
     ...commercialPages,
     ...landingPages,
-    { url: `${siteUrl}/ai-agent-blueprint`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/services/start-ai-subsidized-flanders`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/case-studies/itzu`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/case-studies/n-allo`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/cookies`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/france`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${siteUrl}/france/diagnostic`, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/vs/dust`, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/fr/vs/dust`, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/vs/langdock`, changeFrequency: "monthly", priority: 0.80 },
-    { url: `${siteUrl}/fr/vs/langdock`, changeFrequency: "monthly", priority: 0.80 },
+    ...vsPages,
     { url: `${siteUrl}/fr/agent-ia-entreprise`, changeFrequency: "monthly", priority: 0.80 },
     // Hub pages with hreflang
     ...sections.flatMap((section) =>
