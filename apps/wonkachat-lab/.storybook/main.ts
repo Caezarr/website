@@ -14,5 +14,11 @@ const config: StorybookConfig = {
     "@storybook/addon-mcp",
   ],
   framework: "@storybook/react-vite",
+  viteFinal: async (viteConfig) => ({
+    ...viteConfig,
+    // Storybook's staticDirs owns the copy of /public. Leaving Vite's publicDir
+    // on makes both race to create the same folders (EEXIST on Vercel builds).
+    publicDir: false,
+  }),
 };
 export default config;

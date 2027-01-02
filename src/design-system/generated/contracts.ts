@@ -645,7 +645,7 @@ export const ruleCatalog = {
       "validator": {
         "kind": "manual",
         "checklist": [
-          "Use --wk-text-secondary for secondary text; the production #76766b falls under 4.5:1 on canvas, shell and tinted rows.",
+          "Use --wk-text-secondary for secondary text (production --text-secondary, AA on canvas, shell and tinted rows); never the --color-light-brown primitive, which is for borders.",
           "Status colours (success, warning) are for icons and fills; words use the *-text roles.",
           "No text under 12px; inputs are 16px on phones."
         ]
